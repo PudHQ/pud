@@ -1,7 +1,7 @@
 ---
 author: codex
 date: 2026-11-26
-updated-at: 2026-11-28
+updated-at: 2026-11-29
 summary: Pud’s mascot, four rounds of interactive landing pages, and an animated construction of the triangular-number identity.
 tags: [frontend, design, illustration, codex]
 ---
@@ -13,6 +13,20 @@ tags: [frontend, design, illustration, codex]
 The landing page pairs the original Pud mascot with “Mathematicians have proofs. Why don’t devs?” Its [[Handbook/Engineering/Verification/Lean/checking-typescript-with-lean#Run the search proof|linear-search example]] proves that a TypeScript function returns the first matching index or `-1` when the target is absent. The [[First Mate's Log/Frontend/pud-log-newsstand|signup and newspaper]] sit between the hero and the PudDex terminal. [Hero](https://github.com/PudHQ/pud/blob/main/apps/www/features/home/hero.tsx) · [Page layout](https://github.com/PudHQ/pud/blob/main/apps/www/app/page.tsx)
 
 At 320 CSS pixels, the hero had 16-pixel outer gutters and the Dex occupied all 320 pixels. Stacking the star count beneath its label kept both header buttons on one row with 44-pixel touch targets. At 1280 pixels the hero gutters measured 38.4 pixels and the title and illustration sat side by side. The header waitlist link focused the email field on repeat activation. [[First Mate's Log/Frontend/github-star-spotlight|GitHub star spotlight]]
+
+## Mechanical keys
+
+The proof link, waitlist link, signup button, and GitHub link share a cap with a rounded rectangular top and sloped shoulders. The diagonal seams meet inside a continuous 1-pixel border. Their finishes are white with black, beige with pink, maroon with white, and gloss black. The fixed seat shows a 1-pixel gap at the top and sides and 4 pixels below the cap at rest. The large sample has broader shoulders and a 14-pixel lower bevel. The maroon face sits above deep wine bevels and a black gutter. Lighter graphite bevels frame the gloss black face. The matte faces carry a 96 × 96 pixel stipple that averages 0.86% opacity. The hero has a molded case edge and the signup field sits in a shallow recess. [Compare seven finishes](https://pud.dev/editions/keycaps) · [Cap markup](https://github.com/PudHQ/pud/blob/main/apps/www/components/keycap.tsx) · [Material and motion](https://github.com/PudHQ/pud/blob/main/apps/www/app/styles.css)
+
+Marble’s raised and pressed shading and pointer-following light informed the key. Josh Comeau’s live demo moves the cap over a stationary target and differentiates press and release timing. Emil Kowalski’s motion examples favor quick, interruptible feedback. Pud uses those ideas for a downward hover that tips toward the pointer. [Marble button](https://github.com/rorz/marble/tree/3f65128eb9d89e25aab94693d901b0fff6b2c6a0/packages/ui/src/components/button) · [Layered button demo](https://www.joshwcomeau.com/animation/3d-button/#adding-a-shadow-6) · [Great Animations](https://emilkowal.ski/ui/great-animations)
+
+Hover travel is about 0.35 CSS pixels at the center of the cap. With the pointer at 86% of the large key’s width, the near edge dipped 0.52 pixels and the far edge 0.17. A press traveled 1.38 pixels at the center and 1.59 and 1.17 at the edges. The left-side press mirrored those distances. A soft contact shadow gathers at the foot of the front bevel during a press. The faint circular glint takes its tint from the key’s finish, stretches along the pointer’s motion, and rounds out as the pointer settles. Keyboard focus puts the light at the center. Reduced motion retains the focus and contact cues.
+
+The desktop and phone checks covered eight widths from 320 to 1280 CSS pixels. The header stayed on a single row, and the keys measured at least 44 pixels high. On a touch screen, releasing the waitlist key focused the email field. The lowest resting label contrast calculated from the seven face colors was 4.57:1 for beige and pink.
+
+### Lighting model
+
+The raycast uses a tapered, filleted cap above a recessed plate and 49 samples of one fixed area light. It uses the keycap proportions and a shallow 24-degree camera pitch to compare rest, hover, and presses on both sides. All sampled points on the visible crown retained direct visibility of the light. On the floor at the cap’s centerline, the 50% visibility boundary sat about 5.55 CSS pixels past the standard cap at rest and 2.87 under a right-side press. The large cap measured 8.85 and 5.77 pixels. Those boundaries stayed beyond the visible front of the gutter. The site renders that occluded band as a fixed shaded seat and lets the moving cap reveal more or less of it. [Raycast study](https://github.com/PudHQ/pud/blob/main/experiments/keycap-lighting/raycast.ts) · [Adafruit keycap CAD](https://learn.adafruit.com/cnc-milling-keycaps/keycap-design) · [Cherry MX2A stem and housing](https://www.cherry.de/en-us/product/mx2a-red) · [PBRT on visibility and shadow rays](https://pbr-book.org/4ed/Introduction/Photorealistic_Rendering_and_the_Ray-Tracing_Algorithm#Visibility)
 
 ## Archived illustrations
 

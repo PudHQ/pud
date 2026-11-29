@@ -12,9 +12,22 @@ function fade(value: number, active: boolean, delta: number, enter: number, leav
   return unit(value + (active ? delta / enter : -delta / leave));
 }
 
+function restingCenter(element: HTMLElement, link: HTMLElement) {
+  let x = element.offsetWidth / 2;
+  let y = element.offsetHeight / 2;
+  for (let child = element; child !== link;) {
+    const parent = child.offsetParent;
+    if (!(parent instanceof HTMLElement)) break;
+    x += child.offsetLeft + parent.clientLeft;
+    y += child.offsetTop + parent.clientTop;
+    child = parent;
+  }
+  return { x, y };
+}
+
 export function attachSpotlight(
   link: HTMLAnchorElement,
-  face: HTMLSpanElement,
+  cap: HTMLSpanElement,
   medallion: HTMLSpanElement,
   meter: HTMLCanvasElement,
   canvas: HTMLCanvasElement,
@@ -113,7 +126,8 @@ export function attachSpotlight(
     show = undefined;
     pan = { x: 0, y: 0 };
     canvas.hidden = true;
-    face.style.removeProperty("transform");
+    cap.style.removeProperty("translate");
+    cap.style.removeProperty("rotate");
     chargeMeter.clear();
     link.style.removeProperty("--star-light");
     link.style.removeProperty("--star-preview");
@@ -175,7 +189,8 @@ export function attachSpotlight(
       + Math.hypot(targetPan.x - pan.x, targetPan.y - pan.y) * drift * 0.13);
     const age = now - startedAt;
     const { shake, impact } = paintSpotlight(context, layout, show, {
-      age, opacity, retreat: ease(park), shimmer, power, charge: bank, chargeAge, reduced, pan, stretch, art,
+      age, opacity, retreat: ease(park), shimmer, power, charge: bank, chargeAge, reduced,
+      pressed: link.matches(":active"), pan, stretch, art,
     });
     canvas.hidden = false;
     if (power > 0) chargeMeter.paint(reduced ? 0 : age, bank, power, impact);
@@ -193,9 +208,9 @@ export function attachSpotlight(
     link.toggleAttribute("data-energized", charging || energy > 0);
     link.toggleAttribute("data-charged", charge === 1);
     if (!reduced) {
-      const tilt = opacity * (0.22 + 0.78 * power);
-      face.style.transform = `perspective(440px) translate(${shake.x + pan.x * 2 * tilt}px, ${shake.y - 0.6 * shimmer - 1.5 * power}px)
-        rotateX(${-pan.y * 9 * tilt}deg) rotateY(${pan.x * 13 * tilt}deg) rotateZ(${shake.roll}deg)`;
+      // Compose the rattle with the key's pointer-driven transform.
+      cap.style.translate = `${shake.x}px ${shake.y}px`;
+      cap.style.rotate = `${shake.roll}rad`;
       if (speechStarted) {
         link.style.setProperty("--star-speech-pan",
           `perspective(340px) rotateX(${-pan.y * 16}deg) rotateY(${pan.x * 20}deg) rotateZ(${pan.x * -2.5}deg)`);
@@ -258,9 +273,8 @@ export function attachSpotlight(
       return;
     }
 
-    // Offset metrics keep the emitter and speech tail tied to the unshaken face.
-    const emitterX = face.clientLeft + medallion.offsetLeft + medallion.offsetWidth / 2;
-    const emitterY = face.clientTop + medallion.offsetTop + medallion.offsetHeight / 2;
+    // Anchor the effects in the cap's resting layout.
+    const { x: emitterX, y: emitterY } = restingCenter(medallion, link);
     layout = {
       width, height, link: bounds,
       emitter: { x: bounds.left + emitterX, y: bounds.top + emitterY },

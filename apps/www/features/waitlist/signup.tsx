@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState, useTransition, type FormEvent } from "react";
+import { KeycapButton } from "@/components/keycap";
 import { analytics } from "@/lib/analytics";
 import { joinAlpha, type SignupState } from "./actions";
 
@@ -52,7 +53,7 @@ export function WaitlistSignup() {
         >
           <label className="col-span-2 mb-2 text-signup-label leading-4 font-interface" htmlFor="alpha-entry">Email address</label>
           <input
-            className="min-h-12 w-full min-w-0 scroll-my-16 rounded-xl border border-neutral-300 bg-white px-3 text-ink
+            className="min-h-12.5 w-full min-w-0 scroll-my-16 rounded-md border border-stone-400 bg-stone-50 px-3 text-ink inset-shadow-sm inset-shadow-stone-900/10
               placeholder:text-neutral-500 aria-invalid:border-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             ref={email}
             id="alpha-entry"
@@ -66,14 +67,14 @@ export function WaitlistSignup() {
             aria-invalid={state.status === "invalid"}
             aria-describedby={state.status === "invalid" ? "email-error" : "waitlist-help"}
           />
-          <button
-            className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-xl bg-ink px-4 text-sm font-bold whitespace-nowrap text-white
-              enabled:hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-progress disabled:opacity-75"
+          <KeycapButton
+            variant="maroon"
+            className="min-h-12.5 font-bold whitespace-nowrap disabled:cursor-progress"
             type="submit"
             disabled={pending}
           >
-            {pending ? "Joining…" : "Notify me"} <span aria-hidden="true" className="text-lg leading-none">→</span>
-          </button>
+            {pending ? "Joining…" : "Notify me"} <span aria-hidden="true" className="font-mono text-lg leading-none">↵</span>
+          </KeycapButton>
           {state.status === "invalid" && (
             <small id="email-error" className="col-span-2 mt-2 text-sm text-red-700">Enter a valid email address.</small>
           )}

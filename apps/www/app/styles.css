@@ -190,6 +190,239 @@
   image-rendering: pixelated;
 }
 
+@utility case-shell {
+  border: 1px solid color-mix(in srgb, var(--color-paper), var(--color-stone-400) 55%);
+  background: linear-gradient(to bottom, var(--color-paper),
+    color-mix(in srgb, var(--color-paper), var(--color-stone-300) 14%));
+  box-shadow: inset 0 2px 0 var(--color-stone-50),
+    inset 2px 0 0 color-mix(in srgb, var(--color-white) 58%, transparent),
+    inset -2px -3px color-mix(in srgb, var(--color-stone-400) 24%, transparent),
+    0 4px 0 color-mix(in srgb, var(--color-paper), var(--color-stone-400) 60%),
+    0 8px 16px -12px color-mix(in srgb, var(--color-stone-800) 47%, transparent);
+}
+
+@utility keycap {
+  --keycap-plastic: var(--color-paper);
+  --keycap-legend: var(--color-ink);
+  --keycap-diffuse: var(--color-white);
+  --keycap-highlight: color-mix(in srgb,
+    color-mix(in srgb, var(--keycap-plastic), var(--keycap-diffuse) 60%) 18%, transparent);
+  --keycap-bevel: var(--color-stone-400);
+  --keycap-edge: var(--color-stone-500);
+  --keycap-shadow: var(--color-stone-600);
+  --keycap-outline: color-mix(in srgb, var(--keycap-plastic), var(--keycap-shadow) 54%);
+  --keycap-crown: url("/keycap-grain.png"),
+    radial-gradient(ellipse at 50% 118%, color-mix(in srgb, var(--keycap-plastic), var(--keycap-edge) 11%), transparent 72%),
+    linear-gradient(155deg, color-mix(in srgb, var(--keycap-plastic), var(--keycap-diffuse) 42%), var(--keycap-plastic) 75%);
+  --keycap-shoulder: 6px;
+  --keycap-front: 8px;
+  --keycap-top: 2px;
+  --keycap-radius: var(--radius-md);
+  padding: 1px 1px 4px;
+  border-radius: var(--keycap-radius);
+  color: var(--keycap-legend);
+
+  &[data-keycap-size="large"] {
+    --keycap-shoulder: 10px;
+    --keycap-front: 14px;
+    --keycap-top: 3px;
+    --keycap-radius: var(--radius-lg);
+  }
+
+  &[data-keycap="white"] {
+    --keycap-plastic: var(--color-white);
+    --keycap-legend: var(--color-black);
+    --keycap-bevel: var(--color-zinc-400);
+    --keycap-edge: var(--color-zinc-500);
+    --keycap-shadow: var(--color-zinc-700);
+  }
+
+  &[data-keycap="beige-pink"] {
+    --keycap-plastic: color-mix(in srgb, var(--color-paper), var(--color-amber-100) 18%);
+    --keycap-legend: var(--color-pink-700);
+  }
+
+  &[data-keycap="maroon"] {
+    --keycap-plastic: color-mix(in srgb, var(--color-rose-900), var(--color-wordmark-ink) 42%);
+    --keycap-legend: var(--color-white);
+    --keycap-diffuse: var(--color-rose-800);
+    --keycap-highlight: color-mix(in srgb, var(--color-rose-400) 13%, transparent);
+    --keycap-bevel: var(--color-rose-950);
+    --keycap-edge: color-mix(in srgb, var(--color-rose-950), var(--color-black) 62%);
+    --keycap-shadow: color-mix(in srgb, var(--color-wordmark-ink), var(--color-black) 36%);
+    --keycap-outline: color-mix(in srgb, var(--color-rose-950), var(--color-black) 40%);
+  }
+
+  &[data-keycap="cyan"] {
+    --keycap-plastic: var(--color-cyan);
+    --keycap-legend: var(--color-black);
+    --keycap-bevel: var(--color-cyan-700);
+    --keycap-edge: var(--color-cyan-800);
+    --keycap-shadow: var(--color-cyan-950);
+  }
+
+  &[data-keycap="vermilion"] {
+    --keycap-plastic: var(--color-vermilion);
+    --keycap-legend: var(--color-black);
+    --keycap-bevel: var(--color-orange-300);
+    --keycap-edge: var(--color-red-800);
+    --keycap-shadow: var(--color-wordmark-ink);
+  }
+
+  &[data-keycap="gloss-black"] {
+    --keycap-plastic: var(--color-neutral-950);
+    --keycap-legend: var(--color-white);
+    --keycap-diffuse: var(--color-zinc-600);
+    --keycap-highlight: color-mix(in srgb, var(--color-slate-400) 11%, transparent);
+    --keycap-bevel: var(--color-zinc-300);
+    --keycap-edge: var(--color-zinc-500);
+    --keycap-shadow: var(--color-zinc-800);
+    --keycap-outline: var(--color-zinc-500);
+
+    --keycap-crown: linear-gradient(154deg, var(--color-zinc-700), var(--color-zinc-900) 38%,
+      var(--color-neutral-950) 62%, var(--color-black) 85%, var(--color-zinc-900));
+  }
+
+  &[data-spotlight] {
+    --star-cap-tint: color-mix(in srgb, var(--color-violet-800), var(--color-blue-800) calc(var(--star-power, 0) * 100%));
+    --star-cap-rim: color-mix(in srgb, var(--color-violet-400), var(--color-sky-300) calc(var(--star-power, 0) * 100%));
+    --keycap-highlight: transparent;
+    --keycap-plastic: color-mix(in srgb, var(--color-neutral-950), var(--star-cap-tint) calc(var(--star-light, 0) * 70%));
+    --keycap-bevel: color-mix(in srgb, var(--color-zinc-300), var(--star-cap-rim) calc(var(--star-light, 0) * 65%));
+    --keycap-edge: color-mix(in srgb, var(--color-zinc-500), var(--star-cap-tint) calc(var(--star-light, 0) * 70%));
+    --keycap-shadow: color-mix(in srgb, var(--color-zinc-800), var(--star-cap-tint) calc(var(--star-light, 0) * 40%));
+    --keycap-outline: color-mix(in srgb, var(--color-zinc-500), var(--star-cap-rim) calc(var(--star-light, 0) * 50%));
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+    border-radius: inherit;
+    /* The visible front gutter remains shaded throughout the key's travel. */
+    background: linear-gradient(to bottom, var(--keycap-shadow), var(--keycap-edge));
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--color-stone-900) 19%, transparent);
+  }
+
+  &[data-keycap="maroon"]::before {
+    background: var(--color-black);
+  }
+
+  &[data-keycap="gloss-black"]::before {
+    background: linear-gradient(to bottom, var(--color-black) calc(100% - 2px),
+      var(--color-zinc-600) calc(100% - 1px), var(--color-zinc-800));
+  }
+
+  & > .keycap-cap {
+    border-radius: calc(var(--keycap-radius) - 1px);
+    border: 1px solid var(--keycap-outline);
+    overflow: hidden;
+    padding: calc(var(--keycap-top) - 1px) calc(var(--keycap-shoulder) - 1px) calc(var(--keycap-front) - 1px);
+    background: linear-gradient(155deg,
+      color-mix(in srgb, var(--keycap-plastic), var(--keycap-bevel) 13%),
+      color-mix(in srgb, var(--keycap-plastic), var(--keycap-bevel) 21%) 55%,
+      color-mix(in srgb, var(--keycap-plastic), var(--keycap-edge) 38%));
+
+    /* The shared bevel seam ends at the inside of the cap's border. */
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+    &::before {
+      inset: 0 0 0 auto;
+      width: calc(var(--keycap-shoulder) - 1px);
+      clip-path: polygon(0 calc(var(--keycap-top) - 1px),
+        100% 0, 100% 100%, 0 calc(100% - var(--keycap-front) + 1px));
+      background: linear-gradient(to bottom,
+        color-mix(in srgb, var(--keycap-plastic), var(--keycap-edge) 21%),
+        color-mix(in srgb, var(--keycap-plastic), var(--keycap-shadow) 50%));
+    }
+    &::after {
+      inset: auto 0 0;
+      height: calc(var(--keycap-front) - 1px);
+      clip-path: polygon(calc(var(--keycap-shoulder) - 1px) 0,
+        calc(100% - var(--keycap-shoulder) + 1px) 0, 100% 100%, 0 100%);
+      background: linear-gradient(173deg,
+        color-mix(in srgb, var(--keycap-plastic), var(--keycap-edge) 38%),
+        color-mix(in srgb, var(--keycap-plastic), var(--keycap-edge) 52%));
+    }
+  }
+
+  & .keycap-face {
+    border-radius: calc(var(--keycap-radius) - 1.5px);
+    background: var(--keycap-crown);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -0.5rem 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle 1.25rem, var(--keycap-highlight), transparent);
+      transform: translate(
+        calc((var(--keycap-x, 0.5) - 0.5) * 100%),
+        calc((var(--keycap-y, 0.5) - 0.5) * 64%))
+        rotate(var(--keycap-glint-angle, 0rad))
+        scale(var(--keycap-glint-scale, 1), calc(1 - (var(--keycap-glint-scale, 1) - 1) * 0.55));
+    }
+  }
+
+  &:not(:disabled):focus-visible .keycap-face::before {
+    opacity: 0.52;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:not(:disabled):hover .keycap-face::before {
+      opacity: 0.88;
+    }
+  }
+
+  &:not(:disabled):is(:active, [data-key-held], [data-touch-held]) {
+    & > .keycap-cap::after {
+      box-shadow: inset 0 -3px 3px -3px color-mix(in srgb, var(--color-black) 28%, transparent);
+    }
+    & .keycap-face::before {
+      opacity: 0.24;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    & > .keycap-cap {
+      transform: translateY(0);
+      transition: transform 235ms cubic-bezier(.22, 1, .36, 1);
+      transition-timing-function: linear(0, .47 16%, .8 31%, .95 49%, 1 100%);
+
+      &::after {
+        transition: box-shadow 75ms ease-out;
+      }
+    }
+    & .keycap-face::before {
+      transition: transform 122ms cubic-bezier(.21, .75, .33, 1), opacity 110ms ease-out;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      &:not(:disabled):hover > .keycap-cap {
+        transform: perspective(330px) translateY(calc(0.29px + var(--keycap-y, 0.5) * 0.12px))
+          rotateZ(calc(var(--keycap-roll, 0rad) * 0.2725))
+          rotateX(calc((0.5 - var(--keycap-y, 0.5)) * 1.09deg));
+        transition: transform 142ms cubic-bezier(.18, .75, .3, 1);
+      }
+    }
+    &:not(:disabled):is(:active, [data-touch-held]):not([data-key-held]) > .keycap-cap {
+      transform: perspective(330px) translateY(1.38px)
+        rotateZ(calc(var(--keycap-roll, 0rad) * 0.32))
+        rotateX(calc((0.5 - var(--keycap-y, 0.5)) * 1deg));
+      transition-duration: 58ms;
+      transition-timing-function: ease-out;
+    }
+  }
+
+  @media (forced-colors: active) {
+    outline: 1px solid ButtonText;
+  }
+}
+
 .puddex-loader-halo {
   background: radial-gradient(ellipse at center, #7a305a 0%, #30172e 35%, transparent 68%);
   opacity: 0.08;

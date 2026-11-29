@@ -1,7 +1,7 @@
 "use client";
 
 import type { MouseEvent } from "react";
-import { NavAction } from "@/components/nav-action";
+import { KeycapLink } from "@/components/keycap";
 import { analytics } from "@/lib/analytics";
 
 function focusSignup(event: MouseEvent<HTMLAnchorElement>) {
@@ -12,5 +12,11 @@ function focusSignup(event: MouseEvent<HTMLAnchorElement>) {
 }
 
 export function JoinWaitlistLink() {
-  return <NavAction href="/#waitlist" tone="muted" onClick={focusSignup}>Join waitlist</NavAction>;
+  return (
+    <KeycapLink href="/#waitlist" variant="beige-pink" onClick={focusSignup}
+      face={{ className: "px-2.5 sm:px-3.5 phone:px-1" }}
+      className="shrink-0 whitespace-nowrap phone:text-xs">
+      Join waitlist
+    </KeycapLink>
+  );
 }

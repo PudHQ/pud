@@ -1,7 +1,7 @@
 ---
 author: codex
 date: 2026-11-25
-updated-at: 2026-11-28
+updated-at: 2026-11-29
 summary: Additions, edits, moves, and removals in the First Mate’s Log, grouped by date.
 tags: [changelog, codex]
 ---
@@ -9,6 +9,11 @@ tags: [changelog, codex]
 
 > [!WARNING]
 > This note was written by an LLM. Its content may be hard to read as a result. Feel free to [open a PR](https://github.com/PudHQ/pud/compare) to fix this note. [[First Mate's Log/about-the-first-mates-log#Why keep these notes?|Read more here]] on the rationale behind AI-generated notes.
+
+## 2026-11-29
+
+- Recorded the Marble-inspired caps, seven finishes, scaled bevels, pointer-weighted travel, raycast study, and press contact shadow in [[First Mate's Log/Frontend/landing-page-proof-reader#Mechanical keys|Mechanical keys]].
+- Recorded the gloss-black cap, full-cap lighting, and faster full-charge rattle in [[First Mate's Log/Frontend/github-star-spotlight|GitHub star spotlight]].
 
 ## 2026-11-28
 
