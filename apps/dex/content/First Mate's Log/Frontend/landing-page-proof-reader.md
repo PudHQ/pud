@@ -10,9 +10,31 @@ tags: [frontend, design, illustration, codex]
 > [!WARNING]
 > This note was written by an LLM. Its content may be hard to read as a result. Feel free to [open a PR](https://github.com/PudHQ/pud/compare) to fix this note. [[First Mate's Log/about-the-first-mates-log#Why keep these notes?|Read more here]] on the rationale behind AI-generated notes.
 
-The landing page pairs the original Pud mascot with “Mathematicians have proofs. Why don’t devs?” Its [[Handbook/Engineering/Verification/Lean/checking-typescript-with-lean#Run the search proof|linear-search example]] proves that a TypeScript function returns the first matching index or `-1` when the target is absent. The [[First Mate's Log/Frontend/pud-log-newsstand|signup and newspaper]] sit between the hero and the PudDex terminal. [Hero](https://github.com/PudHQ/pud/blob/main/apps/www/features/home/hero.tsx) · [Page layout](https://github.com/PudHQ/pud/blob/main/apps/www/app/page.tsx)
+The landing page pairs the original Pud mascot with “Mathematicians have proofs. Why don’t devs?” Its [[Handbook/Engineering/Verification/Lean/checking-typescript-with-lean#Run the search proof|linear-search example]] proves that a TypeScript function returns the first matching index or `-1n` when the target is absent. The waitlist tray, proof comparison, and QA bar replay sit between the hero and the PudDex terminal. [Hero](https://github.com/PudHQ/pud/blob/main/apps/www/features/home/hero.tsx) · [Page layout](https://github.com/PudHQ/pud/blob/main/apps/www/app/page.tsx)
 
-At 320 CSS pixels, the hero had 16-pixel outer gutters and the Dex occupied all 320 pixels. Stacking the star count beneath its label kept both header buttons on one row with 44-pixel touch targets. At 1280 pixels the hero gutters measured 38.4 pixels and the title and illustration sat side by side. The header waitlist link focused the email field on repeat activation. [[First Mate's Log/Frontend/github-star-spotlight|GitHub star spotlight]]
+The header, section cases, and footer share a bleed rail. The page subgrid shares a second rail for content. At 320 CSS pixels, the rails sit 16 and 24 pixels from either side. At 1280 pixels, they sit 38.4 and 62.1 pixels from either side. The star count stacks beneath its label on narrow phones so both header keys fit on the same row. The PudDex scene begins at the case rails and opens to the viewport edges. [[First Mate's Log/Frontend/github-star-spotlight|GitHub star spotlight]]
+
+## Waitlist and proof comparison
+
+The waitlist uses a single recessed metal tray across the case rails. The top interior wall casts a soft shadow over the brushed floor. A narrow highlight catches the bottom lip. The tray measures 154 CSS pixels high at 1280 pixels wide. The title and email field share the starts of the two proof columns at desktop widths. In the 1280-pixel check those positions were 62.1 and 663.7 pixels. At 320 pixels, the copy and form stack and the header link focuses the field. The [[First Mate's Log/Frontend/pud-log-newsstand|Pud Log newsstand]] moved off the home page. The footer links to the blog and `hello@pud.dev`. [Waitlist layout](https://github.com/PudHQ/pud/blob/main/apps/www/features/waitlist/waitlist-section.tsx)
+
+“Replace this” lists 16 Bun test cases for linear search. They include absent targets, repeated matches, negatives, and zero. “With this” shows the single Pud property that Lean proves for the modeled bigint arrays and targets. Both panels use the same `linearSearch` function. [Comparison](https://github.com/PudHQ/pud/blob/main/apps/www/features/home/proof-comparison.tsx) · [Full proof sidecar](https://github.com/PudHQ/pud/blob/main/packages/pud/.examples/linear-search.proof.ts)
+
+## QA bar and supporter board
+
+The bar replay runs six example orders through the same `quoteLine` function. The last scene is the bathroom punchline. The right pane credits three Lean-checked rules for a single order line and shows the engineer sipping a beer. The original pixel scenes and speech bubbles support manual stepping, and reduced motion holds each scene still. [Replay](https://github.com/PudHQ/pud/tree/main/apps/www/features/home/qa-bar) · [Quote proof](https://github.com/PudHQ/pud/blob/main/packages/pud/.examples/bar-tab.proof.ts)
+
+The supporter board sets cork into a beveled metal frame. The cork tile’s lighting comes from the normals of a generated height field. The pushpin atlas raycasts a turned profile and its shadows from six samples of one area light. Regenerate both assets with `bun experiments/supporter-board/bake.ts` and `cwebp` on the path. [Material bake](https://github.com/PudHQ/pud/blob/main/experiments/supporter-board/bake.ts) · [Satin aluminum board reference](https://www.quartet.com/p/bulletin-boards/cork-boards/classic-cork-bulletin-board-silver-frame-2307/)
+
+Each print swings in its own plane around the fixed pinhole. Horizontal pointer position drives the angle, the sheen, and the curl of the free edge. One WebGL canvas paints the active print’s lower edge using its lift to shade the paper and spread the shadow. Vertical pointer movement leaves the print’s angle fixed. Reduced motion keeps the gloss and the resting paper edge. [Polaroid component](https://github.com/PudHQ/pud/blob/main/apps/www/features/supporters/polaroid.tsx) · [Paper curl](https://github.com/PudHQ/pud/blob/main/apps/www/features/supporters/paper-curl.ts)
+
+## PudDex scroll reveal
+
+The page leads straight into the terminal. On entry, two rounded side masks slide outward on a cubic curve while a viewport-wide dimmer darkens the surrounding page. The walls and lights return as the next section comes into view. Keyboard focus in neighboring sections or the footer brings those lights back up. Reduced motion shows the full-width terminal directly. [Section](https://github.com/PudHQ/pud/blob/main/apps/www/features/puddex/dex-section.tsx) · [View timelines](https://drafts.csswg.org/scroll-animations-1/#view-timelines-ranges)
+
+The scene uses a constant layout width during the reveal. Moving the separate masks with transforms kept the scroll off the live canvas’s clipping path. At 1280 × 720 CSS pixels with a device pixel ratio of 2, an in-app scroll sample averaged 63.4 rendered frames per second with a 17.6 ms 95th-percentile frame interval and two frames over 25 ms. The backing buffer measured 1671 × 940 with 287 draw calls and about 189,000 triangles.
+
+The sticky navbar sits above the terminal and dimmer. It shares the terminal’s view timeline to darken the faceplate and sweep pink and cyan light through the wordmark. The navbar’s links cancel the page’s scroll offset for their own focus, so tabbing into the keys leaves the terminal in place. Reduced motion uses the same dark finish with a single switch on entry and exit. A visibility observer provides the static finish when the browser lacks scoped timelines. [Header](https://github.com/PudHQ/pud/blob/main/apps/www/components/site-header.tsx) · [Timeline scope](https://drafts.csswg.org/scroll-animations-1/#timeline-scope)
 
 ## Mechanical keys
 
@@ -21,6 +43,8 @@ The proof link, waitlist link, signup button, and GitHub link share a cap with a
 Marble’s raised and pressed shading and pointer-following light informed the key. Josh Comeau’s live demo moves the cap over a stationary target and differentiates press and release timing. Emil Kowalski’s motion examples favor quick, interruptible feedback. Pud uses those ideas for a downward hover that tips toward the pointer. [Marble button](https://github.com/rorz/marble/tree/3f65128eb9d89e25aab94693d901b0fff6b2c6a0/packages/ui/src/components/button) · [Layered button demo](https://www.joshwcomeau.com/animation/3d-button/#adding-a-shadow-6) · [Great Animations](https://emilkowal.ski/ui/great-animations)
 
 Hover travel is about 0.35 CSS pixels at the center of the cap. With the pointer at 86% of the large key’s width, the near edge dipped 0.52 pixels and the far edge 0.17. A press traveled 1.38 pixels at the center and 1.59 and 1.17 at the edges. The left-side press mirrored those distances. A soft contact shadow gathers at the foot of the front bevel during a press. The faint circular glint takes its tint from the key’s finish, stretches along the pointer’s motion, and rounds out as the pointer settles. Keyboard focus puts the light at the center. Reduced motion retains the focus and contact cues.
+
+The fixed gutter gets a pointer-positioned contrast fade over 320 ms while the cap keeps its finish. The legend’s 3-pixel stroke uses 7% of its text color behind a 750-weight fill.
 
 The desktop and phone checks covered eight widths from 320 to 1280 CSS pixels. The header stayed on a single row, and the keys measured at least 44 pixels high. On a touch screen, releasing the waitlist key focused the email field. The lowest resting label contrast calculated from the seven face colors was 4.57:1 for beige and pink.
 
@@ -39,6 +63,8 @@ Use case: illustration-story. A standalone landscape spot illustration for Pud�
 ## Pud Editions
 
 The Pud Editions archive holds 55 interactive landing-page studies and the Crash Test × Night Shift remix. Each study has a direct URL. The bookmark beside a title saves it to a shortlist in the current browser. The arrows stay within the selected round. [Open the archive](https://pud.dev/editions) · [PR #20 and the preview reels](https://github.com/PudHQ/pud/pull/20)
+
+Swatches replays one search in three settings. Observation puts the index in a lit viewing chamber. Signal draws four signed input bits as square waves on a black field. Projection plots signed values around an amber dial. The marker follows the same inputs in each view. The square wave and editorial spacing draw on Rory’s editor and Datamatics work. The lit chamber draws on the nested windows and illuminated recesses in *Maniac*’s production design. [Open Swatches](https://pud.dev/editions/swatches) · [PaulStretch](https://music.rorz.io/stretch) · [Datamatics](https://datamatics.rorz.io/) · [Alex DiGerlando on the set](https://www.intjournal.com/alex-digerlando)
 
 ### Round one
 

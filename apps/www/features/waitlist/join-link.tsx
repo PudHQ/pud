@@ -14,7 +14,7 @@ function focusSignup(event: MouseEvent<HTMLAnchorElement>) {
 export function JoinWaitlistLink() {
   return (
     <KeycapLink href="/#waitlist" variant="beige-pink" onClick={focusSignup}
-      face={{ className: "px-2.5 sm:px-3.5 phone:px-1" }}
+      face={{ className: "px-2.5 sm:px-3.5 phone:px-1 compact-nav:px-0.5" }}
       className="shrink-0 whitespace-nowrap phone:text-xs">
       Join waitlist
     </KeycapLink>

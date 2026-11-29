@@ -237,6 +237,9 @@ export function EditionGallery({ round }: { round: Round }) {
           >
             Shortlist <span>{saved.length}</span>
           </button>
+          <a href="/editions/swatches" className={`${tab} sm:ms-auto`}>
+            Swatches <span aria-hidden="true">↗</span>
+          </a>
         </nav>
         {!shortlist && round === 2 && (
           <FeaturedRemix saved={saved.includes(featuredRemix.slug)} onToggle={toggle} />

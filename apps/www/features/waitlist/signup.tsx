@@ -41,19 +41,19 @@ export function WaitlistSignup() {
   }, [state]);
 
   return (
-    <div className="mt-6 w-full max-w-lg" data-status={state.status}>
+    <div className="w-full min-w-0 max-w-lg md:max-w-none" data-status={state.status}>
       {state.status !== "joined" && (
         <form
-          className="grid grid-cols-signup items-start gap-x-2"
+          className="grid grid-cols-signup items-start gap-x-2 sm:gap-x-2.5"
           action={nativeAction}
           onSubmit={submit}
           onInvalid={() => analytics?.capture("alpha_signup_result", { outcome: "invalid" })}
           aria-labelledby="waitlist-title"
           aria-busy={pending}
         >
-          <label className="col-span-2 mb-2 text-signup-label leading-4 font-interface" htmlFor="alpha-entry">Email address</label>
+          <label className="sr-only" htmlFor="alpha-entry">Email address</label>
           <input
-            className="min-h-12.5 w-full min-w-0 scroll-my-16 rounded-md border border-stone-400 bg-stone-50 px-3 text-ink inset-shadow-sm inset-shadow-stone-900/10
+            className="min-h-14 w-full min-w-0 scroll-my-16 rounded-md border border-zinc-500 bg-zinc-50 px-3 text-ink shadow-xs shadow-white/85 inset-shadow-sm inset-shadow-zinc-900/20
               placeholder:text-neutral-500 aria-invalid:border-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             ref={email}
             id="alpha-entry"
@@ -61,15 +61,15 @@ export function WaitlistSignup() {
             type="email"
             autoComplete="email"
             maxLength={254}
-            placeholder="you@example.com"
+            placeholder="Email address"
             required
             defaultValue={state.email}
             aria-invalid={state.status === "invalid"}
             aria-describedby={state.status === "invalid" ? "email-error" : "waitlist-help"}
           />
           <KeycapButton
-            variant="maroon"
-            className="min-h-12.5 font-bold whitespace-nowrap disabled:cursor-progress"
+            variant="vermilion"
+            className="min-h-14 font-black whitespace-nowrap disabled:cursor-progress"
             type="submit"
             disabled={pending}
           >

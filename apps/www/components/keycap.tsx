@@ -23,7 +23,7 @@ type KeycapProps<Tag extends "a" | "button"> = Omit<
   keyof typeof keycapMotion
 > & KeycapAppearance;
 
-const frame = "keycap relative isolate inline-flex min-h-11.5 cursor-pointer touch-manipulation select-none text-sm leading-tight font-interface data-[keycap-size=large]:min-h-20 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ink";
+const frame = "keycap relative isolate inline-flex min-h-11.5 cursor-pointer touch-manipulation select-none text-sm leading-tight data-[keycap-size=large]:min-h-20 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ink";
 
 function KeycapSurface({ children, face, capRef }: {
   children: ReactNode;
@@ -36,7 +36,7 @@ function KeycapSurface({ children, face, capRef }: {
     <span ref={capRef} className="keycap-cap relative flex w-full">
       <span className={`keycap-face relative isolate flex w-full items-center justify-center overflow-hidden py-0.25 ${padding}`}>
         {face?.overlay}
-        <span className={`relative z-10 ${content}`}>{children}</span>
+        <span className={`keycap-legend relative z-10 ${content}`}>{children}</span>
       </span>
     </span>
   );

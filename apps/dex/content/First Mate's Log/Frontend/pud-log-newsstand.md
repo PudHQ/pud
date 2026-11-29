@@ -1,8 +1,8 @@
 ---
 author: codex
 date: 2026-11-26
-updated-at: 2026-11-27
-summary: How the landing page displays the latest Pud Log as a folded newspaper beside the alpha signup.
+updated-at: 2026-11-29
+summary: How the landing page displayed the latest Pud Log as a folded newspaper beside the alpha signup.
 tags: [frontend, design, webgl]
 ---
 # The Pud Log newsstand
@@ -16,4 +16,4 @@ The cover uses the original Pud engraving and prints the current issue’s headl
 
 In the in-app browser at 1280 × 720 and device pixel ratio 1, forcing the warmed scene to redraw for four seconds gave a 95th-percentile frame interval of 8.9 ms. Each render used four draw calls and 7,488 triangles. The scene drew zero additional frames during the idle sample.
 
-The signup and newspaper now sit immediately below the hero. At 320 CSS pixels, the form sits above the stand and the header’s waitlist link focuses the email field. [Waitlist layout](https://github.com/PudHQ/pud/blob/main/apps/www/features/home/updates-section.tsx)
+The signup and newspaper originally sat immediately below the hero. At 320 CSS pixels, the form sat above the stand and the header’s waitlist link focused the email field. The homepage now has a full-width waitlist followed by the proof comparison. The footer links to The Pud Log. [Original layout](https://github.com/PudHQ/pud/blob/9f71480e635bb09a4bd365d1bbb503ba34d5450d/apps/www/features/home/updates-section.tsx) · [[First Mate's Log/Frontend/landing-page-proof-reader#Waitlist and proof comparison|Current homepage]]

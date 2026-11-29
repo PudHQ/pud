@@ -47,15 +47,15 @@ export function GitHubStarSpotlight({ href, children }: { href: string; children
         className="group shrink-0 whitespace-nowrap data-spotlight:z-50 focus-visible:z-50 phone:text-xs"
         face={{
           className: "px-2.5 phone:px-0.5",
-          contentClassName: `flex items-center gap-2 leading-none phone:gap-1 small-phone:has-data-star-count:grid
-            small-phone:grid-flow-col small-phone:content-center small-phone:justify-items-start small-phone:gap-x-1.5 small-phone:gap-y-0.5`,
+          contentClassName: `flex items-center gap-2 leading-none phone:gap-1 compact-nav:has-data-star-count:grid
+            compact-nav:grid-flow-col compact-nav:content-center compact-nav:justify-items-start compact-nav:gap-x-1.5 compact-nav:gap-y-0.5`,
           overlay: <ChargedSurface meter={chargeFill} />,
         }}
         accessory={<><StarHalo /><OctocatSpeech line={speech} /></>}>
         <span ref={medallion} aria-hidden="true" className="relative grid size-7.5 shrink-0 place-items-center rounded-full
           border border-slate-500/65 bg-linear-to-br from-slate-800 via-slate-950 to-black inset-shadow-sm inset-shadow-black
           group-data-charging:border-sky-200/80 group-data-charging:from-blue-950 motion-safe:transition-colors
-          motion-safe:duration-220 phone:size-6 small-phone:row-span-2">
+          motion-safe:duration-220 phone:size-6 compact-nav:row-span-2">
           <Octocat />
           <span className="absolute inset-0 opacity-[var(--star-power,0)]">
             <span className="absolute -top-1 -right-0.5 size-2.5 clip-octocat-bolt bg-cyan-100 motion-safe:group-data-energized:animate-star-twinkle-hot" />

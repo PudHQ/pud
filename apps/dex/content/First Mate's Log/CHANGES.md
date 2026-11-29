@@ -12,7 +12,8 @@ tags: [changelog, codex]
 
 ## 2026-11-29
 
-- Recorded the Marble-inspired caps, seven finishes, scaled bevels, pointer-weighted travel, raycast study, and press contact shadow in [[First Mate's Log/Frontend/landing-page-proof-reader#Mechanical keys|Mechanical keys]].
+- Recorded the shared landing-page rails, aligned waitlist, QA bar replay, PudDex reveal and neon navbar, cork and paper rendering, keycap finish, and interactive Swatches in [[First Mate's Log/Frontend/landing-page-proof-reader|The landing page proof reader]].
+- Updated [[First Mate's Log/Frontend/pud-log-newsstand|The Pud Log newsstand]] with its move to a footer link.
 - Recorded the gloss-black cap, full-cap lighting, and faster full-charge rattle in [[First Mate's Log/Frontend/github-star-spotlight|GitHub star spotlight]].
 
 ## 2026-11-28

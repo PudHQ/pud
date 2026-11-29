@@ -6,8 +6,8 @@ const proofGuide = `${dexOrigin}/notes/handbook/engineering/verification/lean/ch
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="case-shell mx-gutter mt-gutter rounded-xl md:rounded-2xl">
-      <div className="mx-auto grid max-w-6xl items-center gap-y-6 px-6 py-9 sm:px-10 sm:py-12 md:grid-cols-12 md:gap-x-8 lg:py-16">
+    <section aria-labelledby="hero-title" className="home-case case-shell rounded-2xl">
+      <div className="home-inner grid items-center gap-y-6 py-9 sm:py-12 md:grid-cols-12 md:gap-x-8 lg:py-16">
         <img src="/pud.svg" alt="Pud, a caramel pudding with glasses and a bow tie"
           width="1348" height="1372" fetchPriority="high"
           className="w-24 justify-self-center sm:w-32 md:col-span-5 md:w-4/5 md:max-w-72 lg:max-w-80" />
