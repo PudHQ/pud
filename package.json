@@ -1,5 +1,5 @@
 {
-  "name": "pud-mono",
+  "name": "@pud.dev/monorepo",
   "version": "0.0.1",
   "private": true,
   "type": "module",
@@ -16,8 +16,10 @@
     "build": "\"$npm_execpath\" run --filter './apps/*' build",
     "build:www": "\"$npm_execpath\" run --cwd apps/www build",
     "build:dex": "\"$npm_execpath\" run --cwd apps/dex build",
-    "preview:www": "\"$npm_execpath\" run --cwd apps/www preview",
-    "preview:dex": "\"$npm_execpath\" run --cwd apps/dex preview",
+    "preview:www": "\"$npm_execpath\" run --cwd apps/www preview:local",
+    "preview:dex": "\"$npm_execpath\" run --cwd apps/dex preview:local",
+    "deploy:preview:www": "\"$npm_execpath\" run --cwd apps/www preview",
+    "deploy:preview:dex": "\"$npm_execpath\" run --cwd apps/dex preview",
     "deploy:www": "\"$npm_execpath\" run --cwd apps/www deploy",
     "deploy:dex": "\"$npm_execpath\" run --cwd apps/dex deploy",
     "check:skills": "\"$npm_execpath\" ./scripts/check-skills.ts",
@@ -25,13 +27,13 @@
     "test": "\"$npm_execpath\" test ./apps ./packages",
     "typecheck": "\"$npm_execpath\" run --workspaces typecheck",
     "pack:cli": "\"$npm_execpath\" ./packages/pud/scripts/pack.ts",
-    "pud": "\"$npm_execpath\" packages/pud/src/cli.ts",
+    "pud.dev": "\"$npm_execpath\" packages/pud/src/cli.ts",
     "compat:check": "\"$npm_execpath\" experiments/compatibility/measure.ts",
     "compat:update": "\"$npm_execpath\" experiments/compatibility/measure.ts --update",
     "alpha:list": "\"$npm_execpath\" run --cwd apps/www alpha:list"
   },
   "devDependencies": {
-    "@pud.dev/lib": "workspace:*",
+    "pud.dev": "workspace:*",
     "@types/bun": "catalog:",
     "typescript": "catalog:",
     "@biomejs/biome": "catalog:"
