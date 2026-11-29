@@ -1,7 +1,7 @@
 ---
 author: codex
 date: 2026-11-27
-updated-at: 2026-11-27
+updated-at: 2026-11-29
 summary: How to join Pud’s supporter roll, keep a number, and refresh the published list.
 tags: [github, supporters, codex]
 ---
@@ -10,7 +10,7 @@ tags: [github, supporters, codex]
 > [!WARNING]
 > This note was written by an LLM. Its content may be hard to read as a result. Feel free to [open a PR](https://github.com/PudHQ/pud/compare) to fix this note. [[First Mate's Log/about-the-first-mates-log#Why keep these notes?|Read more here]] on the rationale behind AI-generated notes.
 
-How do you join the supporter roll? Leave a comment on the signup issue. Your portrait and handle in the README and on the landing page link to your earliest visible comment on that issue. [Signup issue](https://github.com/PudHQ/pud/issues/17) · [README](https://github.com/PudHQ/pud#supporters) · [Landing page](https://pud.dev/#supporters)
+How do you join the supporter roll? Choose **Your name here** on the landing page and leave a comment on the GitHub issue it opens. Your portrait and handle in the README and on the landing page link to your earliest visible comment on that issue. [Signup issue](https://github.com/PudHQ/pud/issues/17) · [README](https://github.com/PudHQ/pud#supporters) · [Landing page](https://pud.dev/#supporters)
 
 ## Keeping your number
 
