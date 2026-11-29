@@ -31,6 +31,8 @@ Then ask the user to clarify what they want you to do with that issue URL.
 
 > If you're using Codex, make sure you set the name of your chat to something useful / relevant, and reasonably concise. Include the issue number inside the title too.
 
+> IF YOU ARE WORKING ON MAIN -- do not create a new branch, issue, or PR unless your human asks you to. <- This is important to not disrupt `main` work!!
+
 ## Branches
 
 All new issue work should be done on a new branch per issue, in the following format:
