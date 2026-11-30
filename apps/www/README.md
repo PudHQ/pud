@@ -10,7 +10,7 @@ The dev server applies local D1 migrations on startup. The form saves one entry 
 
 ## Source layout
 
-[The home route](app/page.tsx) puts the [waitlist tray](features/waitlist/waitlist-section.tsx), [linear-search comparison](features/home/proof-comparison.tsx), and [QA bar replay](features/home/qa-bar/section.tsx) between the hero and the PudDex terminal. The home grid shares an outer rail for case edges and an inner rail for content. Put the case on `home-case` and its inner container on `home-inner`. [Shared styles](app/styles.css)
+[The home route](app/page.tsx) puts the [tear-off waitlist flyer](features/waitlist/waitlist-flyer.tsx), [half-cent comparison](features/home/proof-comparison.tsx), [human and agent quickstarts](features/home/getting-started.tsx), and [two playable handhelds](features/home/qa-bar/section.tsx) between the hero and the PudDex terminal. The home grid shares an outer rail for case edges and an inner rail for content. Put the case on `home-case` and its inner container on `home-inner`. [Shared styles](app/styles.css)
 
 - [Components](components) holds site navigation and the scene primitives shared by the terminal and newspaper.
 - [Features](features) holds the home sections, GitHub spotlight, PudDex terminal, newsstand, waitlist and [supporter roll](../dex/content/Handbook/Engineering/supporter-roll.md). The Dex scene groups the factory and office models separately.

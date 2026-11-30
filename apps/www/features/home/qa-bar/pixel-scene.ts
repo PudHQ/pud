@@ -1,17 +1,17 @@
-import type { BarScene } from "./orders";
+import { dmg, paintTestboyBalloon, paintTestboyGuide, paintTestboyHud, testboyRoomHeight, testboyScreen } from "./dmg-display";
+import { atBar, atStool, bar, type Game, readout, stool } from "./game";
+import { barScenes } from "./orders";
 
-export const screen = { width: 192, height: 108 };
-export const walkIn = 950;
-export const guestWalkIn = 700;
-export const ignition = 2250;
+export const screen = { width: 192, height: 125 };
+export const ignition = 650;
 
 type Pixel = CanvasRenderingContext2D;
 type SpriteInk = Readonly<Record<string, string>>;
 
 const olive = {
-  dark: "#1d261f", shade: "#324132", wall: "#495940", wood: "#63734d",
-  floor: "#748459", plank: "#859360", light: "#b0bc76", shine: "#d7df9d",
-  cloth: "#8da46d", seam: "#526b44", face: "#c8ce86", brass: "#dce5a1",
+  dark: dmg.ink, shade: dmg.depth, wall: dmg.middle, wood: dmg.depth,
+  floor: dmg.paper, plank: dmg.middle, light: dmg.paper, shine: dmg.paper,
+  cloth: dmg.middle, seam: dmg.depth, face: dmg.paper, brass: dmg.paper,
 };
 const amber = {
   dark: "#261e26", shade: "#413032", wall: "#57403a", wood: "#794b38",
@@ -183,7 +183,7 @@ function paintRoom(ctx: Pixel, p: Palette, entering: boolean) {
   rect(ctx, p.wood, 0, 6, screen.width, 2);
   rect(ctx, p.shade, 0, 41, screen.width, 10);
   rect(ctx, p.dark, 0, 43, screen.width, 1);
-  rect(ctx, p.floor, 0, 51, screen.width, 57);
+  rect(ctx, p.floor, 0, 51, screen.width, screen.height - 51);
   for (let y = 54, row = 0; y < screen.height; y += 9, row++) {
     rect(ctx, p.wood, 0, y, screen.width);
     for (let x = 8 - (row % 2) * 13; x < screen.width; x += 41) {
@@ -269,17 +269,16 @@ function testerInk(p: Palette): SpriteInk {
 function paintFire(ctx: Pixel, elapsed: number, reduced: boolean) {
   const time = reduced ? 650 : elapsed;
   const frame = Math.floor(time / 115);
-  const ink = { r: "#a13630", o: "#ee5431", a: "#fa9038", y: "#ffd475" };
-  rect(ctx, "#26161b50", 0, 0, screen.width, screen.height);
+  const ink = { r: dmg.ink, o: dmg.depth, a: dmg.middle, y: dmg.paper };
   for (const [index, { x, floor, scale, delay }] of kindling.entries()) {
     if (time < delay) continue;
     const shown = Math.min(flame.length, 6 + Math.floor((time - delay) / 16));
     const flicker = (frame + index) % 3;
     const y = floor - shown * scale;
-    rect(ctx, "#e05f3538", x - 3, floor - 3, 18 * scale + 8, 8);
+    rect(ctx, dmg.middle, x - 3, floor - 3, 18 * scale + 8, 5);
     if (shown >= 16) {
-      rect(ctx, "#523731", x + 5 + flicker, y - 8, 11 * scale, 5);
-      rect(ctx, "#47332b", x + 10 + flicker, y - 13, 12 * scale, 5);
+      rect(ctx, dmg.depth, x + 5 + flicker, y - 8, 11 * scale, 5);
+      rect(ctx, dmg.middle, x + 10 + flicker, y - 13, 12 * scale, 5);
       rect(ctx, ink.a, x + 6 + flicker * 3, y - 3 - flicker, scale, scale);
     }
     const visibleFlame = flame.slice(-shown);
@@ -295,36 +294,86 @@ function paintFire(ctx: Pixel, elapsed: number, reduced: boolean) {
   }
 }
 
-export function paintReplay(ctx: Pixel, scene: BarScene, index: number, elapsed: number, reduced: boolean) {
-  const p = olive;
-  const walk = index === 0 && elapsed < walkIn && !reduced;
-  const guestEntering = scene.kind === "bathroom" && elapsed < guestWalkIn && !reduced;
-  paintRoom(ctx, p, (walk || guestEntering) && elapsed < 345);
+function paintWorld(ctx: Pixel, game: Game, p: Palette, elapsed: number, reduced: boolean) {
+  const scene = game.dialogue === null ? undefined : barScenes[game.dialogue];
+  const guestEntering = game.mode === "fire" && elapsed < ignition && !reduced;
+  paintRoom(ctx, p, guestEntering && elapsed < 240);
   sprite(ctx, { "#": p.dark, f: p.shine, l: p.light, s: p.wood }, bartender, 111, 45);
   paintBar(ctx, p);
   paintSeat(ctx, p, 122, 81);
   paintSeat(ctx, p, 155, 81);
-  const progress = walk ? elapsed / walkIn : 1;
-  const step = Math.floor(elapsed / 85) % 2;
-  const x = Math.round(15 + 76 * progress);
-  const feet = Math.round(Math.min(1, progress * 3.2) * 11) + 80;
-  rect(ctx, p.wood, x + 1, feet, 16, 3);
-  sprite(ctx, testerInk(p), walk ? testerWalk[step] : tester, x, feet - 22);
+  if (game.mode === "room" && !game.dialogue) {
+    const wantsSeat = game.model === "pudboy-color" && game.progress > 0;
+    const target = wantsSeat ? stool : bar;
+    const x = target.x + (wantsSeat ? 6 : 0);
+    const y = wantsSeat ? 72 : 47;
+    const reachable = wantsSeat ? atStool(game) : atBar(game);
+    const color = reachable ? p.shine : (game.model === "testboy" ? dmg.middle : p.light);
+    rect(ctx, p.dark, x - 4, y - 1, 9, 4);
+    rect(ctx, p.dark, x - 2, y + 3, 5, 3);
+    rect(ctx, color, x - 3, y, 7, 2);
+    rect(ctx, color, x - 1, y + 2, 3, 2);
+  }
+  const x = game.x - 8;
+  rect(ctx, p.wood, x + 1, game.y, 15, 3);
+  ctx.save();
+  ctx.translate(game.facing === "left" ? x + 16 : x, game.y - 22);
+  ctx.scale(game.facing === "left" ? -1 : 1, 1);
+  const walking = game.stride > 0 && game.dialogue === null && !reduced;
+  sprite(ctx, testerInk(p), walking ? testerWalk[game.stride % 2] : tester, 0, 0);
+  ctx.restore();
 
-  if (scene.kind === "bathroom") {
-    const approach = reduced ? 1 : Math.min(1, elapsed / guestWalkIn);
+  if (game.mode === "fire") {
+    const approach = reduced ? 1 : Math.min(1, elapsed / ignition);
     const guestX = Math.round(12 + 37 * approach);
     rect(ctx, p.wood, guestX, 91, 14, 2);
     sprite(ctx, { "#": p.dark, l: p.light, h: p.shade, f: p.face }, guest, guestX, 76);
-    if (elapsed >= ignition) paintFire(ctx, elapsed - ignition, reduced);
-  } else if (scene.lizard) {
+    if (reduced || elapsed >= ignition) paintFire(ctx, elapsed - ignition, reduced);
+  } else if (scene?.kind === "order" && scene.lizard) {
     sprite(ctx, { "#": p.dark, l: p.shine, c: p.cloth }, lizard, 94, 54);
-  } else if (index === 0 && elapsed > walkIn + 240) {
+  } else if (game.model === "pudboy-color" && game.progress > 0) {
+    paintMug(ctx, p, game.x + (game.facing === "right" ? 6 : -18), game.y - 15);
+  } else if (game.dialogue === 0) {
     paintMug(ctx, p, 103, 52);
   }
 }
 
-export function paintPint(ctx: Pixel, elapsed: number, still: boolean) {
+export function displayReadout(game: Game, fireRevealed: boolean) {
+  return game.mode === "fire" && !fireRevealed ? { title: "A customer walks in.", action: "" } : readout(game);
+}
+
+export function paintGame(ctx: Pixel, game: Game, elapsed: number, reduced: boolean) {
+  if (game.model === "pudboy-color") {
+    if (game.mode === "cheers") paintPint(ctx, elapsed, reduced || elapsed > 2200);
+    else paintWorld(ctx, game, amber, elapsed, reduced);
+    return;
+  }
+  if (game.panel === "guide") {
+    const orderCount = barScenes.length - 1;
+    paintTestboyGuide(ctx, Math.min(game.progress, orderCount), orderCount);
+    return;
+  }
+
+  const width = testboyScreen.width;
+  const left = Math.min(screen.width - width, Math.max(0, game.x - width / 2));
+  const cameraX = game.mode === "fire" ? Math.min(left, 8) : left;
+  const cameraY = Math.min(screen.height - testboyRoomHeight, Math.max(0, game.y - 102));
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, width, testboyRoomHeight);
+  ctx.clip();
+  ctx.translate(-cameraX, -cameraY);
+  paintWorld(ctx, game, olive, elapsed, reduced);
+  ctx.restore();
+
+  const scene = game.dialogue === null ? undefined : barScenes[game.dialogue];
+  const fireRevealed = reduced || elapsed >= ignition;
+  if (scene?.kind === "order") paintTestboyBalloon(ctx, scene.lines, game.x + 3 - cameraX, game.y - 18 - cameraY);
+  if (scene?.kind === "bathroom" && fireRevealed) paintTestboyBalloon(ctx, scene.lines, 58 - cameraX, 80 - cameraY);
+  paintTestboyHud(ctx, displayReadout(game, fireRevealed));
+}
+
+function paintPint(ctx: Pixel, elapsed: number, still: boolean) {
   const p = amber;
   rect(ctx, p.wall, 0, 0, screen.width, screen.height);
   rect(ctx, p.shade, 0, 0, screen.width, 11);
@@ -370,11 +419,11 @@ export function paintPint(ctx: Pixel, elapsed: number, still: boolean) {
     paintMug(ctx, p, 110, 71, 2);
   }
 
-  rect(ctx, p.dark, 0, 92, screen.width, 16);
+  rect(ctx, p.dark, 0, 92, screen.width, screen.height - 92);
   rect(ctx, p.plank, 0, 93, screen.width, 9);
   rect(ctx, p.light, 0, 93, screen.width);
   rect(ctx, p.wood, 0, 98, screen.width);
-  rect(ctx, p.wood, 0, 103, screen.width, 5);
+  rect(ctx, p.wood, 0, 103, screen.width, screen.height - 103);
   rect(ctx, p.light, 18, 95, 27);
   rect(ctx, p.wood, 143, 96, 30);
 }

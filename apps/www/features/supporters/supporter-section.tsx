@@ -96,9 +96,14 @@ export function SupporterSection() {
           <li className={cardSlot}>
             <PinnedPolaroid href={signupUrl} pinIndex={members.length} curl={curl} invitation
               aria-label="Your name here. Say hi on GitHub to join the supporter roll.">
-              <span className="flex aspect-square flex-col items-center justify-center gap-4 rounded-xs bg-vermilion/10 text-wordmark-domain">
-                <span aria-hidden="true" className="relative -rotate-6 rounded-xl bg-wordmark-domain px-2.5 py-1 font-pixel text-4xl/none font-bold text-paper after:absolute after:-bottom-1 after:left-3 after:size-2.5 after:rotate-45 after:bg-wordmark-domain">???</span>
-                <span className="text-xs font-semibold underline decoration-current/40 underline-offset-2 group-hover:decoration-current group-focus-visible:decoration-current">
+              <span className="invitation-foil relative isolate flex aspect-square flex-col items-center justify-end overflow-hidden rounded-xs pb-2">
+                <span aria-hidden="true" className="foil-portrait pointer-events-none absolute inset-x-[16%] top-[8%] h-[67%] select-none">
+                  <span className="foil-question absolute top-[24%] left-1/2 z-2 -translate-x-1/2 -rotate-3 rounded-sm bg-slate-950 px-1.5 pb-0.5 font-pixel text-2xl/none font-bold text-stone-50 sm:text-3xl/none">???</span>
+                </span>
+                <span aria-hidden="true" className="foil-glints pointer-events-none absolute inset-0">
+                  <i /><i /><i /><i />
+                </span>
+                <span className="relative z-2 rounded-xs bg-slate-950/90 px-1.5 py-0.5 text-xs leading-tight font-semibold text-white decoration-current/60 underline-offset-2 group-hover:underline group-focus-visible:underline">
                   Say hi on GitHub <span aria-hidden="true">↗</span>
                 </span>
               </span>

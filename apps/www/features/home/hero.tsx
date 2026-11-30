@@ -19,10 +19,14 @@ export function Hero() {
           <p className="mt-5 max-w-md text-base leading-relaxed text-neutral-700 lg:mt-6 lg:text-lg">
             Tests tell you what happened on the inputs you tried. With Pud, you can state a rule in TypeScript and prove it for every input the rule covers.
           </p>
-          <KeycapLink href={proofGuide} variant="white" target="_blank" rel="noopener"
-            className="mt-4 max-w-full text-left small-phone:text-xs">
-            Read the linear search proof <span aria-hidden="true" className="font-mono">↗</span>
-          </KeycapLink>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <KeycapLink href="#get-started" variant="white">
+              Get started <span aria-hidden="true" className="font-mono">↓</span>
+            </KeycapLink>
+            <a href={proofGuide} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold underline decoration-stone-400 underline-offset-3 hover:decoration-ink focus-visible:outline-2">
+              Read a proof <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

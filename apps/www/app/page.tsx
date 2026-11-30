@@ -1,5 +1,6 @@
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { GettingStarted } from "@/features/home/getting-started";
 import { Hero } from "@/features/home/hero";
 import { ProofComparison } from "@/features/home/proof-comparison";
 import { QaBarSection } from "@/features/home/qa-bar/section";
@@ -15,6 +16,7 @@ export default function HomePage() {
         <Hero />
         <WaitlistSection />
         <ProofComparison />
+        <GettingStarted />
         <QaBarSection />
         <DexSection />
         <SupporterSection />

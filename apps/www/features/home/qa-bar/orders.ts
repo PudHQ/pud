@@ -12,12 +12,11 @@ function formatCharge(cents: bigint) {
   return remainder === 0n ? `$${dollars}` : `$${dollars}.${remainder.toString().padStart(2, "0")}`;
 }
 
-function order(lines: readonly string[], duration: number, items: readonly Line[], expected: bigint) {
+function order(lines: readonly string[], items: readonly Line[], expected: bigint) {
   const actual = items.reduce((tab, [item, quantity]) => tab + quoteLine(item, quantity), 0n);
   return {
     kind: "order" as const,
     lines,
-    duration,
     charge: formatCharge(actual),
     mismatch: actual === expected ? undefined : formatCharge(expected),
     lizard: items.some(([item]) => item === lizard),
@@ -25,13 +24,11 @@ function order(lines: readonly string[], duration: number, items: readonly Line[
 }
 
 export const barScenes = [
-  order(["A beer, please."], 2700, [[beer, 1n]], 600n),
-  order(["Zero beers."], 1500, [[beer, 0n]], 0n),
-  order(["Minus two beers."], 1600, [[beer, -2n]], 0n),
-  order(["A million beers."], 1750, [[beer, 1_000_000n]], 600_000_000n),
-  order(["Two beers and", "a root beer."], 1800, [[beer, 2n], [rootBeer, 1n]], 1600n),
-  order(["One lizard."], 1750, [[lizard, 1n]], 0n),
-  { kind: "bathroom", lines: ["Where’s the", "bathroom?"], duration: 4000 },
+  order(["A beer, please."], [[beer, 1n]], 600n),
+  order(["Zero beers."], [[beer, 0n]], 0n),
+  order(["Minus two beers."], [[beer, -2n]], 0n),
+  order(["A million beers."], [[beer, 1_000_000n]], 600_000_000n),
+  order(["Two beers and", "a root beer."], [[beer, 2n], [rootBeer, 1n]], 1600n),
+  order(["One lizard."], [[lizard, 1n]], 0n),
+  { kind: "bathroom", lines: ["Where’s the", "bathroom?"] },
 ] as const;
-
-export type BarScene = (typeof barScenes)[number];

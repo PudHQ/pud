@@ -1,25 +1,91 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { KeycapButton } from "@/components/keycap";
+import { dmg, testboyScreen } from "./dmg-display";
+import { bar, isDirection, type Control, type Game, type Model, newGame, play, quoteRules, readout, stool } from "./game";
+import { Handheld } from "./handheld";
 import { barScenes } from "./orders";
-import { guestWalkIn, ignition, paintPint, paintReplay, screen, walkIn } from "./pixel-scene";
+import { displayReadout, ignition, paintGame, screen } from "./pixel-scene";
 
-type Playback = "ready" | "playing" | "paused" | "finished";
-type Position = { index: number; elapsed: number };
-type Still = { index: number; speaking: boolean; result: boolean };
+type DebugWindow = Window & {
+  render_game_to_text?: () => string;
+  advanceTime?: (ms: number) => void | Promise<void>;
+  __vt_pending?: Set<unknown>;
+};
 
-const finalIndex = barScenes.length - 1;
-const initialPosition = { index: 0, elapsed: barScenes[0].duration - 1 };
-const sceneStarts = barScenes.map((_, index) => barScenes.slice(0, index).reduce((sum, scene) => sum + scene.duration, 0));
-const monitor = "relative isolate overflow-hidden border-y border-black bg-neutral-900 @container";
-const screenClass = "block h-auto w-full [image-rendering:pixelated]";
-const playLabel = { ready: "Play", playing: "Pause", paused: "Resume", finished: "Replay" };
+const stepTime = 75;
 
-function stillAt({ index, elapsed }: Position): Still {
-  if (index === finalIndex) return { index, speaking: elapsed >= guestWalkIn, result: elapsed >= ignition };
-  const approach = index === 0 ? walkIn : 0;
-  return { index, speaking: elapsed >= approach, result: elapsed >= approach + 350 };
+function useGame(model: Model) {
+  const [game, setGame] = useState(() => newGame(model));
+  const [pressed, setPressed] = useState<ReadonlySet<Control>>(() => new Set());
+  const current = useRef(game);
+  const inputs = useRef(new Map<string, Control>());
+  const repeatTime = useRef(0);
+
+  const act = useCallback((input: Control) => {
+    const next = play(current.current, input);
+    if (next === current.current) return;
+    current.current = next;
+    setGame(next);
+  }, []);
+
+  const advance = useCallback((ms: number) => {
+    const direction = Array.from(inputs.current.values()).findLast(isDirection);
+    if (!direction) return;
+    repeatTime.current += ms;
+    while (repeatTime.current >= stepTime) {
+      repeatTime.current -= stepTime;
+      act(direction);
+    }
+  }, [act]);
+
+  function hold(control: Control, source: string) {
+    if (inputs.current.has(source)) return;
+    inputs.current.set(source, control);
+    setPressed(new Set(inputs.current.values()));
+    if (isDirection(control)) repeatTime.current = -80;
+    act(control);
+  }
+
+  function release(source: string) {
+    if (!inputs.current.delete(source)) return;
+    setPressed(new Set(inputs.current.values()));
+  }
+
+  const clear = useCallback(() => {
+    if (!inputs.current.size) return;
+    inputs.current.clear();
+    setPressed(new Set());
+  }, []);
+
+  useEffect(() => {
+    function whenHidden() { if (document.hidden) clear(); }
+    window.addEventListener("blur", clear);
+    document.addEventListener("visibilitychange", whenHidden);
+    return () => {
+      window.removeEventListener("blur", clear);
+      document.removeEventListener("visibilitychange", whenHidden);
+    };
+  }, [clear]);
+
+  const moving = Array.from(pressed).some(isDirection);
+  useEffect(() => {
+    if (!moving || (import.meta.env.DEV && (window as DebugWindow).__vt_pending)) return;
+    const id = window.setInterval(() => advance(stepTime), stepTime);
+    return () => window.clearInterval(id);
+  }, [advance, moving]);
+
+  const snapshot = useCallback(() => {
+    const state = current.current;
+    const scene = state.dialogue === null ? undefined : barScenes[state.dialogue];
+    return {
+      mode: state.mode, panel: state.panel, progress: state.progress,
+      player: { x: state.x, y: state.y }, goal: state.model === "pudboy-color" && state.progress ? stool : bar,
+      dialogue: scene?.lines.join(" "), ...readout(state),
+    };
+  }, []);
+
+  return { game, pressed, hold, release, clear, advance, snapshot };
 }
 
 function Dialogue({ lines, guest }: { lines: readonly string[]; guest: boolean }) {
@@ -52,171 +118,170 @@ function Dialogue({ lines, guest }: { lines: readonly string[]; guest: boolean }
   }, []);
 
   return (
-    <div aria-hidden="true" className={`pointer-events-none absolute top-0 aspect-15/7 w-3/5 ${guest ? "left-0" : "left-1/5"}`}>
+    <div aria-hidden="true" className={`pointer-events-none absolute top-0 aspect-15/7 w-2/3 ${guest ? "left-0" : "left-1/5"}`}>
       <canvas ref={paper} width={600} height={280} className="absolute inset-0 size-full drop-shadow-sm" />
       <div className="absolute top-[46%] left-1/2 flex w-4/5 -translate-1/2 flex-col items-center font-citrustime
-        text-center text-[clamp(.625rem,4cqw,1.3rem)] leading-[1.05] whitespace-nowrap text-ink">
+        text-center text-[clamp(.54rem,5.45cqw,.86rem)] leading-[1.02] whitespace-nowrap text-ink">
         {lines.map(line => <span key={line}>{line}</span>)}
       </div>
     </div>
   );
 }
 
-const rules = [
-  { condition: "Zero or negative quantity", charge: "$0" },
-  { condition: "Item off the menu", charge: "$0" },
-  { condition: "Menu item, positive quantity", charge: "Price × qty" },
-];
+function Guide({ color, progress }: { color: boolean; progress: number }) {
+  return (
+    <section aria-label={color ? "Three Lean-checked quote rules" : "Order progress"}
+      className={color ? "absolute inset-0 z-10 grid content-center gap-2 bg-amber-100 p-2 font-pixel leading-none text-stone-950" : "sr-only"}>
+      <strong className="text-[max(.83rem,8.6cqw)] font-bold">{color ? "Quote rules" : "Order checks"}</strong>
+      {color ? (
+        <dl className="grid gap-1.5 text-[max(.59rem,6cqw)]">
+          {quoteRules.map(({ condition, charge }) => (
+            <div key={condition} className="flex items-baseline justify-between gap-x-1 border-b border-amber-950/20 pb-0.5">
+              <dt>{condition}</dt><dd className="shrink-0 font-bold">{charge}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p className="max-w-36 text-[max(.66rem,6.9cqw)]">
+          {Math.min(progress, 6)}/6 orders checked. At the bar, press A for the next order.
+        </p>
+      )}
+      <p className="font-mono text-[max(.48rem,4.45cqw)] font-semibold">B / SELECT · Close</p>
+    </section>
+  );
+}
 
-export function BarReplay() {
-  const left = useRef<HTMLCanvasElement>(null);
-  const right = useRef<HTMLCanvasElement>(null);
-  const position = useRef<Position>({ ...initialPosition });
-  const reduce = useRef(false);
-  const displayed = useRef(stillAt(initialPosition));
-  const [frame, setFrame] = useState(displayed.current);
-  const [playback, setPlayback] = useState<Playback>("ready");
-
-  const displayFrame = useCallback(() => {
-    const { index, elapsed } = position.current;
-    const next = stillAt(position.current);
-    const prior = displayed.current;
-    if (prior.index !== next.index || prior.speaking !== next.speaking || prior.result !== next.result) {
-      displayed.current = next;
-      setFrame(next);
-    }
-    const replay = left.current?.getContext("2d");
-    const pint = right.current?.getContext("2d");
-    if (replay) paintReplay(replay, barScenes[index], index, elapsed, reduce.current);
-    if (pint) paintPint(pint, sceneStarts[index] + elapsed, reduce.current || (index === finalIndex && next.result));
-  }, []);
+function Screen({ game }: { game: Game }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const shot = useRef({ mode: game.mode, elapsed: 0 });
+  const [fireRevealed, setFireRevealed] = useState(false);
+  const color = game.model === "pudboy-color";
+  const scene = game.dialogue === null ? undefined : barScenes[game.dialogue];
+  const result = displayReadout(game, fireRevealed);
+  const speaking = scene && (scene.kind !== "bathroom" || fireRevealed);
 
   useLayoutEffect(() => {
+    const ctx = canvas.current?.getContext("2d");
+    if (!ctx) return;
+    const context = ctx;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    function readPreference() {
-      reduce.current = preference.matches;
-      displayFrame();
-    }
-    readPreference();
-    preference.addEventListener("change", readPreference);
-    return () => preference.removeEventListener("change", readPreference);
-  }, [displayFrame]);
-
-  useEffect(() => {
-    if (playback !== "playing") return;
-    let lastTime = performance.now();
-    let lastPaint = lastTime;
-    let animation = 0;
-    function tick(now: number) {
-      const clock = position.current;
-      const duration = barScenes[clock.index].duration;
-      clock.elapsed += Math.max(0, Math.min(80, now - lastTime));
-      lastTime = now;
-      if (clock.elapsed >= duration) {
-        if (clock.index === finalIndex) {
-          clock.elapsed = duration - 1;
-          displayFrame();
-          setPlayback("finished");
-          return;
+    const effect = game.mode === "fire" || game.mode === "cheers";
+    if (shot.current.mode !== game.mode) shot.current = { mode: game.mode, elapsed: 0 };
+    const position = shot.current;
+    let frame = 0;
+    function paint() {
+      cancelAnimationFrame(frame);
+      const reduced = preference.matches;
+      const duration = game.mode === "fire" ? 2100 : 2350;
+      const animated = effect && !reduced && position.elapsed < duration;
+      const begin = performance.now() - position.elapsed;
+      let lastPaint = position.elapsed - 84;
+      setFireRevealed(game.mode === "fire" && (!animated || position.elapsed >= ignition));
+      function tick(now: number) {
+        const elapsed = now - begin;
+        position.elapsed = elapsed;
+        if (elapsed - lastPaint >= 83 || elapsed >= duration) {
+          paintGame(context, game, elapsed, false);
+          lastPaint = elapsed;
+          if (game.mode === "fire" && elapsed >= ignition) setFireRevealed(true);
         }
-        clock.index += 1;
-        clock.elapsed -= duration;
-        displayFrame();
-        lastPaint = now;
-      } else if (now - lastPaint >= 80) {
-        displayFrame();
-        lastPaint = now;
+        if (elapsed < duration) frame = requestAnimationFrame(tick);
       }
-      animation = requestAnimationFrame(tick);
+      if (animated) tick(performance.now());
+      else {
+        position.elapsed = effect ? duration : 0;
+        paintGame(context, game, position.elapsed, reduced);
+      }
     }
-    animation = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(animation);
-  }, [displayFrame, playback]);
+    paint();
+    preference.addEventListener("change", paint);
+    return () => {
+      cancelAnimationFrame(frame);
+      preference.removeEventListener("change", paint);
+    };
+  }, [game]);
 
-  function toggle() {
-    if (playback === "playing") {
-      setPlayback("paused");
-      return;
-    }
-    if (playback === "ready" || playback === "finished") position.current = { index: 0, elapsed: 0 };
-    displayFrame();
-    setPlayback("playing");
-  }
-
-  function step() {
-    const index = (position.current.index + 1) % barScenes.length;
-    position.current = { index, elapsed: barScenes[index].duration - 1 };
-    setPlayback(index === finalIndex ? "finished" : "paused");
-    displayFrame();
-  }
-
-  const scene = barScenes[frame.index];
-  const speech = scene.lines.join(" ");
-  const asking = scene.kind === "bathroom";
-  const output = asking ? (frame.result ? "The bar catches fire." : "") : (frame.result ? scene.charge : "");
-  const mismatch = !asking && frame.result ? scene.mismatch : undefined;
+  const status = (
+    <div role="status" aria-atomic="true" className={color ?
+      "grid flex-1 content-center gap-y-1 border-t border-current/30 px-1.5 py-0.5 text-center" : "sr-only"}>
+        {speaking && <span className="sr-only">{scene.lines.join(" ")} </span>}
+        <strong className="font-pixel text-[max(.66rem,7.5cqw)] leading-none font-bold">{result.title}</strong>
+        {!!result.action && <span className="font-mono text-[max(.51rem,5.13cqw)] leading-none font-semibold uppercase tracking-tight opacity-90">{result.action}</span>}
+    </div>
+  );
+  const guide = game.panel === "guide" && <Guide color={color} progress={game.progress} />;
+  if (!color) return (
+    <div className="relative size-full">
+      <div aria-hidden="true" className="size-full">
+        <canvas data-game-screen ref={canvas} {...testboyScreen} className="block size-full pixelated" style={{ backgroundColor: dmg.paper }} />
+      </div>
+      {status}
+      {guide}
+    </div>
+  );
 
   return (
-    <div className="grid min-w-0 gap-2.5 sm:gap-3 lg:grid-cols-2">
-      <article className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-neutral-800 bg-neutral-950 text-white">
-        <header className="flex items-baseline justify-between gap-2 px-3 py-2.5 sm:px-4">
-          <h3 className="font-pixel text-xl/none font-bold sm:text-2xl/none">Unit tests</h3>
-          <span className="font-mono text-xs tabular-nums text-lime-200">{frame.index + 1} / {barScenes.length}</span>
-        </header>
-        <div aria-hidden="true" className={monitor}>
-          <canvas ref={left} {...screen} className={screenClass} />
-          {frame.speaking && <Dialogue lines={scene.lines} guest={asking} />}
-        </div>
-        <div className="flex flex-1 flex-col">
-          <p role="status" aria-atomic="true" className="flex min-h-11 flex-wrap items-center justify-between gap-x-3
-            border-b border-white/15 px-3 py-2 text-sm sm:px-4">
-            <span className="font-mono text-xs text-lime-200">{asking ? "WALK-IN" : "TAB"}</span>
-            <span className="sr-only">{frame.speaking ? speech : "Walking into the bar."} </span>
-            <strong className="font-mono tabular-nums">
-              {output || "—"}
-              {!asking && frame.result && (mismatch ? <span className="ml-2 text-red-200">expected {mismatch}</span> :
-                <>
-                  <span aria-hidden="true" className="ml-2 text-lime-200">✓</span>
-                  <span className="sr-only"> Test passes.</span>
-                </>)}
-            </strong>
-          </p>
-          <div className="mt-auto flex flex-wrap items-center justify-between gap-2 bg-stone-200 p-2 text-ink sm:px-3">
-            <div className="flex gap-2">
-              <KeycapButton onClick={toggle} variant="ivory" className="min-w-22">
-                <span aria-hidden="true" className="font-mono">{playback === "playing" ? "Ⅱ" : "▶"}</span> {playLabel[playback]}
-              </KeycapButton>
-              <KeycapButton onClick={step} variant="ivory" aria-label="Next scene">
-                Next <span aria-hidden="true" className="font-mono">→</span>
-              </KeycapButton>
-            </div>
-            <div aria-hidden="true" className="ml-auto flex w-14 items-center gap-1 sm:w-24">
-              {barScenes.map((scene, index) => (
-                <span key={scene.lines[0]} className={`h-2 flex-1 rounded-xs ${index === frame.index ? "bg-lime-700" : "bg-stone-400"}`} />
-              ))}
-            </div>
-          </div>
-        </div>
-      </article>
-      <article className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-neutral-800 bg-neutral-950 text-white">
-        <header className="flex items-baseline justify-between gap-2 px-3 py-2.5 sm:px-4">
-          <h3 className="font-pixel text-xl/none font-bold sm:text-2xl/none">Pud properties</h3>
-          <span className="shrink-0 font-mono text-xs whitespace-nowrap text-amber-200">{rules.length} proved</span>
-        </header>
-        <div className={monitor}>
-          <canvas ref={right} {...screen} role="img" aria-label="The QA engineer taking a quiet sip of beer" className={screenClass} />
-        </div>
-        <ul aria-label="Lean-checked rules for each line of an order" className="flex flex-1 flex-col divide-y divide-white/15">
-          {rules.map(({ condition, charge }) => (
-            <li key={condition} className="flex flex-1 items-center justify-between gap-x-3 px-3 py-2 text-sm sm:px-4">
-              <span className="flex items-center gap-2">
-                <span aria-hidden="true" className="font-mono font-bold text-amber-200">✓</span> {condition}
-              </span>
-              <code className="shrink-0 font-semibold text-amber-100">{charge}</code>
-            </li>
-          ))}
-        </ul>
-      </article>
+    <div className="@container relative flex size-full flex-col bg-stone-950 text-amber-100">
+      <div aria-hidden="true" className="relative">
+        <canvas data-game-screen ref={canvas} {...screen} className="block h-auto w-full pixelated" />
+        {speaking && <Dialogue lines={scene.lines} guest={scene.kind === "bathroom"} />}
+      </div>
+      {status}
+      {guide}
     </div>
+  );
+}
+
+function Cabinet({ controller }: { controller: ReturnType<typeof useGame> }) {
+  const { game, pressed, hold, release, clear } = controller;
+  const color = game.model === "pudboy-color";
+  return (
+    <figure className="grid min-w-0 content-start justify-items-center gap-3 sm:gap-4">
+      <figcaption className="font-mono text-xs font-bold uppercase tracking-widest text-stone-700">
+        {color ? "Pud properties" : "Unit tests"}
+      </figcaption>
+      <Handheld model={game.model} active={game.mode !== "ready"} pressed={pressed}
+        hold={hold} release={release} clear={clear}>
+        <Screen game={game} />
+      </Handheld>
+    </figure>
+  );
+}
+
+export function BarReplay() {
+  const testboy = useGame("testboy");
+  const pudboy = useGame("pudboy-color");
+  const { advance: advanceTest, snapshot: testState } = testboy;
+  const { advance: advancePud, snapshot: pudState } = pudboy;
+
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    const browser = window as DebugWindow;
+    const previousAdvance = browser.advanceTime;
+    browser.render_game_to_text = () => JSON.stringify({
+      coordinates: "Pixels from the upper left of each bar screen",
+      testboy: testState(), pudboyColor: pudState(),
+    });
+    browser.advanceTime = async (ms: number) => {
+      advanceTest(ms);
+      advancePud(ms);
+      await previousAdvance?.(ms);
+    };
+    return () => {
+      delete browser.render_game_to_text;
+      browser.advanceTime = previousAdvance;
+    };
+  }, [advancePud, advanceTest, pudState, testState]);
+
+  return (
+    <>
+      <div className="grid min-w-0 items-start gap-x-8 gap-y-9 pt-0.5 pb-5 md:grid-cols-2 md:gap-x-10 lg:gap-x-14">
+        <Cabinet controller={testboy} />
+        <Cabinet controller={pudboy} />
+      </div>
+      <p className="mx-auto mt-1 hidden w-fit pb-1 font-mono text-xs text-stone-700 pointer-fine:block">
+        <kbd>↑ ↓ ← →</kbd> Move · <kbd>X</kbd> A · <kbd>Z</kbd> B · <kbd>Enter</kbd> Start · <kbd>S</kbd> Select
+      </p>
+    </>
   );
 }
