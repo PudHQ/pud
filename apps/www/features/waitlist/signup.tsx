@@ -87,12 +87,12 @@ export function WaitlistSignup() {
         tabIndex={-1}
       >
         {state.status === "joined" && (
-          <>
-            <p className="text-signup-status leading-signup-feedback font-interface">
-              <span className="text-teal-700" aria-hidden="true">✓</span> You’re on the waitlist.
+          <div className="notice-receipt">
+            <p className="notice-stamp inline-block border-[3px] border-double px-2 py-1 font-mono text-sm leading-none font-bold tracking-tight text-rose-950 uppercase">
+              <span aria-hidden="true">✓ </span>You’re on the waitlist.
             </p>
-            <p className="mt-1 text-signup-help text-neutral-600">We’ll email you when the Pud alpha is ready.</p>
-          </>
+            <p className="mt-2 text-sm text-stone-700">We’ll email you when the Pud alpha is ready.</p>
+          </div>
         )}
         {state.status === "unavailable" && <p className="mt-3 leading-signup-feedback">We couldn’t save your signup. Please try again.</p>}
       </div>

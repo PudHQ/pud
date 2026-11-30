@@ -98,16 +98,16 @@ export function SupporterSection() {
               aria-label="Your name here. Say hi on GitHub to join the supporter roll.">
               <span className="invitation-foil relative isolate flex aspect-square flex-col items-center justify-end overflow-hidden rounded-xs pb-2">
                 <span aria-hidden="true" className="foil-portrait pointer-events-none absolute inset-x-[16%] top-[8%] h-[67%] select-none">
-                  <span className="foil-question absolute top-[24%] left-1/2 z-2 -translate-x-1/2 -rotate-3 rounded-sm bg-slate-950 px-1.5 pb-0.5 font-pixel text-2xl/none font-bold text-stone-50 sm:text-3xl/none">???</span>
+                  <span className="foil-question absolute top-[24%] left-1/2 z-2 -translate-x-1/2 -rotate-3 rounded-sm bg-rose-950 px-1.5 pb-0.5 font-pixel text-2xl/none font-bold text-stone-50 sm:text-3xl/none">???</span>
                 </span>
                 <span aria-hidden="true" className="foil-glints pointer-events-none absolute inset-0">
                   <i /><i /><i /><i />
                 </span>
-                <span className="relative z-2 rounded-xs bg-slate-950/90 px-1.5 py-0.5 text-xs leading-tight font-semibold text-white decoration-current/60 underline-offset-2 group-hover:underline group-focus-visible:underline">
+                <span className="relative z-3 rounded-xs bg-rose-950/95 px-1.5 py-0.5 text-xs leading-tight font-semibold text-white decoration-current/60 underline-offset-2 group-hover:underline group-focus-visible:underline">
                   Say hi on GitHub <span aria-hidden="true">↗</span>
                 </span>
               </span>
-              <span className="block px-1 pt-2 pb-1 text-sm font-bold">Your name here</span>
+              <span className="flex items-baseline gap-1.5 px-1 pt-2 pb-1 text-sm font-bold after:min-w-2 after:grow after:border-b after:border-dotted after:border-rose-900/50">Your name here</span>
             </PinnedPolaroid>
           </li>
         </ol>

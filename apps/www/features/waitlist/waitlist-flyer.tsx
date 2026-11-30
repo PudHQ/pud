@@ -2,6 +2,7 @@
 
 import { type MouseEvent, type PointerEvent, useEffect, useRef } from "react";
 import { flyPaper } from "./paper-flight";
+import "./paper-bend.css";
 
 const strips = Array.from({ length: 24 }, (_, index) => index);
 const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -10,36 +11,29 @@ function stripAt(target: EventTarget) {
   return target instanceof Element ? target.closest<HTMLElement>("[data-strip]") : null;
 }
 
-type Pull = { strip: HTMLElement; pointer: number; x: number; y: number };
+type Pull = {
+  strip: HTMLElement; pointer: number; x: number; y: number;
+  direction: "brush" | "pull" | null;
+};
 type Brush = { index: number; x: number; time: number };
 
-// Each crossed strip carries its own impulse. Skipped strips start farther
-// into their swing, so even a fast pointer leaves a continuous, decaying wake.
-function brush(row: HTMLElement, from: Brush, to: Brush, y: number) {
-  const dx = to.x - from.x;
-  if (!dx || reduceMotion()) return;
-  const bounds = row.getBoundingClientRect();
-  const lever = Math.max(0, Math.min(1, (y - bounds.top) / bounds.height));
-  const elapsed = Math.max(8, to.time - from.time);
-  const speed = Math.min(1, Math.abs(dx) / elapsed / 1.7);
-  const angle = -Math.sign(dx) * (2.5 + 8 * speed) * (0.24 + 0.76 * lever);
-  const step = to.index > from.index ? 1 : -1;
-  for (let i = from.index + step; i !== to.index + step; i += step) {
-    const strip = row.children[i] as HTMLElement;
-    const slip = strip.querySelector<HTMLElement>(".notice-slip");
-    if (!slip || strip.hasAttribute("data-torn")) continue;
-    const start = getComputedStyle(slip).transform;
-    for (const a of slip.getAnimations()) a.cancel();
-    const pose = (swing: number, bend: number) =>
-      `perspective(260px) rotateX(${bend}deg) rotateZ(calc(var(--tab-swing, 0deg) + ${swing}deg))`;
-    const swing = slip.animate([
-      { transform: start, easing: "cubic-bezier(.18,.75,.35,1)" },
-      { transform: pose(angle, 4 + 9 * speed), offset: 0.23, easing: "ease-in-out" },
-      { transform: pose(-0.22 * angle, 2), offset: 0.62, easing: "ease-out" },
-      { transform: pose(0, 0) },
-    ], { duration: 510 });
-    swing.currentTime = Math.min(180, elapsed) * Math.abs((to.index - i) / (to.index - from.index));
-  }
+const bend = (sway: number, lift: number) => ({
+  "--notice-sway": `${sway}px`, "--notice-lift": `${lift}px`,
+});
+
+function swing(slip: HTMLElement, sway: number, lift: number, age: number) {
+  const surface = getComputedStyle(slip);
+  const start = {
+    "--notice-sway": surface.getPropertyValue("--notice-sway"),
+    "--notice-lift": surface.getPropertyValue("--notice-lift"),
+  };
+  for (const motion of slip.getAnimations()) motion.cancel();
+  slip.animate([
+    { ...start, easing: "cubic-bezier(.16,.72,.3,1)" },
+    { ...bend(sway, lift), offset: .22, easing: "ease-in-out" },
+    { ...bend(-sway * .16, lift * .13), offset: .65, easing: "ease-out" },
+    bend(0, 0),
+  ], { duration: 470 }).currentTime = age;
 }
 
 export function TearOffTabs() {
@@ -75,13 +69,12 @@ export function TearOffTabs() {
   }
 
   function begin(event: PointerEvent<HTMLAnchorElement>) {
-    const strip = stripAt(event.target);
     if (!event.isPrimary || event.button !== 0) return;
     skipClick.current = false;
+    const strip = stripAt(event.target);
     if (!strip || strip.hasAttribute("data-torn") || document.getElementById("alpha-entry")?.tagName !== "INPUT") return;
-    previous.current = null;
-    drag.current = { strip, pointer: event.pointerId, x: event.clientX, y: event.clientY };
-    for (const animation of strip.querySelector(".notice-slip")?.getAnimations() ?? []) animation.cancel();
+    previous.current = { index: Number(strip.dataset.index), x: event.clientX, time: event.timeStamp };
+    drag.current = { strip, pointer: event.pointerId, x: event.clientX, y: event.clientY, direction: null };
     strip.setPointerCapture(event.pointerId);
   }
 
@@ -89,21 +82,52 @@ export function TearOffTabs() {
     if (!event.isPrimary) return;
     const hold = drag.current;
     if (hold?.pointer === event.pointerId) {
-      const distance = Math.max(0, event.clientY - hold.y);
-      const bend = 1 - Math.exp(-distance / 25);
-      const sideways = Math.max(-1, Math.min(1, (event.clientX - hold.x) / 30));
-      hold.strip.style.setProperty("--tab-curl", `${24 * bend}deg`);
-      hold.strip.style.setProperty("--tab-swing", `${4 * sideways}deg`);
+      const dx = event.clientX - hold.x;
+      const dy = event.clientY - hold.y;
+      if (!hold.direction && Math.hypot(dx, dy) > 7) {
+        hold.direction = Math.abs(dx) > Math.abs(dy) ? "brush" : "pull";
+      }
+      if (hold.direction !== "brush") {
+        const slip = hold.strip.querySelector<HTMLElement>(".notice-slip");
+        if (slip && hold.direction === "pull" && !reduceMotion()) {
+          for (const motion of slip.getAnimations()) motion.cancel();
+          slip.style.setProperty("--notice-sway", `${Math.max(-4, Math.min(4, dx * .15))}px`);
+          slip.style.setProperty("--notice-lift", `${8 * (1 - Math.exp(-Math.max(0, dy) / 20))}px`);
+        }
+        return;
+      }
+    } else if (event.pointerType === "touch" || event.buttons) return;
+
+    // Captured touches keep reporting their first target even several tabs away.
+    const hit = hold ? document.elementFromPoint(event.clientX, event.clientY) : event.target as Element;
+    const slot = hit?.closest<HTMLElement>(".notice-tab");
+    const row = event.currentTarget;
+    if (!slot || slot.parentElement !== row || reduceMotion()) {
+      previous.current = null;
       return;
     }
-    if (event.pointerType === "touch" || event.buttons) return;
-    const slot = (event.target as Element).closest<HTMLElement>(".notice-tab");
-    if (!slot) return;
     const sample = { index: Number(slot.dataset.index), x: event.clientX, time: event.timeStamp };
-    if (previous.current && previous.current.index !== sample.index) {
-      brush(event.currentTarget, previous.current, sample, event.clientY);
-    }
+    const from = previous.current;
+    if (from?.index === sample.index && Math.abs(sample.x - from.x) < 12) return;
     previous.current = sample;
+    if (!from || sample.x === from.x) return;
+
+    const box = slot.getBoundingClientRect();
+    const lever = Math.max(.18, Math.min(1, (event.clientY - box.top) / box.height));
+    const elapsed = Math.max(8, sample.time - from.time);
+    const speed = Math.min(1, Math.abs(sample.x - from.x) / elapsed / 1.5);
+    const sway = Math.sign(sample.x - from.x) * Math.min(box.width * .16, 3 + speed * 5.5) * lever;
+    const lift = (1.3 + speed * 3.5) * lever;
+    const crossed = Math.abs(sample.index - from.index);
+    const step = Math.sign(sample.index - from.index);
+    // Start earlier tabs partway through the same impulse when one fast event
+    // spans several slits. This keeps the wake continuous on sparse touch input.
+    for (let n = 0; n <= crossed; n++) {
+      const strip = row.children[from.index + step * n] as HTMLElement;
+      const slip = strip.querySelector<HTMLElement>(".notice-slip");
+      if (typeof slip?.animate !== "function" || strip.hasAttribute("data-torn")) continue;
+      swing(slip, sway, lift, crossed ? Math.min(130, elapsed) * (1 - n / crossed) : 0);
+    }
   }
 
   function release(event: PointerEvent<HTMLAnchorElement>) {
@@ -112,10 +136,13 @@ export function TearOffTabs() {
     drag.current = null;
     const dy = event.clientY - hold.y;
     const distance = Math.hypot(event.clientX - hold.x, dy);
-    skipClick.current = event.type !== "pointerup" || distance > 7;
-    if (event.type === "pointerup" && dy >= 22) tear(hold.strip);
-    hold.strip.style.removeProperty("--tab-curl");
-    hold.strip.style.removeProperty("--tab-swing");
+    skipClick.current = event.type !== "pointerup" || hold.direction !== null || distance > 7;
+    const slip = hold.strip.querySelector<HTMLElement>(".notice-slip");
+    if (event.type === "pointerup" && hold.direction !== "brush" && dy >= 22 &&
+        dy >= Math.abs(event.clientX - hold.x)) tear(hold.strip);
+    else if (typeof slip?.animate === "function" && hold.direction === "pull" && !reduceMotion()) swing(slip, 0, 0, 0);
+    slip?.style.removeProperty("--notice-sway");
+    slip?.style.removeProperty("--notice-lift");
   }
 
   function activate(event: MouseEvent<HTMLAnchorElement>) {
@@ -125,7 +152,7 @@ export function TearOffTabs() {
     const row = event.currentTarget;
     const strip = event.detail ? stripAt(event.target) : Array.from(row.querySelectorAll<HTMLElement>("[data-strip]:not([data-torn])"))
       .find(slot => slot.offsetWidth > 0);
-    if (strip || !event.detail) tear(strip ?? null);
+    if (!strip?.hasAttribute("data-torn") && (strip || !event.detail)) tear(strip ?? null);
   }
 
   return (
@@ -137,7 +164,12 @@ export function TearOffTabs() {
       {strips.map(i => (
         <span key={i} className="notice-tab" aria-hidden="true" data-index={i} data-strip={i === 4 ? undefined : i}>
           {i !== 4 && <>
-            <span className="notice-slip"><span className="notice-contact">pud.dev</span></span>
+            <span className="notice-slip">
+              <span className="notice-stock">
+                <span className="notice-contact" data-cue={i === 3 || undefined}>{i === 3 ? "Pull ↓" : "pud.dev"}</span>
+                <span className="notice-rule" />
+              </span>
+            </span>
             <span className="notice-grip" />
           </>}
         </span>

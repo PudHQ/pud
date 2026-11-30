@@ -1,0 +1,84 @@
+@property --notice-sway {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --notice-lift {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* One piece of stock. The extra paint area lets the tip enter the next slit.
+   Both curves leave the fixed portion with a vertical tangent. */
+.notice-stock {
+  --tip-sway: calc(var(--notice-sway) + var(--notice-rest-sway, 0px));
+  --tip-lift: calc(var(--notice-lift) + var(--notice-rest-lift, .65px));
+  --left: 12px;
+  --right: calc(100% - 12px);
+  --tip-left: calc(var(--left) + var(--tip-sway) + .12 * var(--tip-lift));
+  --tip-right: calc(var(--right) + var(--tip-sway) - .12 * var(--tip-lift));
+  --bottom-left: calc(100% - var(--tip-lift) + min(0px, var(--tip-sway)) * .45);
+  --bottom-right: calc(100% - var(--tip-lift) - max(0px, var(--tip-sway)) * .45);
+  position: absolute;
+  inset: 0 -12px;
+  background: var(--notice-face, var(--notice-stock));
+  clip-path: polygon(var(--left) 0, var(--right) 0, var(--right) 69%,
+    var(--tip-right) var(--bottom-right), var(--tip-left) var(--bottom-left), var(--left) 69%);
+  @supports (clip-path: shape(from 0 0, hline to 1px, close)) {
+    clip-path: shape(from var(--left) 0, hline to var(--right), vline to 56%,
+      curve to var(--tip-right) var(--bottom-right) with var(--right) 81%,
+      curve to var(--tip-left) var(--bottom-left) with calc(50% + var(--tip-sway)) calc(100% - .8 * var(--tip-lift)),
+      curve to var(--left) 56% with var(--left) 81%, close);
+  }
+}
+
+.notice-stock::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(4 * var(--tip-lift));
+  background: linear-gradient(to top, transparent, color-mix(in srgb, var(--color-white) 32%, transparent) 26%,
+    color-mix(in srgb, var(--color-wordmark-ink) 8%, transparent) 60%, transparent);
+  transform: skewY(atan2(calc(-.45 * var(--tip-sway)), 50px));
+}
+
+.notice-stock > .notice-contact {
+  position: absolute;
+  left: 50%;
+  top: 33%;
+  translate: -50% -50%;
+}
+
+/* The two lines are printed across the free end. Translate the ink by the same
+   local bend and tip angle as the stock at that height. */
+.notice-rule {
+  position: absolute;
+  top: 84%;
+  left: 50%;
+  width: clamp(.7rem, 26%, 1.25rem);
+  height: 7px;
+  translate: calc(-50% + .43 * var(--tip-sway)) calc(-.36 * var(--tip-lift));
+  transform: skewY(atan2(calc(-.23 * var(--tip-sway)), 50px));
+  color: var(--color-wordmark-domain);
+  border-block: 3px solid currentColor;
+  border-block-end-width: 1px;
+}
+
+
+/* Old creases give a few tips a slight set after they spring back. */
+.notice-tab:nth-child(5n + 1) { --notice-rest-sway: -.7px; --notice-rest-lift: 1.45px; }
+.notice-tab:nth-child(7n + 2) { --notice-rest-sway: .9px; --notice-rest-lift: 1.85px; }
+
+.notice-tab .notice-slip::before {
+  content: "";
+  position: absolute;
+  inset: auto 4% -.5px 4%;
+  height: 8px;
+  background: var(--notice-shadow);
+  border-radius: 50%;
+  opacity: .5;
+  transform: translate(calc(.65 * var(--notice-sway)), calc(.43 * (var(--notice-lift) + var(--notice-rest-lift, .65px))));
+  filter: blur(calc(1px + .32 * var(--notice-lift)));
+}

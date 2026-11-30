@@ -6,7 +6,11 @@ export function DexSection() {
     <section id="puddex" aria-labelledby="puddex-title" className="home-row puddex-entry relative isolate text-white">
       <h2 id="puddex-title" className="sr-only">PudDex</h2>
       <div aria-hidden="true" className="puddex-house-lights pointer-events-none fixed inset-0 -z-10 bg-black opacity-0" />
-      <div className="puddex-stage relative col-span-full min-w-0 overflow-hidden">
+      <a id="puddex-open" href={pudDexUrl} target="_blank" rel="noopener"
+        className="home-inner sticky top-nav-height z-40 row-start-1 mt-3 mb-3 inline-flex min-h-11 scroll-mt-nav-height items-center justify-self-end self-start gap-2 rounded-sm border border-stone-500 bg-zinc-900 px-3.5 font-mono text-sm font-bold text-paper shadow-md shadow-black/50 hover:border-cyan-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200">
+        Open PudDex <span aria-hidden="true" className="text-cyan-200">↗</span>
+      </a>
+      <div className="puddex-stage relative col-span-full row-start-1 min-w-0 overflow-hidden">
         <DexTerminal iframeUrl={dexOrigin} address={pudDexUrl} />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-40">
           <div className="puddex-curtain absolute inset-y-0 left-0 hidden bg-white">

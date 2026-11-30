@@ -443,33 +443,45 @@
 }
 
 @utility notice-sheet {
-  --notice-stock: color-mix(in srgb, var(--color-yellow-200) 54%, var(--color-amber-100));
-  --notice-fiber: url("/keycap-grain.png");
-  --notice-shadow: color-mix(in srgb, var(--color-wordmark-ink) 24%, transparent);
+  --notice-stock: color-mix(in srgb, var(--color-amber-200) 41%, var(--color-paper));
+  --notice-fiber: url("/waitlist-vellum.webp") 0 0 / 12rem repeat;
+  --notice-face: var(--notice-fiber), var(--notice-stock);
+  --notice-shadow: color-mix(in srgb, var(--color-wordmark-ink) 27%, transparent);
   position: relative;
   isolation: isolate;
   color: var(--color-ink);
 
+  /* The wall shows through the cuts and catches the shadow of the free edge. */
+  &::before {
+    position: absolute;
+    z-index: -1;
+    inset: -1rem max(-1rem, calc(-1 * var(--spacing-gutter))) -1.1rem;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 52% 80%, var(--color-stone-300), transparent 74%);
+    content: "";
+  }
   & .notice-body {
     grid-column: 1 / -1;
-    background: var(--notice-fiber) 0 0 / 5rem,
-      linear-gradient(101deg, transparent 43%, #9c70240a 48.8%, #fff8cd38 49.2%, transparent 56%),
-      linear-gradient(165deg, #ffffff24, transparent 54%, #ae762118), var(--notice-stock);
-    box-shadow: inset 0 1px #fff9d3, 0 -1px 0 #7f642236, 1px 1px 2px #422b1021;
+    background:
+      radial-gradient(ellipse 4rem 0.95rem at var(--home-rail-inset) 0.84rem, #9f704520, transparent 76%),
+      radial-gradient(ellipse 3rem 1rem at calc(100% - var(--home-rail-inset)) 0.8rem, #9f70451c, transparent 80%),
+      radial-gradient(ellipse 38% 2.4rem at 52% 0, #fff7e864, transparent),
+      var(--notice-face);
+    box-shadow: inset 0 1px #fff5d4, 0 -1px 1px #553d2428, 2px -1px 4px -2px #50391d70;
   }
   & .notice-body::before, & .notice-body::after {
     position: absolute;
-    top: 0.65rem;
-    width: clamp(1.1rem, 1.9vw, 1.55rem);
+    top: 0.84rem;
+    width: clamp(1rem, 1.7vw, 1.35rem);
     height: 3px;
-    border-radius: 2px;
-    border-inline: 2px solid #695b41;
-    background: linear-gradient(#9c9788, #fffcf1 42%, #7f7f74 78%, #b6b1a2);
-    box-shadow: 0 1.2px 1px #6f582c64;
+    border-radius: 34% 28% 30% 22% / 50%;
+    background: linear-gradient(90deg, #463f35, transparent 13% 84%, #49463b),
+      linear-gradient(#a79e88, #fffcee 31%, #c6c4bb 53%, #57564b 82%, #777364);
+    box-shadow: -1px 0 0.6px #4a3829, 1px .35px 0.6px #493324, 0 1.4px 1.3px #59402686;
     content: "";
   }
-  & .notice-body::before { left: var(--home-rail-inset); rotate: -4deg; }
-  & .notice-body::after { right: var(--home-rail-inset); rotate: 3deg; }
+  & .notice-body::before { left: var(--home-rail-inset); rotate: -6deg; }
+  & .notice-body::after { right: var(--home-rail-inset); rotate: 4deg; }
   & .notice-layout {
     grid-template-columns: minmax(0, 1fr) clamp(3.5rem, 13cqw, 6rem);
     gap: 1.1rem 0.5rem;
@@ -477,13 +489,16 @@
   }
   & .notice-illustration { max-height: 8.5rem; filter: grayscale(1) contrast(1.38); }
   & .notice-form { grid-column: 1 / -1; }
-  & .notice-input[data-paper] {
-    padding-inline: 0.65rem;
+  & :is(.notice-input[data-paper], .notice-receipt) {
+    padding-inline: 1.04rem 0.5rem;
     border-radius: 2px;
     border-bottom: 1px solid var(--color-wordmark-ink);
-    background: var(--notice-fiber) 0 0 / 5rem, color-mix(in srgb, var(--notice-stock) 36%, var(--color-stone-50));
+    background: linear-gradient(to right, var(--color-wordmark-domain) 0 3px, transparent 3px 5px, var(--color-wordmark-domain) 5px 6px) 5px center / 6px 45% no-repeat,
+      var(--notice-fiber), color-mix(in srgb, var(--notice-stock) 58%, var(--color-stone-50));
     box-shadow: 0 1px 2px var(--notice-shadow);
   }
+  & .notice-receipt { padding-block: .75rem; }
+  & .notice-stamp { rotate: -1.3deg; }
   & .notice-input[data-flying] { opacity: 0; }
   & .notice-submit { box-shadow: 1.5px 1.5px var(--notice-stock), 2.5px 2.5px var(--color-wordmark-ink); }
   & .notice-submit:active { translate: 1px 1px; box-shadow: none; }
@@ -492,7 +507,7 @@
     container-type: inline-size;
     min-height: 6.5rem;
     text-decoration: none;
-    touch-action: pan-y;
+    touch-action: pan-y pinch-zoom;
     user-select: none;
   }
   & .notice-tab {
@@ -502,20 +517,20 @@
     filter: drop-shadow(0.4px 1.6px 0.85px var(--notice-shadow));
   }
   & .notice-tab:nth-child(n + 7) { display: none; }
-  & .notice-tab::before, & .notice-slip {
+  /* Only a missing contact exposes torn fibres. Attached paper is continuous. */
+  & .notice-tab:is(:not([data-strip]), [data-torn])::before {
     position: absolute;
-    inset: 0;
-    background: var(--notice-fiber) 0 0 / 5rem, linear-gradient(95deg, #fffadb2e, transparent 26% 79%, #8b6a3114), var(--notice-stock);
-  }
-  & .notice-tab::before {
-    clip-path: polygon(0 0,100% 0,100% 5px,87% 6px,75% 4px,59% 7px,41% 5px,27% 7px,12% 5px,0 6px);
+    inset: 0 0 auto;
+    height: 8px;
+    background: var(--notice-face);
+    clip-path: polygon(0 0,100% 0,100% 67%,88% 80%,74% 57%,60% 92%,43% 68%,27% 88%,14% 65%,0 75%);
     content: "";
   }
   & .notice-tab::after {
     position: absolute;
     inset: 1px 0 auto;
     height: 1px;
-    background: repeating-linear-gradient(90deg, #755d3082 0 3px, transparent 3px 6px);
+    background: repeating-linear-gradient(90deg, #84694285 0 2.2px, transparent 2.2px 6.4px);
     pointer-events: none;
     content: "";
   }
@@ -527,16 +542,9 @@
   & .notice-tab[data-strip] { cursor: grab; }
   & .notice-tab[data-strip]:active { cursor: grabbing; }
   & .notice-slip {
+    position: absolute;
+    inset: 0 0.75px 0 0;
     pointer-events: none;
-    display: grid;
-    place-items: center;
-    inset-inline-end: 1px;
-    padding-top: 5px;
-    overflow: hidden;
-    clip-path: polygon(0 5px,12% 4px,27% 6px,41% 4px,59% 6px,75% 3px,87% 5px,100% 4px,100% 99%,55% 100%,0 99%);
-    transform-origin: 50% 5px;
-    transform: perspective(15rem) rotateX(var(--tab-curl, 0deg)) rotate(var(--tab-swing, 0deg));
-    transition: transform 170ms cubic-bezier(.2,.7,.24,1);
   }
   & .notice-contact {
     writing-mode: vertical-rl;
@@ -548,8 +556,7 @@
     letter-spacing: -0.05em;
   }
   & .notice-tab:nth-child(5n + 2) .notice-slip { inset-block-end: 1.5px; }
-  & .notice-tab:nth-child(7n + 1) { --tab-swing: -1.2deg; }
-  & .notice-tab:nth-child(9n + 6) { --tab-swing: 1.1deg; }
+  & .notice-contact[data-cue] { writing-mode: horizontal-tb; rotate: none; font-size: 0.65rem; white-space: nowrap; }
   @container (min-width: 24rem) { & .notice-tab:nth-child(-n + 8) { display: block; } }
   @container (min-width: 32rem) { & .notice-tab:nth-child(-n + 11) { display: block; } }
   @media (min-width: 50rem) {
@@ -566,9 +573,6 @@
   @container (min-width: 77rem) { & .notice-tab:nth-child(-n + 24) { display: block; } }
   & .notice-tab[data-torn] { cursor: default; }
   & .notice-tab[data-torn] :is(.notice-slip, .notice-grip) { visibility: hidden; }
-  @media (prefers-reduced-motion: reduce) {
-    & .notice-slip { transform: none; transition: none; }
-  }
 }
 
 @utility proof-receipt {
@@ -842,8 +846,10 @@
   }
 
   &[data-invitation] .supporter-stock {
-    background: linear-gradient(118deg, #f8f6ee, #e0e4eb 19%, #fff9f0 38%, #e3dcef 58%, #e0eee8 75%, #fbfaf6 94%);
-    box-shadow: inset 0 0 0 1px #acaaaf, inset 0 0 0 2px #fffcf5, 0 1px 1px #442e2054, 1px 4px 8px -4px #40271785;
+    color: var(--color-rose-950);
+    background: linear-gradient(to top, var(--color-stone-50) 9px, transparent 30px),
+      linear-gradient(118deg, #e3c2c8, #fff6f2 22%, #f0d7da 50%, #c99aa4 74%, #fff9f7 95%);
+    box-shadow: inset 0 0 0 1px #a67d88, inset 0 0 0 2px #fff6f4, 0 1px 1px #442e2054, 1px 4px 8px -4px #40271785;
   }
 
   &:focus-visible .supporter-stock::after { opacity: 0.29; }
@@ -851,6 +857,8 @@
   @media (hover: hover) and (pointer: fine) {
     &:hover .supporter-stock::before { opacity: 0.43; }
     &:hover .supporter-stock::after { opacity: 0.66; }
+    &[data-invitation]:hover .supporter-stock::before { opacity: .2; }
+    &[data-invitation]:hover .supporter-stock::after { opacity: .32; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -878,25 +886,25 @@
   }
 }
 
-/* Diffracted color, fixed foil flakes and the reflected light travel independently. */
+/* The etched lines stay registered to the print. Only the reflected light moves. */
 @utility invitation-foil {
-  --foil-light-x: var(--polaroid-x, 33%);
-  --foil-light-y: var(--foil-y, 27%);
+  --foil-light-x: var(--polaroid-x, 36%);
+  --foil-light-y: var(--foil-y, 32%);
   background:
-    repeating-radial-gradient(ellipse at 76% 31%, #fffaff36 0 0.5px, transparent 0.9px 3.8px),
-    repeating-linear-gradient(117deg, #34305d 0%, #62549c 10%, #288b95 19%, #b2b58a 28%, #bd7197 38%, #645587 48%, #34305d 55%);
-  background-size: 100% 100%, 205% 170%;
-  background-position: center, var(--foil-light-x) var(--foil-light-y);
-  box-shadow: inset 0 0 0 1px #46425f, inset 0 0 0 3px #e6e1d885, inset 0 0 14px #26234080;
-
+    repeating-radial-gradient(ellipse at 68% 38%, transparent 0 3.6px, #edafc42c 3.9px 4.35px, transparent 4.7px 6.7px),
+    radial-gradient(ellipse at 45% 43%, #ac506e -12%, transparent 54%),
+    linear-gradient(128deg, #280817 3%, #67132f 31%, #38091d 61%, #170710 94%);
+  box-shadow: inset 0 0 0 1px var(--color-rose-950), inset 0 0 0 2px #f9cbd16b, inset 0 0 15px #220212ab;
   & .foil-portrait {
-    color: color-mix(in srgb, var(--color-slate-950) 72%, transparent);
+    z-index: 2;
+    color: #f7d4e2;
+    filter: drop-shadow(0 0 3px #ffbdde50);
   }
   & .foil-portrait::before, & .foil-portrait::after {
     position: absolute;
     border: 1.5px solid currentColor;
-    background: color-mix(in srgb, var(--color-slate-950) 9%, transparent);
-    box-shadow: 0 0.8px 0 var(--color-stone-100);
+    background: linear-gradient(135deg, #f6dce32c, #5c18338a 58%, #2b05166e);
+    box-shadow: inset 0 0 3px #ffe6ef36, 0 1px 0 #290315;
     content: "";
   }
   & .foil-portrait::before {
@@ -908,7 +916,7 @@
     border-radius: 49% 49% 12% 12% / 90% 90% 10% 10%;
   }
   & .foil-question {
-    box-shadow: 0 1px 0 var(--color-stone-100);
+    box-shadow: 0 0 0 1px #e5a9bd, 0 2px 2px #210815;
     letter-spacing: -0.045em;
   }
   &::before, &::after {
@@ -919,31 +927,31 @@
     content: "";
   }
   &::before {
-    background: repeating-linear-gradient(127deg, #9eeeff 0%, #c5a6ff 10%, #ffbccc 20%, #ffe6a0 30%, #a5f0ca 40%, #9eeeff 50%),
-      repeating-linear-gradient(33deg, #707182 0 0.65px, #d5cbe1 0.9px 1.35px, #9898a6 1.55px 3.1px);
-    background-size: 280% 240%, 100% 100%;
+    background:
+      linear-gradient(123deg, transparent 27%, #d990a33b 33%, #f8dce9ba 37.6%, #fff9fc 38.5%, #efb8cca3 40%, transparent 47%),
+      repeating-radial-gradient(ellipse at 39% 68%, transparent 0 2.9px, #fcd4e54f 3.1px 3.5px, transparent 3.8px 5.3px);
+    background-size: 210% 175%, 100% 100%;
     background-position: var(--foil-light-x) var(--foil-light-y), center;
-    background-blend-mode: soft-light;
-    mix-blend-mode: color-dodge;
-    mask-image: linear-gradient(120deg, #0004, #000d 34%, #0003 64%, #000a);
-    opacity: var(--foil-strength, 0.54);
+    background-blend-mode: screen;
+    mix-blend-mode: screen;
+    opacity: var(--foil-strength, .57);
   }
   &::after {
-    background: radial-gradient(ellipse at var(--foil-light-x) var(--foil-light-y), #ffffffba, #fff6e740 23%, transparent 60%);
-    mix-blend-mode: soft-light;
+    background: radial-gradient(ellipse at var(--foil-light-x) var(--foil-light-y), #f6bacc73, #d88ca52e 19%, transparent 46%);
+    mix-blend-mode: screen;
   }
   & .foil-glints {
     z-index: 1;
-    color: #fffced;
+    color: #fff2f6;
     mix-blend-mode: screen;
-    mask-image: radial-gradient(ellipse at var(--foil-light-x) var(--foil-light-y), black 8%, #000c 47%, #0007 88%);
+    mask-image: radial-gradient(ellipse at var(--foil-light-x) var(--foil-light-y), black 8%, #000b 48%, #0004 86%);
   }
   & .foil-glints::before {
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse at 31% 42%, #fff 0 0.72px, transparent 1.05px) 0 0 / 13px 19px,
-      radial-gradient(circle at 77% 68%, #d4f6ff 0 0.8px, transparent 1.2px) 0 0 / 23px 17px,
-      radial-gradient(ellipse at 42% 28%, #ffe1be 0 1px, transparent 1.6px) 0 0 / 33px 31px;
+    background: radial-gradient(ellipse at 31% 42%, #fff 0 0.72px, transparent 1.05px) 0 0 / 17px 23px,
+      radial-gradient(circle at 77% 68%, #edbecd 0 0.65px, transparent 1.2px) 0 0 / 23px 17px,
+      radial-gradient(ellipse at 42% 28%, #fbd4dd 0 0.8px, transparent 1.6px) 0 0 / 33px 31px;
     content: "";
   }
   & .foil-glints i {

@@ -1,8 +1,5 @@
 import { display } from "@/app/fonts";
 import { KeycapLink } from "@/components/keycap";
-import { dexOrigin } from "@/lib/links";
-
-const proofGuide = `${dexOrigin}/notes/handbook/engineering/verification/lean/checking-typescript-with-lean/#run-the-search-proof`;
 
 export function Hero() {
   return (
@@ -23,8 +20,8 @@ export function Hero() {
             <KeycapLink href="#get-started" variant="white">
               Get started <span aria-hidden="true" className="font-mono">↓</span>
             </KeycapLink>
-            <a href={proofGuide} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold underline decoration-stone-400 underline-offset-3 hover:decoration-ink focus-visible:outline-2">
-              Read a proof <span aria-hidden="true">↗</span>
+            <a href="#proof-comparison" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold underline decoration-stone-400 underline-offset-3 hover:decoration-ink focus-visible:outline-2">
+              Try the half-cent bug <span aria-hidden="true">↓</span>
             </a>
           </div>
         </div>

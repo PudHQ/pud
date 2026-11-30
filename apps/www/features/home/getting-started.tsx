@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { display } from "@/app/fonts";
 import { KeycapButton } from "@/components/keycap";
-import { agentCheck, agentInstructions, agentTask, authoringGuide, checkCommand, leanVersion, npmPackage, quickstart } from "./cents-example";
+import { agentCheck, agentInstructions, agentTask, authoringGuide, leanVersion, npmPackage, quickstart, starterFiles } from "./cents-example";
 
 const link = "rounded-sm font-semibold underline decoration-current/45 underline-offset-3 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-3";
+const codePanel = "px-3.5 py-3 font-mono text-xs/5 whitespace-pre-wrap wrap-anywhere text-stone-100 sm:px-4 sm:text-sm/5";
+const setupPreview = quickstart.split("\n").slice(0, 5).join("\n");
 
 function Copy({ text, label, primary = false }: { text: string; label: string; primary?: boolean }) {
   const [status, setStatus] = useState<"ready" | "copied" | "manual">("ready");
@@ -63,18 +65,21 @@ export function GettingStarted() {
               Install <a href="https://bun.com/docs/installation" className={link}>Bun</a> and <a href="https://lean-lang.org/install/" className={link}>Lean {leanVersion}</a>.
               {" "}Paste the setup into Bash or Zsh to create <code>pud-cents</code> and run the half-cent proof.
             </p>
-            <div className="mt-4 rounded-lg border border-black bg-zinc-950 px-3.5 py-3.5 font-mono text-sm leading-relaxed text-stone-100 shadow-inner sm:px-4">
-              <div><span aria-hidden="true" className="text-cyan">$ </span>bun add -d pud.dev</div>
-              <div><span aria-hidden="true" className="text-cyan">$ </span>{checkCommand}</div>
-              <div className="mt-1 text-teal-300">✓ 1 passed</div>
+            <div className="mt-4 overflow-hidden rounded-lg border border-black bg-zinc-950 shadow-inner">
+              <details className="group peer">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 border-b border-zinc-700 px-3.5 font-mono text-xs font-semibold text-cyan-200 hover:bg-zinc-900 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cyan sm:px-4">
+                  <span aria-hidden="true" className="group-open:rotate-90">▸</span>
+                  <span className="group-open:hidden">Inspect setup · {starterFiles.length} files</span>
+                  <span className="hidden group-open:inline">Collapse setup</span>
+                </summary>
+                {/* biome-ignore lint/a11y/noNoninteractiveTabindex: The open script scrolls independently with the keyboard. */}
+                <section aria-label="Full terminal setup" tabIndex={0} className="max-h-80 overflow-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cyan">
+                  <pre className={codePanel}><code>{quickstart}</code></pre>
+                </section>
+              </details>
+              <pre aria-hidden="true" className={`${codePanel} peer-open:hidden`}><code>{setupPreview}</code></pre>
             </div>
             <div className="mt-4"><Copy text={quickstart} label="Copy terminal setup" primary /></div>
-            <details className="group mt-1">
-              <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-semibold decoration-stone-400 underline-offset-3 hover:underline focus-visible:outline-2">
-                <span aria-hidden="true" className="font-mono group-open:rotate-90">▸</span> Inspect setup
-              </summary>
-              <pre className="overflow-x-auto rounded border border-stone-400 bg-white p-3 font-mono text-xs/5 whitespace-pre-wrap wrap-anywhere"><code>{quickstart}</code></pre>
-            </details>
           </article>
           <article className="min-w-0">
             <h3 className={`${display.className} text-2xl/none tracking-tight`}>For agents</h3>

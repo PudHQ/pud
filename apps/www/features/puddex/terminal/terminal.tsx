@@ -114,7 +114,7 @@ export function DexTerminal({ iframeUrl, address }: { iframeUrl: string; address
         </div>
         <p role="status" className="sr-only">{machineStatus(power)}</p>
       </div>
-      {(!presented || failed) && <DexLoader progress={ready ? 100 : Math.min(progress, 94)} failed={failed} address={address} />}
+      {(!presented || failed) && <DexLoader progress={ready ? 100 : Math.min(progress, 94)} failed={failed} />}
     </div>
   );
 }

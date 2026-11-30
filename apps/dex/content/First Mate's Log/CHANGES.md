@@ -12,7 +12,7 @@ tags: [changelog, codex]
 
 ## 2026-11-30
 
-- Recorded the Testboy chassis and four-tone LCD, playable Pudboy Color, animated tear-off email field, holographic mystery supporter slot, half-cent counterexample and verified npm quickstart in [[First Mate's Log/Frontend/landing-page-proof-reader|The landing page proof reader]].
+- Recorded the Testboy chassis and four-tone LCD, playable Pudboy Color, fixed-edge tear-off paper and stamped email receipt, maroon mystery foil, half-cent regression test, inspectable npm quickstart and permanent PudDex link in [[First Mate's Log/Frontend/landing-page-proof-reader|The landing page proof reader]].
 
 ## 2026-11-29
 

@@ -14,9 +14,9 @@ export default function HomePage() {
       <SiteHeader />
       <main className="home-row gap-y-7 pt-gutter pb-7 sm:gap-y-10 sm:pb-10">
         <Hero />
-        <WaitlistSection />
         <ProofComparison />
         <GettingStarted />
+        <WaitlistSection />
         <QaBarSection />
         <DexSection />
         <SupporterSection />
