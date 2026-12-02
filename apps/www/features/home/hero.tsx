@@ -1,30 +1,25 @@
 import { display } from "@/app/fonts";
 import { KeycapLink } from "@/components/keycap";
+import { ProofComparison } from "./proof-comparison";
 
 export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="home-case case-shell rounded-2xl">
-      <div className="home-inner grid items-center gap-y-6 py-9 sm:py-12 md:grid-cols-12 md:gap-x-8 lg:py-16">
-        <img src="/pud.svg" alt="Pud, a caramel pudding with glasses and a bow tie"
-          width="1348" height="1372" fetchPriority="high"
-          className="w-24 justify-self-center sm:w-32 md:col-span-5 md:w-4/5 md:max-w-72 lg:max-w-80" />
-        <div className="@container min-w-0 md:col-span-7">
-          <h1 id="hero-title" className={`${display.className} text-headline tracking-tight`}>
-            Mathematicians have proofs.{" "}
-            <span className="block text-wordmark-domain">Why don’t devs?</span>
+      <div className="home-inner grid items-center gap-6 py-6 sm:gap-8 sm:py-8 md:grid-cols-2 lg:gap-10">
+        <div className="@container min-w-0">
+          <h1 id="hero-title" className={`${display.className} text-[length:clamp(2.9rem,14.2cqw,5.1rem)] leading-[.93] tracking-tight`}>
+            Prove your{" "}
+            <span className="block text-wordmark-domain">TypeScript.</span>
           </h1>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-neutral-700 lg:mt-6 lg:text-lg">
-            Tests tell you what happened on the inputs you tried. With Pud, you can state a rule in TypeScript and prove it for every input the rule covers.
+          <p className="mt-5 max-w-94 text-base leading-relaxed text-neutral-700 lg:mt-6 lg:text-xl">
+            Write a property in TypeScript. Pud uses Lean to prove it for every input it covers.
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
-            <KeycapLink href="#get-started" variant="white">
-              Get started <span aria-hidden="true" className="font-mono">↓</span>
-            </KeycapLink>
-            <a href="#proof-comparison" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold underline decoration-stone-400 underline-offset-3 hover:decoration-ink focus-visible:outline-2">
-              Try the half-cent bug <span aria-hidden="true">↓</span>
-            </a>
-          </div>
+          <KeycapLink href="#get-started" variant="maroon" className="mt-5 lg:mt-7"
+            face={{ className: "px-3.5 sm:px-5" }}>
+            Get started <span aria-hidden="true" className="font-mono">↓</span>
+          </KeycapLink>
         </div>
+        <ProofComparison />
       </div>
     </section>
   );

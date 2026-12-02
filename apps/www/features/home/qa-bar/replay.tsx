@@ -1,11 +1,13 @@
 "use client";
 
+import { display } from "@/app/fonts";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { dmg, testboyScreen } from "./dmg-display";
 import { bar, isDirection, type Control, type Game, type Model, newGame, play, quoteRules, readout, stool } from "./game";
 import { Handheld } from "./handheld";
 import { barScenes } from "./orders";
 import { displayReadout, ignition, paintGame, screen } from "./pixel-scene";
+import styles from "./showdown.module.css";
 
 type DebugWindow = Window & {
   render_game_to_text?: () => string;
@@ -17,7 +19,7 @@ const stepTime = 75;
 
 function useGame(model: Model) {
   const [game, setGame] = useState(() => newGame(model));
-  const [pressed, setPressed] = useState<ReadonlySet<Control>>(() => new Set());
+  const [pressed, setPressed] = useState<readonly Control[]>([]);
   const current = useRef(game);
   const inputs = useRef(new Map<string, Control>());
   const repeatTime = useRef(0);
@@ -42,20 +44,20 @@ function useGame(model: Model) {
   function hold(control: Control, source: string) {
     if (inputs.current.has(source)) return;
     inputs.current.set(source, control);
-    setPressed(new Set(inputs.current.values()));
+    setPressed(Array.from(inputs.current.values()));
     if (isDirection(control)) repeatTime.current = -80;
     act(control);
   }
 
   function release(source: string) {
     if (!inputs.current.delete(source)) return;
-    setPressed(new Set(inputs.current.values()));
+    setPressed(Array.from(inputs.current.values()));
   }
 
   const clear = useCallback(() => {
     if (!inputs.current.size) return;
     inputs.current.clear();
-    setPressed(new Set());
+    setPressed([]);
   }, []);
 
   useEffect(() => {
@@ -68,7 +70,7 @@ function useGame(model: Model) {
     };
   }, [clear]);
 
-  const moving = Array.from(pressed).some(isDirection);
+  const moving = pressed.some(isDirection);
   useEffect(() => {
     if (!moving || (import.meta.env.DEV && (window as DebugWindow).__vt_pending)) return;
     const id = window.setInterval(() => advance(stepTime), stepTime);
@@ -236,9 +238,10 @@ function Cabinet({ controller }: { controller: ReturnType<typeof useGame> }) {
   const { game, pressed, hold, release, clear } = controller;
   const color = game.model === "pudboy-color";
   return (
-    <figure className="grid min-w-0 content-start justify-items-center gap-3 sm:gap-4">
-      <figcaption className="font-mono text-xs font-bold uppercase tracking-widest text-stone-700">
-        {color ? "Pud properties" : "Unit tests"}
+    <figure data-way={color ? "pud" : "tests"} className={`${styles.contender} grid min-w-0 content-start justify-items-center gap-2.5 sm:gap-4`}>
+      <figcaption className={`${styles.plate} flex flex-wrap items-baseline justify-center gap-x-2 px-3 py-1.5 text-center`}>
+        <span className={`${display.className} text-xl/none tracking-tight`}>{color ? "New way" : "Old way"}</span>
+        <span className="font-mono text-xs font-bold">{color ? "Pud + Lean" : "Unit tests"}</span>
       </figcaption>
       <Handheld model={game.model} active={game.mode !== "ready"} pressed={pressed}
         hold={hold} release={release} clear={clear}>
@@ -275,11 +278,15 @@ export function BarReplay() {
 
   return (
     <>
-      <div className="grid min-w-0 items-start gap-x-8 gap-y-9 pt-0.5 pb-5 md:grid-cols-2 md:gap-x-10 lg:gap-x-14">
-        <Cabinet controller={testboy} />
-        <Cabinet controller={pudboy} />
+      <div className={`${styles.match} home-case relative isolate`}>
+        <div aria-hidden="true" className={styles.field} />
+        <div className={`${styles.contenders} home-inner relative grid items-start md:grid-cols-2`}>
+          <Cabinet controller={testboy} />
+          <span aria-hidden="true" className={`${display.className} ${styles.versus}`}>VS</span>
+          <Cabinet controller={pudboy} />
+        </div>
       </div>
-      <p className="mx-auto mt-1 hidden w-fit pb-1 font-mono text-xs text-stone-700 pointer-fine:block">
+      <p className="home-inner mx-auto mt-3 hidden w-fit pb-1 text-center font-mono text-xs text-stone-700 pointer-fine:block">
         <kbd>↑ ↓ ← →</kbd> Move · <kbd>X</kbd> A · <kbd>Z</kbd> B · <kbd>Enter</kbd> Start · <kbd>S</kbd> Select
       </p>
     </>

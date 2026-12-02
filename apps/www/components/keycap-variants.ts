@@ -8,4 +8,4 @@ export const keycapVariants = [
   { value: "gloss-black", name: "Gloss black" },
 ] as const;
 
-export type KeycapVariant = (typeof keycapVariants)[number]["value"];
+export type KeycapVariant = (typeof keycapVariants)[number]["value"] | "npm";

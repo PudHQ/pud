@@ -12,7 +12,7 @@ tags: [changelog, codex]
 
 ## 2026-12-02
 
-- Recorded the plain tear-off sheet, mascot beside the wordmark, neon ignition and PudDex latch clearance in [[First Mate's Log/Frontend/landing-page-proof-reader|The landing page proof reader]].
+- Recorded the proof instrument hero, glossy NPM key, handheld VS layout and keyboard travel, white supporter caption, plain tear-off sheet and PudDex neon switch in [[First Mate's Log/Frontend/landing-page-proof-reader|The landing page proof reader]].
 
 ## 2026-11-30
 

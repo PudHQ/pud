@@ -1,18 +1,18 @@
 /*!
- * The Pudboy Color case, PCB artwork, and molded rocker adapt Cloudboy Color.
+ * The Pudboy Color case and PCB artwork adapt Cloudboy Color.
  * Copyright (c) 2026 rorz, MIT. Full notice: /qa-bar/cloudboy-license.txt
  * Source: https://github.com/rorz/cloudflare-gameboy-agent/tree/a02120bc21f09fdadf40819eb8fbea706d1d04cb
  */
 
 .device {
   container-type: inline-size;
-  width: min(100%, 23rem);
+  width: min(100%, 26rem);
   margin-inline: auto;
   outline-offset: 0.55rem;
   border-radius: 1rem;
 }
 
-.device[data-model="pudboy-color"] { width: min(100%, 21.75rem); }
+.device[data-model="pudboy-color"] { width: min(100%, 24.75rem); }
 .body { aspect-ratio: 1 / 1.64; }
 
 .device:fullscreen {
@@ -287,71 +287,103 @@
   top: 48.15%;
   left: 6.2%;
   color: #383e75;
-  font: 5.75cqw/1 Arial, sans-serif;
+  font: 750 italic 5.45cqw/1 Arial, sans-serif;
+  letter-spacing: -0.055em;
 }
-.stamp b { font-size: 0.81em; letter-spacing: -0.05em; }
-.stamp i { font-weight: 500; letter-spacing: -0.055em; }
-.stamp sup { position: static; vertical-align: baseline; font-size: 0.23em; }
 
 .dpad {
+  --cross: polygon(35% 0,65% 0,67% 2%,67% 32%,68% 33%,98% 33%,100% 35%,100% 65%,98% 67%,68% 67%,67% 68%,67% 98%,65% 100%,35% 100%,33% 98%,33% 68%,32% 67%,2% 67%,0 65%,0 35%,2% 33%,32% 33%,33% 32%,33% 2%);
   width: min(44%, max(34cqw, 106px));
   aspect-ratio: 1;
 }
-.color .dpad { top: 97cqw; left: 4.65cqw; }
+.color .dpad { top: 114cqw; left: 21.65%; translate: -50% -50%; }
+@supports (clip-path: shape(from 0 0, line to 1px 1px, close)) {
+  .color .dpad {
+    --cross: shape(from 37% 0, hline to 63%,
+      curve to 67% 4% with 67% 0, vline to 31%, curve to 69% 33% with 67% 33%,
+      hline to 96%, curve to 100% 37% with 100% 33%, vline to 63%,
+      curve to 96% 67% with 100% 67%, hline to 69%, curve to 67% 69% with 67% 67%,
+      vline to 96%, curve to 63% 100% with 67% 100%, hline to 37%,
+      curve to 33% 96% with 33% 100%, vline to 69%, curve to 31% 67% with 33% 67%,
+      hline to 4%, curve to 0 63% with 0 67%, vline to 37%,
+      curve to 4% 33% with 0 33%, hline to 31%, curve to 33% 31% with 33% 33%,
+      vline to 4%, curve to 37% 0 with 33% 0, close);
+  }
+}
+
 .color .dpadWell {
-  inset: 8%;
-  border: 0.4cqw solid #87432d;
-  border-radius: 50%;
-  background: radial-gradient(circle at 36% 15%, #a96a51, #a26549 50%, #dd895d 94%);
-  box-shadow: 0 0 0 0.7cqw #edb27c6b, inset 0.16cqw 0.72cqw 0.92cqw #66321fab, 0 0.55cqw #ffd09683;
+  inset: calc(50% - 13.5cqw);
+  filter: drop-shadow(-0.12cqw -0.15cqw 0.16cqw #82432e) drop-shadow(0.13cqw 0.3cqw 0.12cqw #ffd39ca1);
 }
-.rocker {
-  inset: 10%;
-  transition: transform 90ms ease-out;
-  transform: perspective(240px) rotateX(var(--pitch, 0deg)) rotateY(var(--roll, 0deg));
-  filter: drop-shadow(0.2cqw 0.82cqw 0.49cqw #160b08c4);
-}
-.rockerSeat { inset: 0; background: #1c201d; clip-path: var(--cross); }
-.wall {
-  height: 1.29cqw;
-  background: var(--edge-shade);
-  transform: rotate(var(--edge-angle));
-  transform-origin: left top;
-}
-.rockerFace {
-  inset: 0 0 1.16cqw;
+.dpadWell::before {
+  position: absolute;
+  inset: 0;
   clip-path: var(--cross);
-  background: radial-gradient(circle at 32% 18%, #74766b, #484b44 44%, #292b29 86%);
-  box-shadow: inset 0 0.8cqw 0.9cqw #b4b1a1;
+  content: "";
+}
+.color .dpadWell::before { background: linear-gradient(142deg, #261b18 8%, #3b2921 77%, #574034); }
+
+.rocker {
+  transition: transform 125ms cubic-bezier(.19,.78,.28,1);
+  transform: perspective(43cqw)
+    translate3d(var(--press-x, 0px), var(--press-y, 0px), var(--press-depth, 0px))
+    rotateX(var(--pitch, 0deg)) rotateY(var(--roll, 0deg));
+}
+.rocker[data-rocking] { --press-depth: -0.31cqw; transition-duration: 58ms; }
+.rocker[data-rocking="up"] { --pitch: 13deg; --press-y: -0.34cqw; }
+.rocker[data-rocking="down"] { --pitch: -13deg; --press-y: 0.34cqw; }
+.rocker[data-rocking="left"] { --roll: -13deg; --press-x: -0.34cqw; }
+.rocker[data-rocking="right"] { --roll: 13deg; --press-x: 0.34cqw; }
+.color .rocker {
+  inset: calc(50% - 12.75cqw);
+  filter: drop-shadow(0.1cqw 0.34cqw 0.2cqw #150e0c);
+}
+.rockerSeat { inset: 0; clip-path: var(--cross); }
+.color .rockerSeat {
+  background: linear-gradient(139deg, #858078 7%, #514d48 27%, #292725 63%, #171615 90%);
+}
+.rockerFace { clip-path: var(--cross); }
+.color .rockerFace {
+  inset: 2% 3% 4.2% 2.6%;
+  background: radial-gradient(ellipse at 30% 21%, #807b72, #68645e 41%, #4e4b47 82%);
+}
+.color .rockerFace::before {
+  position: absolute;
+  inset: 0;
+  background: url("/qa-bar/plastic-grain.png") 0 0 / 65px;
+  mix-blend-mode: screen;
+  opacity: .2;
+  content: "";
 }
 .rockerFace::after {
   position: absolute;
-  inset: 36%;
   border-radius: 50%;
-  background: radial-gradient(circle at 55% 80%, #53554d, #383934 70%);
-  box-shadow: inset 0 0.35cqw 0.7cqw #1d1e1b, 0 0.25cqw 0 #85827980;
   content: "";
 }
-.dpadKey {
-  width: max(44px, 11.2cqw);
-  height: max(44px, 11.2cqw);
-  border-radius: 0.7cqw;
-  translate: -50% -50%;
+.color .rockerFace::after {
+  inset: 39%;
+  background: radial-gradient(circle at 68% 78%, #aaa398 0, #716c64 24%, #4b4743 64%, #373431 94%);
+  box-shadow: inset 0.16cqw 0.34cqw 0.51cqw #24221e, 0 0.17cqw 0.14cqw #ada598ad;
 }
-.dpadKey[data-direction="up"] { top: 15%; left: 50%; }
-.dpadKey[data-direction="down"] { top: 85%; left: 50%; }
-.dpadKey[data-direction="right"] { top: 50%; left: 85%; }
-.dpadKey[data-direction="left"] { top: 50%; left: 15%; }
 .dpadMark {
-  width: 2.45cqw;
-  aspect-ratio: 1.4;
-  background: #adae9c;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  opacity: 0.7;
+  position: absolute;
+  left: 50%;
+  top: 16%;
+  width: 20%;
+  aspect-ratio: 1.08;
+  translate: -50% -50%;
+  filter: drop-shadow(0 0.19cqw 0.08cqw #b3aa9b96);
 }
-.dpadKey[data-direction="down"] .dpadMark { rotate: 180deg; }
-.dpadKey[data-direction="right"] .dpadMark { rotate: 90deg; }
-.dpadKey[data-direction="left"] .dpadMark { rotate: -90deg; }
+.dpadMark::before {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(50% 0, 96% 90%, 93% 100%, 7% 100%, 4% 90%);
+  background: linear-gradient(#292725, #484540);
+  content: "";
+}
+.dpadMark[data-arm="down"] { top: 84%; rotate: 180deg; }
+.dpadMark[data-arm="right"] { top: 50%; left: 84%; rotate: 90deg; }
+.dpadMark[data-arm="left"] { top: 50%; left: 16%; rotate: -90deg; }
 
 .dmg .dpad {
   top: 67.95%;
@@ -363,13 +395,7 @@
   inset: calc(50% - 12.75cqw);
   filter: drop-shadow(-0.15cqw -0.18cqw 0.16cqw #948e84) drop-shadow(0.17cqw 0.26cqw 0.12cqw #fffaf1);
 }
-.dmg .dpadWell::before {
-  position: absolute;
-  inset: 0;
-  clip-path: var(--cross);
-  background: #252326;
-  content: "";
-}
+.dmg .dpadWell::before { background: #252326; }
 .dmg .rocker {
   inset: calc(50% - 12cqw);
   filter: drop-shadow(0.22cqw 0.39cqw 0.18cqw #181615);
@@ -409,12 +435,12 @@
 .thumbRibs[data-arm="left"] { left: 7%; top: 38.5%; rotate: -90deg; }
 .thumbRibs[data-arm="right"] { left: 70%; top: 38.5%; rotate: 90deg; }
 /* Split the entire thumb area at its diagonals. The four touch targets never overlap. */
-.dmg .dpadKey[data-direction] { left: 0; top: 0; width: 100%; height: 50%; translate: none; }
-.dmg .dpadKey[data-direction="up"] { clip-path: polygon(0 0, 100% 0, 50% 100%); }
-.dmg .dpadKey[data-direction="down"] { top: 50%; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.dmg .dpadKey[data-direction="left"] { height: 100%; width: 50%; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.dmg .dpadKey[data-direction="right"] { left: 50%; height: 100%; width: 50%; clip-path: polygon(100% 0, 100% 100%, 0 50%); }
-.dmg .dpad:has(:focus-visible) { border-radius: 12%; outline: 2px solid #383e75; }
+.dpadKey { left: 0; top: 0; width: 100%; height: 50%; }
+.dpadKey[data-direction="up"] { clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.dpadKey[data-direction="down"] { top: 50%; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.dpadKey[data-direction="left"] { height: 100%; width: 50%; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.dpadKey[data-direction="right"] { left: 50%; height: 100%; width: 50%; clip-path: polygon(100% 0, 100% 100%, 0 50%); }
+.dpad:has(:focus-visible) { border-radius: 12%; outline: 2px solid currentColor; }
 
 .actionTray {
   border-radius: 999px;
@@ -491,7 +517,7 @@
     0.14cqw 0.3cqw 0.31cqw #542b3d9c;
   transition: transform 85ms ease-out;
 }
-.dmg .actionKey:is(:active, [data-pressed])::after { transform: translateY(0.35cqw) scale(0.976); }
+.dmg .actionKey:is(:active, [data-pressed])::after { transform: translateY(0.63cqw) scale(0.966); }
 .actionLegend {
   position: absolute;
   top: calc(50% + 8.9cqw);

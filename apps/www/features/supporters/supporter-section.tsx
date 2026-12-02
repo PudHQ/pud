@@ -107,7 +107,7 @@ export function SupporterSection() {
                   Say hi on GitHub <span aria-hidden="true">↗</span>
                 </span>
               </span>
-              <span className="flex items-baseline gap-1.5 px-1 pt-2 pb-1 text-sm font-bold after:min-w-2 after:grow after:border-b after:border-dotted after:border-rose-900/50">Your name here</span>
+              <span className="invitation-caption flex items-baseline gap-1.5 px-1 pt-2 pb-1 text-sm font-bold after:min-w-2 after:grow after:border-b after:border-dotted after:border-current/50">Your name here</span>
             </PinnedPolaroid>
           </li>
         </ol>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { display } from "@/app/fonts";
-import { KeycapButton } from "@/components/keycap";
+import { KeycapButton, KeycapLink } from "@/components/keycap";
 import { agentCheck, agentInstructions, agentTask, authoringGuide, leanVersion, npmPackage, quickstart, starterFiles } from "./cents-example";
 
 const link = "rounded-sm font-semibold underline decoration-current/45 underline-offset-3 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-3";
@@ -51,12 +51,16 @@ export function GettingStarted() {
   return (
     <section id="get-started" aria-labelledby="start-title" className="home-case case-shell rounded-2xl">
       <div className="home-inner py-6 sm:py-8">
-        <header className="mb-5 flex flex-wrap items-baseline justify-between gap-x-4">
-          <h2 id="start-title" className={`${display.className} text-4xl/none tracking-tight sm:text-5xl/none`}>Get started.</h2>
-          <a href={npmPackage} target="_blank" rel="noopener" className={`${link} inline-flex min-h-11 items-center gap-2 font-mono text-sm`}>
-            <span aria-hidden="true" className="bg-red-700 px-1.5 py-0.5 text-xs font-black text-white no-underline">npm</span>
-            pud.dev ↗
-          </a>
+        <header className="mb-5 flex items-center justify-between gap-x-2">
+          <h2 id="start-title" className={`${display.className} text-[clamp(1.95rem,6.2vw,3rem)] leading-none tracking-tight`}>Get started.</h2>
+          <div className="npm-port relative isolate shrink-0">
+            <KeycapLink href={npmPackage} target="_blank" rel="noopener" variant="npm" aria-label="pud.dev on npm"
+              className="min-h-15 sm:min-h-17"
+              face={{ className: "px-3 sm:px-4", contentClassName: "grid justify-items-start gap-0.5" }}>
+              <span aria-hidden="true" className={`${display.className} text-2xl/[.9] font-black tracking-tighter sm:text-3xl/[.9]`}>NPM</span>
+              <span aria-hidden="true" className="font-mono text-[.62rem] leading-none sm:text-xs">pud.dev ↗</span>
+            </KeycapLink>
+          </div>
         </header>
         <div className="home-panel-gap grid min-w-0 gap-y-7 md:grid-cols-2">
           <article className="min-w-0">

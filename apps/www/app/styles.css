@@ -32,8 +32,6 @@
   --font-weight-interface: 650;
   --tracking-wordmark: 0.012em;
   --text-wordmark: clamp(1.25rem, 0.9rem + 1.85vw, 2.65rem);
-  --text-headline: clamp(1.75rem, 12cqi, 4.75rem);
-  --text-headline--line-height: 1.02;
   --text-newsprint-masthead: 13.75cqi;
   --text-newsprint-headline: 4.5cqi;
   --text-signup-help: 0.98rem;
@@ -554,33 +552,6 @@
   & .notice-tab[data-torn] :is(.notice-slip, .notice-grip) { visibility: hidden; }
 }
 
-@utility proof-receipt {
-  border-top: 4px solid var(--color-zinc-950);
-  background-image: url("/keycap-grain.png"), linear-gradient(99deg, var(--color-stone-50), var(--color-paper) 60%, var(--color-stone-200));
-  mask: linear-gradient(var(--color-black) 0 0) top / 100% calc(100% - 5px) no-repeat,
-    conic-gradient(from -45deg at 50% 100%, var(--color-black) 90deg, transparent 0) bottom / 10px 6px repeat-x;
-}
-
-@utility register-digit {
-  display: inline-grid;
-  place-items: center;
-  min-width: 0.69em;
-  padding-block: 0.04em;
-  overflow: hidden;
-  border: 1px solid var(--color-zinc-700);
-  border-radius: 0.07em;
-  background: linear-gradient(var(--color-zinc-800), var(--color-zinc-900) 49%, var(--color-black) 50%, var(--color-zinc-900) 53%);
-  box-shadow: inset 0 1px var(--color-zinc-600);
-  @media (prefers-reduced-motion: no-preference) {
-    & > span { animation: register-turn 230ms cubic-bezier(.21,.75,.28,1); }
-  }
-}
-
-@keyframes register-turn {
-  from { transform: translateY(-34%) rotateX(54deg); opacity: 0.38; }
-  to { transform: none; opacity: 1; }
-}
-
 @utility swatch-chamber {
   background:
     linear-gradient(108deg, var(--color-indigo-950) 0%, var(--color-zinc-950) 23%, var(--color-black) 77%, var(--color-violet-950)),
@@ -780,6 +751,21 @@
   text-shadow: 0 1px var(--color-white);
 }
 
+@utility npm-port {
+  margin-inline-end: calc(-1 * var(--home-rail-inset) - .35rem);
+
+  &::before {
+    position: absolute;
+    z-index: -1;
+    inset: .2rem .45rem -.3rem -.46rem;
+    border: 1px solid var(--color-stone-500);
+    border-radius: .55rem;
+    background: linear-gradient(165deg, var(--color-stone-500), var(--color-stone-700) 62%, var(--color-stone-800));
+    box-shadow: inset 0 1px var(--color-stone-400), 0 2px 2px color-mix(in srgb, var(--color-ink) 35%, transparent);
+    content: "";
+  }
+}
+
 @utility supporter-polaroid {
   --polaroid-hole-y: 0.77rem;
   --polaroid-rest-angle: -1.8deg;
@@ -826,9 +812,15 @@
 
   &[data-invitation] .supporter-stock {
     color: var(--color-rose-950);
-    background: linear-gradient(to top, var(--color-stone-50) 9px, transparent 30px),
-      linear-gradient(118deg, #e3c2c8, #fff6f2 22%, #f0d7da 50%, #c99aa4 74%, #fff9f7 95%);
+    background: var(--color-white);
     box-shadow: inset 0 0 0 1px #a67d88, inset 0 0 0 2px #fff6f4, 0 1px 1px #442e2054, 1px 4px 8px -4px #40271785;
+  }
+
+  &[data-invitation]:is(:hover, :focus-visible) .invitation-caption {
+    color: var(--color-rose-700);
+    @media (prefers-reduced-motion: no-preference) {
+      animation: invitation-caption-pulse 1.8s ease-in-out infinite;
+    }
   }
 
   &:focus-visible .supporter-stock::after { opacity: 0.29; }
@@ -863,6 +855,11 @@
       clip-path: inset(-12px -12px 6px);
     }
   }
+}
+
+@keyframes invitation-caption-pulse {
+  0%, 52%, 100% { color: var(--color-rose-950); }
+  24%, 29% { color: var(--color-rose-700); }
 }
 
 /* The etched lines stay registered to the print. Only the reflected light moves. */
@@ -1063,6 +1060,23 @@
     --keycap-shadow: var(--color-wordmark-ink);
   }
 
+  &[data-keycap="npm"] {
+    --keycap-plastic: var(--color-red-700);
+    --keycap-legend: var(--color-white);
+    --keycap-bevel: var(--color-red-300);
+    --keycap-edge: var(--color-rose-950);
+    --keycap-shadow: var(--color-black);
+    --keycap-highlight: color-mix(in srgb, var(--color-red-100) 54%, transparent);
+    --keycap-outline: var(--color-red-950);
+    --keycap-gutter-ink: var(--color-rose-300);
+    --keycap-shoulder: 8px;
+    --keycap-front: 11px;
+    --keycap-crown:
+      radial-gradient(ellipse 66% 48% at 30% -16%, var(--color-white), color-mix(in srgb, var(--color-red-100) 85%, transparent) 58%, transparent),
+      radial-gradient(ellipse 18% 90% at 100% 76%, color-mix(in srgb, var(--color-red-300) 75%, transparent), transparent),
+      linear-gradient(159deg, var(--color-red-400), var(--color-red-700) 33%, var(--color-rose-950) 62%, var(--color-red-700));
+  }
+
   &[data-keycap="gloss-black"] {
     --keycap-plastic: var(--color-neutral-950);
     --keycap-legend: var(--color-white);
@@ -1187,6 +1201,10 @@
   & .keycap-legend {
     -webkit-text-stroke: 3px color-mix(in srgb, currentColor 7%, transparent);
     paint-order: stroke fill;
+  }
+
+  &[data-keycap="npm"] .keycap-legend {
+    text-shadow: 0 1px 2px var(--color-red-950), 0 0 4px color-mix(in srgb, var(--color-red-950) 65%, transparent);
   }
 
   &:not(:disabled):focus-visible .keycap-face::before {

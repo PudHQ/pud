@@ -13,10 +13,10 @@ const olive = {
   floor: dmg.paper, plank: dmg.middle, light: dmg.paper, shine: dmg.paper,
   cloth: dmg.middle, seam: dmg.depth, face: dmg.paper, brass: dmg.paper,
 };
-const amber = {
-  dark: "#261e26", shade: "#413032", wall: "#57403a", wood: "#794b38",
-  floor: "#a56a42", plank: "#b87848", light: "#e8a65d", shine: "#fbe2ac",
-  cloth: "#84a685", seam: "#4f7365", face: "#f0ba85", brass: "#f6bf62",
+const colorInk = {
+  dark: "#19112a", shade: "#322456", wall: "#51407e", wood: "#884b50",
+  floor: "#b56643", plank: "#d18045", light: "#ffb85e", shine: "#fff0b4",
+  cloth: "#60ddc0", seam: "#237c76", face: "#ffc07e", brass: "#ffd266",
 };
 type Palette = typeof olive;
 
@@ -345,7 +345,7 @@ export function displayReadout(game: Game, fireRevealed: boolean) {
 export function paintGame(ctx: Pixel, game: Game, elapsed: number, reduced: boolean) {
   if (game.model === "pudboy-color") {
     if (game.mode === "cheers") paintPint(ctx, elapsed, reduced || elapsed > 2200);
-    else paintWorld(ctx, game, amber, elapsed, reduced);
+    else paintWorld(ctx, game, colorInk, elapsed, reduced);
     return;
   }
   if (game.panel === "guide") {
@@ -374,7 +374,7 @@ export function paintGame(ctx: Pixel, game: Game, elapsed: number, reduced: bool
 }
 
 function paintPint(ctx: Pixel, elapsed: number, still: boolean) {
-  const p = amber;
+  const p = colorInk;
   rect(ctx, p.wall, 0, 0, screen.width, screen.height);
   rect(ctx, p.shade, 0, 0, screen.width, 11);
   rect(ctx, p.dark, 0, 8, screen.width, 2);
