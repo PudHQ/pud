@@ -1,7 +1,7 @@
 ---
 author: codex
 date: 2026-11-25
-updated-at: 2026-11-28
+updated-at: 2026-12-02
 summary: Additions, edits, moves, and removals in the First Mate’s Log, grouped by date.
 tags: [changelog, codex]
 ---
@@ -9,6 +9,20 @@ tags: [changelog, codex]
 
 > [!WARNING]
 > This note was written by an LLM. Its content may be hard to read as a result. Feel free to [open a PR](https://github.com/PudHQ/pud/compare) to fix this note. [[First Mate's Log/about-the-first-mates-log#Why keep these notes?|Read more here]] on the rationale behind AI-generated notes.
+
+## 2026-12-02
+
+- Recorded the plain tear-off sheet, mascot beside the wordmark, neon ignition and PudDex latch clearance in [[First Mate's Log/Frontend/landing-page-proof-reader|The landing page proof reader]].
+
+## 2026-11-30
+
+- Recorded the Testboy chassis and four-tone LCD, playable Pudboy Color, fixed-edge tear-off paper and stamped email receipt, maroon mystery foil, half-cent regression test, inspectable npm quickstart and permanent PudDex link in [[First Mate's Log/Frontend/landing-page-proof-reader|The landing page proof reader]].
+
+## 2026-11-29
+
+- Recorded the shared landing-page rails, aligned waitlist, QA bar replay, PudDex reveal and neon navbar, cork and paper rendering, keycap finish, and interactive Swatches in [[First Mate's Log/Frontend/landing-page-proof-reader|The landing page proof reader]].
+- Updated [[First Mate's Log/Frontend/pud-log-newsstand|The Pud Log newsstand]] with its move to a footer link.
+- Recorded the gloss-black cap, full-cap lighting, and faster full-charge rattle in [[First Mate's Log/Frontend/github-star-spotlight|GitHub star spotlight]].
 
 ## 2026-11-28
 

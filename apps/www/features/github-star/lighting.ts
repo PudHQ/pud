@@ -306,12 +306,13 @@ export function paintSpotlight(ctx: Context, layout: SpotlightLayout, show: Spot
   charge: number;
   chargeAge: number | null;
   reduced: boolean;
+  pressed: boolean;
   pan: Point;
   stretch: number;
   art: FollowspotArt;
 }) {
   const { width, height, link, emitter } = layout;
-  const { age, opacity, retreat, shimmer, power, charge, chargeAge, reduced, pan, stretch, art } = frame;
+  const { age, opacity, retreat, shimmer, power, charge, chargeAge, reduced, pressed, pan, stretch, art } = frame;
   const { palette } = show;
   const iris = Math.min(width * 0.32, Math.max(87, 32 + Math.hypot(link.width / 2, link.height / 2 + 25) * 1.09));
   // Aim just below the control so the curved edge of the pool reads within the viewport.
@@ -333,12 +334,24 @@ export function paintSpotlight(ctx: Context, layout: SpotlightLayout, show: Spot
   const impact = reduced ? 0 : (1 - unit((age - show.lastBurst) / 270)) ** 2;
   const tremor = reduced ? 0 : power * charge ** 1.7 * (2.8 + 1.8 * impact);
   const jiggle = reduced ? 0 : shimmer * 0.66;
+  const room = pressed ? 2 : 3.4;
+  const tick = Math.sin(age / 7);
+  const chatter = smooth((charge - 0.94) / 0.06) * tick;
+  const rocking = tremor * (1.12 * Math.sin(age / 18) + 0.21 * chatter) + jiggle * Math.sin(age / 71);
+  const roll = Math.atan2(Math.max(-room, Math.min(room, rocking)), link.width);
+  // The cap rocks against the seat without lifting the opposite edge out.
+  const edgeTravel = Math.abs(Math.sin(roll)) * link.width / 2;
+  const dip = reduced ? 0 : Math.max(0, 0.18 * shimmer + 0.4 * power
+    + tremor * 0.24 * Math.cos(age / 19) + jiggle * 0.25 * Math.cos(age / 49));
   const shake = {
-    x: tremor * (Math.sin(age / 15) + 0.29 * Math.sin(age / 7)) + jiggle * Math.sin(age / 64),
-    y: tremor * 0.51 * Math.cos(age / 19) + jiggle * 0.45 * Math.cos(age / 49),
-    roll: tremor * 0.34 * Math.sin(age / 18) + jiggle * 0.38 * Math.sin(age / 71),
+    x: 0.38 * tremor * (Math.sin(age / 15) + 0.29 * tick + 0.2 * chatter) + jiggle * Math.sin(age / 64),
+    y: Math.min(room - edgeTravel, edgeTravel + dip),
+    roll,
   };
-  const discharge = { x: emitter.x + shake.x, y: emitter.y + shake.y };
+  const discharge = {
+    x: emitter.x + shake.x,
+    y: emitter.y + shake.y + (emitter.x - link.left - link.width / 2) * Math.sin(roll),
+  };
   const reveal = reduced ? 1 : smooth(age / 375) * (1 - retreat);
   const rig = focusRig(layout, show, aim, pan, reveal);
 

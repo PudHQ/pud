@@ -7,7 +7,7 @@ import { joinAlpha, type SignupState } from "./actions";
 const initialState: SignupState = { status: "idle" };
 
 export function WaitlistSignup() {
-  const [serverState, nativeAction] = useActionState(joinAlpha, initialState, "/#waitlist");
+  const [serverState, nativeAction] = useActionState(joinAlpha, initialState, "/#alpha-entry");
   const [clientState, setClientState] = useState<SignupState | null>(null);
   const [pending, startTransition] = useTransition();
   const state = clientState ?? serverState;
@@ -40,20 +40,20 @@ export function WaitlistSignup() {
   }, [state]);
 
   return (
-    <div className="mt-6 w-full max-w-lg" data-status={state.status}>
+    <div className="notice-form w-full min-w-0" data-status={state.status}>
       {state.status !== "joined" && (
         <form
-          className="grid grid-cols-signup items-start gap-x-2"
+          className="grid grid-cols-signup items-end gap-x-2 gap-y-1"
           action={nativeAction}
           onSubmit={submit}
           onInvalid={() => analytics?.capture("alpha_signup_result", { outcome: "invalid" })}
           aria-labelledby="waitlist-title"
           aria-busy={pending}
         >
-          <label className="col-span-2 mb-2 text-signup-label leading-4 font-interface" htmlFor="alpha-entry">Email address</label>
+          <label className="col-span-full font-mono text-xs font-bold tracking-wider uppercase text-wordmark-ink" htmlFor="alpha-entry">Email address</label>
           <input
-            className="min-h-12 w-full min-w-0 scroll-my-16 rounded-xl border border-neutral-300 bg-white px-3 text-ink
-              placeholder:text-neutral-500 aria-invalid:border-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            className="notice-input min-h-11 w-full min-w-0 scroll-my-24 rounded-none border-b-2 border-wordmark-ink bg-transparent px-1 text-base text-ink
+              placeholder:text-stone-600 aria-invalid:border-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wordmark-domain"
             ref={email}
             id="alpha-entry"
             name="email"
@@ -67,15 +67,14 @@ export function WaitlistSignup() {
             aria-describedby={state.status === "invalid" ? "email-error" : "waitlist-help"}
           />
           <button
-            className="inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-xl bg-ink px-4 text-sm font-bold whitespace-nowrap text-white
-              enabled:hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-progress disabled:opacity-75"
+            className="notice-submit min-h-11 cursor-pointer rounded-xs bg-wordmark-ink px-3 font-bold whitespace-nowrap text-amber-50 hover:bg-wordmark-domain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wordmark-ink disabled:cursor-progress sm:px-4"
             type="submit"
             disabled={pending}
           >
-            {pending ? "Joining…" : "Notify me"} <span aria-hidden="true" className="text-lg leading-none">→</span>
+            {pending ? "Joining…" : "Notify me"} <span aria-hidden="true" className="font-mono text-lg leading-none">↵</span>
           </button>
           {state.status === "invalid" && (
-            <small id="email-error" className="col-span-2 mt-2 text-sm text-red-700">Enter a valid email address.</small>
+            <small id="email-error" className="col-span-full mt-2 text-sm text-red-700">Enter a valid email address.</small>
           )}
         </form>
       )}
@@ -88,12 +87,12 @@ export function WaitlistSignup() {
         tabIndex={-1}
       >
         {state.status === "joined" && (
-          <>
-            <p className="text-signup-status leading-signup-feedback font-interface">
-              <span className="text-teal-700" aria-hidden="true">✓</span> You’re on the waitlist.
+          <div className="notice-receipt">
+            <p className="notice-stamp inline-block border-[3px] border-double px-2 py-1 font-mono text-sm leading-none font-bold tracking-tight text-rose-950 uppercase">
+              <span aria-hidden="true">✓ </span>You’re on the waitlist.
             </p>
-            <p className="mt-1 text-signup-help text-neutral-600">We’ll email you when the Pud alpha is ready.</p>
-          </>
+            <p className="mt-2 text-sm text-stone-700">We’ll email you when the Pud alpha is ready.</p>
+          </div>
         )}
         {state.status === "unavailable" && <p className="mt-3 leading-signup-feedback">We couldn’t save your signup. Please try again.</p>}
       </div>
