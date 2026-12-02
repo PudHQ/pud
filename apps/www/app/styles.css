@@ -249,62 +249,63 @@
   & nav a { scroll-margin-block-start: calc(-1 * var(--spacing-nav-height)); }
   & a:focus-visible { outline-color: var(--color-pink-600); }
 
+  @variant small-phone {
+    & .site-brand { font-variation-settings: "opsz" 144, "slnt" 0, "wdth" 98, "GRAD" 66, "ROND" 65; }
+  }
+
+  & .site-wordmark-day {
+    /* The unlit letters stay readable while the faceplate darkens. */
+    -webkit-text-stroke: 0.7px var(--color-paper);
+    paint-order: stroke fill;
+  }
+
   & .site-wordmark-neon {
     isolation: isolate;
-    mask-image: linear-gradient(to right, var(--color-black) 38%, transparent 52%);
-    mask-size: 300% 100%;
-    mask-position: 0% 0%;
-    mask-repeat: no-repeat;
 
     &::before {
       position: absolute;
-      inset: 46% 3% 1%;
+      inset: -42% -16%;
       z-index: -1;
       background:
-        radial-gradient(ellipse 30% 48% at 30% 47%, color-mix(in srgb, var(--color-rose-500) 38%, transparent), transparent),
-        radial-gradient(ellipse 24% 48% at 74% 47%, color-mix(in srgb, var(--color-cyan-400) 36%, transparent), transparent);
+        radial-gradient(ellipse 33% 48% at 31% 50%, color-mix(in srgb, var(--color-rose-500) 35%, transparent), transparent),
+        radial-gradient(ellipse 27% 44% at 70% 50%, color-mix(in srgb, var(--color-cyan-400) 31%, transparent), transparent);
       content: "";
     }
 
     & > [data-neon] {
       --sign-light: var(--color-rose-400);
-      color: color-mix(in srgb, var(--sign-light) 33%, var(--color-white));
-      -webkit-text-stroke: 0.55px color-mix(in srgb, var(--sign-light), var(--color-white) 66%);
-      paint-order: stroke fill;
-      text-shadow: 0 0 1px var(--color-white),
-        0 0 6px var(--sign-light),
-        0 0 12px color-mix(in srgb, var(--sign-light) 79%, transparent),
-        0 0 23px color-mix(in srgb, var(--sign-light) 65%, transparent);
+      --sign-phosphor: color-mix(in srgb, var(--sign-light) 29%, var(--color-white));
+      color: var(--sign-phosphor);
+      background: repeating-linear-gradient(to bottom, var(--sign-phosphor) 0 1.5px,
+        var(--sign-light) 1.9px, color-mix(in srgb, var(--sign-light), var(--color-zinc-950) 38%) 2px 2.7px,
+        var(--sign-phosphor) 3.4px);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 0.35px color-mix(in srgb, var(--sign-phosphor) 64%, transparent);
+      filter: drop-shadow(0 0 2px var(--sign-light))
+        drop-shadow(0 0 6px color-mix(in srgb, var(--sign-light) 68%, transparent));
     }
 
     & > [data-neon="dot"] { --sign-light: var(--color-fuchsia-400); }
     & > [data-neon="dev"] { --sign-light: var(--color-cyan-300); }
   }
 
-  &[data-theater]::after, &[data-theater] .site-wordmark-neon { opacity: 1; }
-  &[data-theater] .site-wordmark-day { opacity: 0; }
+  &[data-theater]::after { opacity: 1; }
+  &[data-theater] .site-wordmark-day { visibility: hidden; }
+  &[data-theater] .site-wordmark-neon { visibility: visible; }
+  &[data-theater] .site-mascot {
+    filter: drop-shadow(0 0 3px color-mix(in srgb, var(--color-rose-300) 54%, transparent));
+  }
 
-  @supports (timeline-scope: --puddex-entry) and (animation-timeline: view()) {
-    &::after, & :is(.site-wordmark-day, .site-wordmark-neon) {
-      animation-duration: auto;
-      animation-fill-mode: both;
-      animation-timeline: --puddex-entry;
-      animation-timing-function: cubic-bezier(0.60, 0.08, 0.26, 1);
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-theater] .site-wordmark-neon {
+      animation: header-neon-strike 320ms step-end, header-neon-flicker 8.5s 320ms step-end infinite;
     }
 
-    &::after { animation-name: header-faceplate; }
-    & .site-wordmark-day { animation-name: header-daylight; }
-    & .site-wordmark-neon { animation-name: header-neon-sweep; }
-
-    @media (prefers-reduced-motion: reduce) {
-      &::after, & .site-wordmark-neon {
-        animation-name: header-night-static;
-        animation-timing-function: step-end;
-      }
-
-      & .site-wordmark-day {
-        animation-name: header-day-static;
-        animation-timing-function: step-end;
+    @supports (timeline-scope: --puddex-entry) and (animation-timeline: view()) {
+      &[data-theater-ready]::after {
+        animation: header-faceplate auto cubic-bezier(0.60, 0.08, 0.26, 1) both;
+        animation-timeline: --puddex-entry;
       }
     }
   }
@@ -312,32 +313,21 @@
 
 @keyframes header-faceplate {
   0%, 7%, 83%, 100% { opacity: 0; }
-  31%, 66% { opacity: 1; }
+  30%, 70% { opacity: 1; }
 }
 
-@keyframes header-daylight {
-  0%, 20%, 80%, 100% { opacity: 1; }
-  30%, 66% { opacity: 0; }
+@keyframes header-neon-strike {
+  0%, 68%, 100% { opacity: 1; }
+  44% { opacity: 0.77; }
 }
 
-@keyframes header-neon-sweep {
-  0%, 10% { opacity: 0; mask-position: 100% 0%; }
-  23% { opacity: 0.88; mask-position: 0% 0%; }
-  31%, 66% { opacity: 1; mask-position: 0% 0%; }
-  81%, 100% { opacity: 0; mask-position: 0% 0%; }
-}
-
-@keyframes header-night-static {
-  0%, 80%, 100% { opacity: 0; }
-  32% { opacity: 1; }
-}
-
-@keyframes header-day-static {
-  0%, 80%, 100% { opacity: 1; }
-  32% { opacity: 0; }
+@keyframes header-neon-flicker {
+  0%, 81.1%, 100% { opacity: 1; }
+  80% { opacity: 0.86; }
 }
 
 @utility puddex-entry {
+  --puddex-ignition: 31%;
   view-timeline: --puddex-entry block;
 
   @media (prefers-reduced-motion: no-preference) {
@@ -451,21 +441,11 @@
   isolation: isolate;
   color: var(--color-ink);
 
-  /* The wall shows through the cuts and catches the shadow of the free edge. */
-  &::before {
-    position: absolute;
-    z-index: -1;
-    inset: -1rem max(-1rem, calc(-1 * var(--spacing-gutter))) -1.1rem;
-    pointer-events: none;
-    background: radial-gradient(ellipse at 52% 80%, var(--color-stone-300), transparent 74%);
-    content: "";
-  }
   & .notice-body {
     grid-column: 1 / -1;
     background:
       radial-gradient(ellipse 4rem 0.95rem at var(--home-rail-inset) 0.84rem, #9f704520, transparent 76%),
       radial-gradient(ellipse 3rem 1rem at calc(100% - var(--home-rail-inset)) 0.8rem, #9f70451c, transparent 80%),
-      radial-gradient(ellipse 38% 2.4rem at 52% 0, #fff7e864, transparent),
       var(--notice-face);
     box-shadow: inset 0 1px #fff5d4, 0 -1px 1px #553d2428, 2px -1px 4px -2px #50391d70;
   }
@@ -490,13 +470,13 @@
   & .notice-illustration { max-height: 8.5rem; filter: grayscale(1) contrast(1.38); }
   & .notice-form { grid-column: 1 / -1; }
   & :is(.notice-input[data-paper], .notice-receipt) {
-    padding-inline: 1.04rem 0.5rem;
+    padding-inline: 0.65rem;
     border-radius: 2px;
     border-bottom: 1px solid var(--color-wordmark-ink);
-    background: linear-gradient(to right, var(--color-wordmark-domain) 0 3px, transparent 3px 5px, var(--color-wordmark-domain) 5px 6px) 5px center / 6px 45% no-repeat,
-      var(--notice-fiber), color-mix(in srgb, var(--notice-stock) 58%, var(--color-stone-50));
+    background: var(--notice-fiber), color-mix(in srgb, var(--notice-stock) 58%, var(--color-stone-50));
     box-shadow: 0 1px 2px var(--notice-shadow);
   }
+  & .notice-input:focus-visible { border-bottom-color: transparent; }
   & .notice-receipt { padding-block: .75rem; }
   & .notice-stamp { rotate: -1.3deg; }
   & .notice-input[data-flying] { opacity: 0; }
@@ -505,7 +485,7 @@
   & .notice-tabs {
     grid-column: 1 / -1;
     container-type: inline-size;
-    min-height: 6.5rem;
+    min-height: 7.25rem;
     text-decoration: none;
     touch-action: pan-y pinch-zoom;
     user-select: none;
@@ -556,7 +536,6 @@
     letter-spacing: -0.05em;
   }
   & .notice-tab:nth-child(5n + 2) .notice-slip { inset-block-end: 1.5px; }
-  & .notice-contact[data-cue] { writing-mode: horizontal-tb; rotate: none; font-size: 0.65rem; white-space: nowrap; }
   @container (min-width: 24rem) { & .notice-tab:nth-child(-n + 8) { display: block; } }
   @container (min-width: 32rem) { & .notice-tab:nth-child(-n + 11) { display: block; } }
   @media (min-width: 50rem) {
@@ -566,7 +545,7 @@
       padding-block: 2.1rem 1.65rem;
     }
     & .notice-form { grid-column: auto; }
-    & .notice-tabs { min-height: clamp(7.25rem, 9vw, 8.5rem); }
+    & .notice-tabs { min-height: clamp(8.125rem, 9.8vw, 9.25rem); }
   }
   @container (min-width: 46rem) { & .notice-tab:nth-child(-n + 15) { display: block; } }
   @container (min-width: 64rem) { & .notice-tab:nth-child(-n + 20) { display: block; } }
@@ -1340,5 +1319,5 @@
 
 @custom-variant narrow (@media (width <= 52rem));
 @custom-variant phone (@media (width <= 37rem));
-@custom-variant compact-nav (@media (width <= 24.5rem));
+@custom-variant compact-nav (@media (width <= 26rem));
 @custom-variant small-phone (@media (width <= 23rem));

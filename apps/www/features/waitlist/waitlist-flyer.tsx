@@ -165,10 +165,7 @@ export function TearOffTabs() {
         <span key={i} className="notice-tab" aria-hidden="true" data-index={i} data-strip={i === 4 ? undefined : i}>
           {i !== 4 && <>
             <span className="notice-slip">
-              <span className="notice-stock">
-                <span className="notice-contact" data-cue={i === 3 || undefined}>{i === 3 ? "Pull ↓" : "pud.dev"}</span>
-                <span className="notice-rule" />
-              </span>
+              <span className="notice-stock"><span className="notice-contact">pud.dev</span></span>
             </span>
             <span className="notice-grip" />
           </>}

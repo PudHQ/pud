@@ -51,22 +51,6 @@
   translate: -50% -50%;
 }
 
-/* The two lines are printed across the free end. Translate the ink by the same
-   local bend and tip angle as the stock at that height. */
-.notice-rule {
-  position: absolute;
-  top: 84%;
-  left: 50%;
-  width: clamp(.7rem, 26%, 1.25rem);
-  height: 7px;
-  translate: calc(-50% + .43 * var(--tip-sway)) calc(-.36 * var(--tip-lift));
-  transform: skewY(atan2(calc(-.23 * var(--tip-sway)), 50px));
-  color: var(--color-wordmark-domain);
-  border-block: 3px solid currentColor;
-  border-block-end-width: 1px;
-}
-
-
 /* Old creases give a few tips a slight set after they spring back. */
 .notice-tab:nth-child(5n + 1) { --notice-rest-sway: -.7px; --notice-rest-lift: 1.45px; }
 .notice-tab:nth-child(7n + 2) { --notice-rest-sway: .9px; --notice-rest-lift: 1.85px; }
