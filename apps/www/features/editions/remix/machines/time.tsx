@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useState } from "react";
 import { alphaEntryPath } from "@/lib/links";
 
@@ -45,7 +46,7 @@ export function FrameAdvance() {
         </section>
         <footer className="flex flex-wrap items-center justify-between gap-2 py-3 font-mono text-xs text-stone-300">
           <a href="/editions/remix/machines/motion-license.txt" className={`inline-flex min-h-11 items-center underline underline-offset-4 ${focus}`}>Motion · MIT license</a>
-          <a href={examples + "motion/seconds.proof.ts"} className={`inline-flex min-h-11 items-center underline underline-offset-4 ${focus}`}>Inspect the unit rule ↗</a>
+          <WebLink href={examples + "motion/seconds.proof.ts"} className={`inline-flex min-h-11 items-center underline underline-offset-4 ${focus}`}>Inspect the unit rule ↗</WebLink>
         </footer>
       </div>
     </main>
@@ -102,7 +103,7 @@ export function Breakpoint() {
                 <code className="wrap-anywhere whitespace-pre-wrap">{content}</code>
               </li>)}
             </ol>
-            <a href={examples + "linear-search.proof.ts"} className={`mt-2 inline-flex min-h-11 items-center font-mono text-xs font-semibold underline underline-offset-4 ${focus}`}>Read the search proof ↗</a>
+            <WebLink href={examples + "linear-search.proof.ts"} className={`mt-2 inline-flex min-h-11 items-center font-mono text-xs font-semibold underline underline-offset-4 ${focus}`}>Read the search proof ↗</WebLink>
           </div>
           <div className="flex flex-col justify-between gap-5 p-4 sm:p-6 lg:col-span-6">
             <div>

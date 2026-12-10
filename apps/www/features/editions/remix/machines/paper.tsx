@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useState } from "react";
 import { alphaEntryPath } from "@/lib/links";
 
@@ -59,7 +60,7 @@ export function TapeSplice() {
       </section>
       <footer className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-5 px-4 py-3 font-mono text-xs sm:px-8">
         <code>arraySum(values) = sum(values)</code>
-        <a href={examples + "array-sum.proof.ts"} className={`inline-flex min-h-11 items-center font-bold underline underline-offset-4 ${focus}`}>Read the proof ↗</a>
+        <WebLink href={examples + "array-sum.proof.ts"} className={`inline-flex min-h-11 items-center font-bold underline underline-offset-4 ${focus}`}>Read the proof ↗</WebLink>
       </footer>
     </main>
   );
@@ -111,7 +112,7 @@ export function BitPress() {
         </section>
         <footer className="flex flex-wrap items-center justify-between gap-2 py-3 font-mono text-xs text-stone-300">
           <span>The mask keeps the low 64 bits.</span>
-          <a className={`inline-flex min-h-11 items-center font-bold underline underline-offset-4 ${focus}`} href={examples + "low-64.proof.ts"}>Read the TypeScript rule ↗</a>
+          <WebLink className={`inline-flex min-h-11 items-center font-bold underline underline-offset-4 ${focus}`} href={examples + "low-64.proof.ts"}>Read the TypeScript rule ↗</WebLink>
         </footer>
       </div>
     </main>

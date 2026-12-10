@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { alphaEntryPath } from "@/lib/links";
 
@@ -210,12 +211,12 @@ export function Overprint() {
             <output className="min-w-9 text-right">{position}%</output>
           </label>
           <div className="col-span-full flex flex-wrap items-center justify-between gap-2 sm:col-span-6 sm:justify-end lg:col-span-5">
-            <a
+            <WebLink
               href={source}
               className={`inline-flex min-h-11 items-center text-xs font-bold underline underline-offset-4 sm:text-sm ${focus}`}
             >
               Read the sidecar ↗
-            </a>
+            </WebLink>
             <button
               type="button"
               onClick={() => setPosition(locked ? 0 : 100)}

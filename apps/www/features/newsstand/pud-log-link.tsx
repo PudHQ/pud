@@ -1,3 +1,4 @@
+import { WebLink } from "@/components/web-link";
 import { Suspense } from "react";
 import { Newspaper } from "./newspaper";
 import { firstIssue, getIssues, type Issue } from "./pud-log";
@@ -7,7 +8,7 @@ const awningStripes = Array.from({ length: 15 }, (_, stripe) => stripe);
 
 function Newsstand({ issue }: { issue: Issue }) {
   return (
-    <a id="news" href={issue.url} target="_blank" rel="noopener noreferrer" aria-labelledby="pud-log-title pud-log-action"
+    <WebLink id="news" href={issue.url} aria-labelledby="pud-log-title pud-log-action"
       className="group/news @container isolate block text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan">
       <div aria-hidden="true" className="relative z-10 flex h-8 drop-shadow-md after:absolute after:inset-x-0 after:bottom-2.5 after:border-t after:border-ink/20 @md:h-11">
         {awningStripes.map(stripe => (
@@ -36,7 +37,7 @@ function Newsstand({ issue }: { issue: Issue }) {
           </span>
         </div>
       </div>
-    </a>
+    </WebLink>
   );
 }
 

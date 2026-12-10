@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { outboundAttributes } from "../lib/web-links";
+import { contactAppearance, copyAddressAttributes, dexOrigin, emailDestination, linkAttributes } from "@pud/navigation";
+
+interface Props extends HTMLAttributes<"a"> { href: string | URL; withFavicon?: boolean }
+const { href, withFavicon, ...attributes } = Astro.props;
+const contact = emailDestination(href);
+const appearance = contact && contactAppearance(attributes);
+const web = contact ? undefined : { ...attributes, href, ...(withFavicon ? outboundAttributes(href) : linkAttributes(href, dexOrigin)) };
+---
+{contact
+  ? contact.address
+    ? <><button {...{ ...appearance, ...copyAddressAttributes(contact.address) }}><slot /></button><noscript>{contact.address}</noscript></>
+    : <span {...appearance}><slot /></span>
+  : <a {...web}><slot /></a>}

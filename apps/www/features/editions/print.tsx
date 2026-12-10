@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useState } from "react";
 import { alphaEntryPath, pudDexUrl, pudLog } from "@/lib/links";
 
@@ -17,7 +18,7 @@ export function Gazette() {
           <nav aria-label="Gazette" className="flex items-center justify-between gap-2 border-b border-stone-700 font-mono text-xs">
             <a className={link} href="/">pud.dev</a>
             <div className="flex gap-4 sm:gap-6">
-              <a className={link} href={pudDexUrl}>Handbook</a>
+              <WebLink className={link} href={pudDexUrl}>Handbook</WebLink>
               <a className={link} href={alphaEntryPath}>Join the alpha ↗</a>
             </div>
           </nav>
@@ -73,12 +74,12 @@ export function Gazette() {
             <div className="md:col-span-4">
               <h3 className={smallCaps}>The correction</h3>
               <p className="mt-3 max-w-md font-serif text-lg leading-snug">Restore the second tally. Lean proves the rule for every pair of dense bigint lists in the model.</p>
-              <a className={`${link} font-mono text-xs font-bold text-red-800 underline`} href={`${examples}/availability`}>Read the source ↗</a>
+              <WebLink className={`${link} font-mono text-xs font-bold text-red-800 underline`} href={`${examples}/availability`}>Read the source ↗</WebLink>
             </div>
           </section>
         </article>
         <footer className="mt-6 border-t border-stone-600 font-serif text-sm italic">
-          <a className={`${link} gap-1`} href={pudLog}>Dispatches from the project in <strong>The Pud Log ↗</strong></a>
+          <WebLink className={`${link} gap-1`} href={pudLog}>Dispatches from the project in <strong>The Pud Log ↗</strong></WebLink>
         </footer>
       </div>
     </main>
@@ -94,7 +95,7 @@ export function FieldGuide() {
             Pud <span aria-hidden="true" className="text-amber-300">✳</span> Field Guide
           </a>
           <nav aria-label="Field guide" className="flex items-center gap-4 font-mono text-xs sm:gap-7">
-            <a href={pudDexUrl} className={link}>Handbook</a>
+            <WebLink href={pudDexUrl} className={link}>Handbook</WebLink>
             <a href={alphaEntryPath} className={link}>Join the alpha ↗</a>
           </nav>
         </header>
@@ -138,7 +139,7 @@ const result = clamp(value, lower, upper);
 expect(result).to(
   pud.bigint().gte(lower).lte(upper)
 );`}</code></pre>
-            <a className={`${link} mt-1 font-mono text-xs font-bold underline`} href={`${source}/blob/main/packages/pud/.examples/clamp.proof.ts`}>Inspect the sidecar ↗</a>
+            <WebLink className={`${link} mt-1 font-mono text-xs font-bold underline`} href={`${source}/blob/main/packages/pud/.examples/clamp.proof.ts`}>Inspect the sidecar ↗</WebLink>
           </div>
         </div>
       </section>
@@ -181,7 +182,7 @@ export function Comic() {
             <img src="/pud.svg" alt="" width={34} height={34} /> pud.dev
           </a>
           <nav aria-label="Comic" className="flex gap-4 text-sm font-bold sm:gap-7">
-            <a className={link} href={pudDexUrl}>Handbook</a>
+            <WebLink className={link} href={pudDexUrl}>Handbook</WebLink>
             <a className={link} href={alphaEntryPath}>Join the alpha ↗</a>
           </nav>
         </header>
@@ -205,7 +206,7 @@ export function Comic() {
             <p className="mt-3 max-w-md text-base leading-snug">
               Pud proves this search returns the first matching index, or <code>−1n</code> if the target is missing, for every dense bigint list in the model.
             </p>
-            <a href={searchProof} className={`${link} mt-1 text-sm font-black underline`}>Read the proof ↗</a>
+            <WebLink href={searchProof} className={`${link} mt-1 text-sm font-black underline`}>Read the proof ↗</WebLink>
           </div>
           <div className="md:border-l-2 md:border-ink md:pl-6"><SearchStrip /></div>
         </section>

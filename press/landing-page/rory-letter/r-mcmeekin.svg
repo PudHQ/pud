@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 289 73" fill="none" role="img" aria-labelledby="sig-name">
+  <title id="sig-name">R McMeekin</title>
+  <!-- Drawn as a sign-off for the letter. The broad fibre tip pools where a stroke turns. -->
+  <g stroke="#176047" stroke-linecap="round" stroke-linejoin="round" transform="translate(2 3) rotate(-4 147 42)">
+    <path stroke-width="4.6" d="M5 36C9 27 22 16 34 15C41 15 42 18 39 24L21 52M15 30C25 17 43 7 51 11C62 18 48 32 29 33C41 34 38 52 55 49C58 48 61 46 65 43"/>
+    <path stroke-width="4.75" d="M59 46C66 36 76 17 81 15C85 14 77 39 76 46C82 38 94 19 101 17C103 19 94 44 94 47C100 40 110 20 117 18C119 19 108 40 108 46C109 50 114 48 120 42"/>
+    <path stroke-width="4.45" d="M129 35C125 31 116 38 116 43C115 50 123 48 132 41"/>
+    <path stroke-width="4.8" d="M132 45C138 37 147 16 153 13C157 12 147 38 147 46C153 38 168 16 173 15C174 20 165 41 165 46C171 40 181 20 187 17C189 19 178 41 179 46C180 49 184 47 190 42"/>
+    <path stroke-width="4.55" d="M188 43C200 40 203 32 198 33C190 34 182 47 189 49C195 51 202 45 206 41C215 39 218 32 213 33C207 34 198 46 204 49C209 51 217 45 221 41"/>
+    <path stroke-width="4.4" d="M217 49C224 39 240 15 239 10C237 6 228 19 225 29C222 37 222 44 220 49M222 42C230 33 237 31 235 36C233 40 228 41 225 42C232 42 227 52 237 46L242 41M245 35C243 40 237 47 240 49C243 50 249 43 252 38M248 29l1.4-1.5M249 49C253 42 257 36 258 34C255 40 255 44 253 48C260 40 266 33 268 36C270 39 260 47 264 49C268 52 278 45 283 43"/>
+    <path stroke-width="2" d="M89 59C124 56 193 56 240 53C248 52 255 51 258 51"/>
+  </g>
+</svg>

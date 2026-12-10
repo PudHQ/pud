@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useState } from "react";
 import { maxElement } from "../../../../../packages/pud/.examples/max-element";
 import { BenchNav, control, fixtureRoot } from "./bench-ui";
@@ -35,7 +36,7 @@ export function ColdStorage() {
       </section>
       <div className="flex flex-wrap items-center justify-between gap-4 py-5">
         <fieldset className="flex flex-wrap gap-2"><legend className="sr-only">Choose a temperature log</legend>{logs.map((log,i) => <button type="button" key={log.title} aria-pressed={index===i} onClick={()=>setIndex(i)} className={`${control} rounded-full border border-sky-950 px-4 text-sm font-semibold aria-pressed:bg-sky-950 aria-pressed:text-white`}>{log.title}</button>)}</fieldset>
-        <a href={fixtureRoot + "max-element.proof.ts"} className="inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4">See Pud’s bigint maximum proof ↗</a>
+        <WebLink href={fixtureRoot + "max-element.proof.ts"} className="inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4">See Pud’s bigint maximum proof ↗</WebLink>
       </div>
     </div>
   </main>;

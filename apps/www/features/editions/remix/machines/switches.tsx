@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useState } from "react";
 import { alphaEntryPath } from "@/lib/links";
 
@@ -59,7 +60,7 @@ export function PatchPanel() {
         </section>
         <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-violet-900 py-3 text-sm">
           <code>left % 2n === right % 2n</code>
-          <a href={examples + "same-parity.proof.ts"} className={`inline-flex min-h-11 items-center font-bold underline underline-offset-4 ${focus}`}>Read the parity proof ↗</a>
+          <WebLink href={examples + "same-parity.proof.ts"} className={`inline-flex min-h-11 items-center font-bold underline underline-offset-4 ${focus}`}>Read the parity proof ↗</WebLink>
         </footer>
       </div>
     </main>
@@ -116,7 +117,7 @@ export function TwoKeys() {
           </div>
         </section>
         <footer className="flex justify-center border-t border-emerald-300/50 py-2">
-          <a href={examples + "admit.proof.ts"} className={`inline-flex min-h-11 items-center font-mono text-xs text-emerald-100 underline underline-offset-4 ${focus}`}>Read both admission properties ↗</a>
+          <WebLink href={examples + "admit.proof.ts"} className={`inline-flex min-h-11 items-center font-mono text-xs text-emerald-100 underline underline-offset-4 ${focus}`}>Read both admission properties ↗</WebLink>
         </footer>
       </div>
     </main>

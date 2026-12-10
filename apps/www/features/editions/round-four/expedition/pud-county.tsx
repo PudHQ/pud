@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useState } from "react";
 import { alphaEntryPath } from "@/lib/links";
 import { CountyRoute } from "./map";
@@ -125,12 +126,12 @@ export function PudCounty() {
               <code className="block break-words font-mono text-xs font-bold sm:text-sm lg:text-base">
                 {current.code}
               </code>
-              <a
+              <WebLink
                 href={examples + current.path + "#L" + current.line}
                 className="inline-flex min-h-11 items-center text-xs font-bold underline underline-offset-4 sm:text-sm"
               >
                 Open {current.path} ↗
-              </a>
+              </WebLink>
             </div>
           </div>
         </section>

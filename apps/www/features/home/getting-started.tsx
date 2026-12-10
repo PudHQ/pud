@@ -1,99 +1,98 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { WebLink } from "@/components/web-link";
+import { useRef, useState } from "react";
 import { display } from "@/app/fonts";
-import { KeycapButton, KeycapLink } from "@/components/keycap";
-import { agentCheck, agentInstructions, agentTask, authoringGuide, leanVersion, npmPackage, quickstart, starterFiles } from "./cents-example";
+import { KeycapButton } from "@/components/keycap";
+import { NpmKey } from "@/components/npm-key";
+import { agentCheck, agentInstructions, agentTask, authoringGuide, checkCommand, leanVersion, proofFile, quickstart, starterFiles } from "./cents-example";
+import { Copy } from "./copy-text";
+import styles from "./quickstart.module.css";
 
 const link = "rounded-sm font-semibold underline decoration-current/45 underline-offset-3 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-3";
 const codePanel = "px-3.5 py-3 font-mono text-xs/5 whitespace-pre-wrap wrap-anywhere text-stone-100 sm:px-4 sm:text-sm/5";
-const setupPreview = quickstart.split("\n").slice(0, 5).join("\n");
-
-function Copy({ text, label, primary = false }: { text: string; label: string; primary?: boolean }) {
-  const [status, setStatus] = useState<"ready" | "copied" | "manual">("ready");
-  const manual = useRef<HTMLTextAreaElement>(null);
-
-  useEffect(() => {
-    if (status === "copied") {
-      const timer = window.setTimeout(() => setStatus("ready"), 2600);
-      return () => window.clearTimeout(timer);
-    }
-    if (status === "manual") {
-      manual.current?.focus();
-      manual.current?.select();
-    }
-  }, [status]);
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(text);
-      setStatus("copied");
-    } catch {
-      setStatus("manual");
-    }
-  }
-
-  return <div>
-    <KeycapButton variant={primary ? "cyan" : "white"} onClick={copy}>
-      <span aria-hidden="true" className="font-mono text-lg leading-none">{status === "copied" ? "✓" : "⧉"}</span>
-      {status === "copied" ? "Copied" : label}
-    </KeycapButton>
-    <span role="status" className="sr-only">{status === "copied" ? `${label} copied to clipboard.` : ""}</span>
-    {status === "manual" && <label className="mt-3 block text-sm">
-      Use your device’s Copy command on the selected text.
-      <textarea ref={manual} readOnly value={text} aria-label={label} onFocus={e => e.currentTarget.select()}
-        className="mt-1 block h-26 w-full rounded border bg-white p-2 font-mono text-xs text-ink" />
-    </label>}
-  </div>;
-}
+const steps = [
+  { name: "Install", artifact: "package.json", copy: "npm install -D pud.dev", label: "Copy install command" },
+  { name: "Write", artifact: proofFile.name, copy: proofFile.source, label: "Copy proof" },
+  { name: "Check", artifact: "Lean", copy: checkCommand, label: "Copy check command" },
+] as const;
 
 export function GettingStarted() {
+  const [agent, setAgent] = useState(false);
+  const [step, setStep] = useState<(typeof steps)[number]["name"]>("Install");
+  const selected = steps.find(item => item.name === step) ?? steps[0];
+  const checkStep = useRef<HTMLButtonElement>(null);
+
   return (
     <section id="get-started" aria-labelledby="start-title" className="home-case case-shell rounded-2xl">
       <div className="home-inner py-6 sm:py-8">
-        <header className="mb-5 flex items-center justify-between gap-x-2">
-          <h2 id="start-title" className={`${display.className} text-[clamp(1.95rem,6.2vw,3rem)] leading-none tracking-tight`}>Get started.</h2>
+        <header className="mb-5 flex items-center justify-between gap-2 sm:mb-7">
+          <h1 id="start-title" className={`${display.className} text-[clamp(2.15rem,6vw,4rem)] leading-[.91] tracking-tight`}>Your first proof.</h1>
           <div className="npm-port relative isolate shrink-0">
-            <KeycapLink href={npmPackage} target="_blank" rel="noopener" variant="npm" aria-label="pud.dev on npm"
-              className="min-h-15 sm:min-h-17"
-              face={{ className: "px-3 sm:px-4", contentClassName: "grid justify-items-start gap-0.5" }}>
-              <span aria-hidden="true" className={`${display.className} text-2xl/[.9] font-black tracking-tighter sm:text-3xl/[.9]`}>NPM</span>
-              <span aria-hidden="true" className="font-mono text-[.62rem] leading-none sm:text-xs">pud.dev ↗</span>
-            </KeycapLink>
+            <NpmKey className="aspect-[2.18] w-[clamp(6.25rem,12vw,9rem)]" />
           </div>
         </header>
-        <div className="home-panel-gap grid min-w-0 gap-y-7 md:grid-cols-2">
-          <article className="min-w-0">
-            <h3 className={`${display.className} text-2xl/none tracking-tight`}>For humans</h3>
-            <p className="mt-2 max-w-lg text-sm leading-relaxed text-stone-700">
-              Install <a href="https://bun.com/docs/installation" className={link}>Bun</a> and <a href="https://lean-lang.org/install/" className={link}>Lean {leanVersion}</a>.
-              {" "}Paste the setup into Bash or Zsh to create <code>pud-cents</code> and run the half-cent proof.
+        <div className={styles.deck}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <fieldset aria-label="Setup mode" className="flex min-w-0 flex-wrap gap-1.5 sm:gap-2">
+              <KeycapButton aria-pressed={!agent} variant={agent ? "white" : "cyan"} onClick={() => setAgent(false)}>Terminal</KeycapButton>
+              <KeycapButton aria-pressed={agent} variant={agent ? "cyan" : "white"} onClick={() => setAgent(true)}>Coding agent</KeycapButton>
+            </fieldset>
+            <p className="px-1 font-mono text-xs text-stone-700">
+              Requires <WebLink href="https://bun.com/docs/installation" className={link}>Bun</WebLink> + <WebLink href="https://lean-lang.org/install/" className={link}>Lean {leanVersion}</WebLink>
             </p>
-            <div className="mt-4 overflow-hidden rounded-lg border border-black bg-zinc-950 shadow-inner">
-              <details className="group peer">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 border-b border-zinc-700 px-3.5 font-mono text-xs font-semibold text-cyan-200 hover:bg-zinc-900 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cyan sm:px-4">
-                  <span aria-hidden="true" className="group-open:rotate-90">▸</span>
-                  <span className="group-open:hidden">Inspect setup · {starterFiles.length} files</span>
-                  <span className="hidden group-open:inline">Collapse setup</span>
+          </div>
+          {agent ? <div id="agent-setup" className={`${styles.terminal} mt-3`}>
+            <div className={styles.bar}><span>Coding agent prompt</span><span className="text-cyan-200">pud.dev</span></div>
+            <div className="max-w-3xl space-y-2 px-3.5 py-4 text-sm leading-relaxed text-stone-100 sm:px-5">
+              <p>{agentTask}</p>
+              <p>Follow <WebLink href={authoringGuide} className={`${link} text-cyan-200`}>the Pud authoring guide</WebLink>. {agentCheck}</p>
+            </div>
+            <div className={styles.actions}><Copy text={agentInstructions} label="Copy agent instructions" primary /></div>
+          </div> : <div id="terminal-setup" className={`${styles.workflow} mt-3`}>
+            <fieldset aria-label="Proof walkthrough" className={styles.steps}>
+              {steps.map((item, index) => <button key={item.name} type="button" aria-pressed={item.name === step}
+                ref={item.name === "Check" ? checkStep : undefined} className={styles.step} onClick={() => setStep(item.name)}>
+                <span className={styles.stepNumber} aria-hidden="true">0{index + 1}</span>
+                <span className={`${display.className} text-base leading-none sm:text-lg`}>{item.name}</span>
+                <span className="hidden font-mono text-[.68rem] text-stone-700 sm:block">{item.artifact}</span>
+              </button>)}
+            </fieldset>
+            <div className={styles.terminal}>
+              <div className={styles.bar}>
+                <span>{selected.name === "Write" ? proofFile.name : "Terminal"}</span>
+                <span className="text-cyan-200">{selected.name === "Check" ? "Lean" : "pud.dev"}</span>
+              </div>
+              <div key={step} className={styles.output} data-step={step}>
+                <div>
+                  <pre className={codePanel}><code>{step !== "Write" && <span aria-hidden="true" className="text-cyan-200">$ </span>}{selected.copy.trimEnd()}</code></pre>
+                  {step === "Install" && <p className="px-3.5 pb-3 text-sm text-stone-300 sm:px-5">Add Pud to an existing project, or copy the working example below.</p>}
+                </div>
+                {step === "Install" && <button type="button" onClick={() => {
+                  setStep("Check");
+                  checkStep.current?.focus();
+                }} className={styles.receipt} aria-label="See the recorded Lean result">
+                  <span>Example result</span>
+                  <strong className={`${display.className} text-2xl leading-none tracking-tight`}><span aria-hidden="true">✓ </span>Proved</strong>
+                  <code>{proofFile.name} <span aria-hidden="true">→</span></code>
+                </button>}
+                {step === "Check" && <p className={styles.result}><span aria-hidden="true">✓</span> Proved <span className="text-emerald-100/70">· Recorded Lean result</span></p>}
+              </div>
+              <div className={styles.actions}>
+                <Copy key={step} text={selected.copy} label={selected.label} />
+                <Copy text={quickstart} label="Copy working example" primary />
+              </div>
+              <details className="border-t border-white/15">
+                <summary className="min-h-11 cursor-pointer px-3.5 py-3 font-mono text-xs text-cyan-200 hover:bg-white/5 focus-visible:outline-2 focus-visible:-outline-offset-2 sm:px-5">
+                  Inspect full Bash/Zsh setup · {starterFiles.length} files
                 </summary>
-                {/* biome-ignore lint/a11y/noNoninteractiveTabindex: The open script scrolls independently with the keyboard. */}
+                {/* biome-ignore lint/a11y/noNoninteractiveTabindex: The setup script scrolls independently. */}
                 <section aria-label="Full terminal setup" tabIndex={0} className="max-h-80 overflow-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cyan">
                   <pre className={codePanel}><code>{quickstart}</code></pre>
                 </section>
               </details>
-              <pre aria-hidden="true" className={`${codePanel} peer-open:hidden`}><code>{setupPreview}</code></pre>
             </div>
-            <div className="mt-4"><Copy text={quickstart} label="Copy terminal setup" primary /></div>
-          </article>
-          <article className="min-w-0">
-            <h3 className={`${display.className} text-2xl/none tracking-tight`}>For agents</h3>
-            <p className="mt-2 text-sm leading-relaxed text-stone-700">Give your coding agent a function to prove.</p>
-            <div className="mt-4 rounded-lg border border-stone-400 bg-stone-50 p-3.5 text-sm leading-relaxed text-stone-800 shadow-xs sm:px-4">
-              <p>{agentTask}</p>
-              <p className="mt-2">Follow <a href={authoringGuide} className={link}>the Pud authoring guide</a>. {agentCheck}</p>
-            </div>
-            <div className="mt-4"><Copy text={agentInstructions} label="Copy agent instructions" /></div>
-          </article>
+          </div>}
         </div>
       </div>
     </section>

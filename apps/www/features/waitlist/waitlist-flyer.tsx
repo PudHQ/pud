@@ -2,6 +2,7 @@
 
 import { type MouseEvent, type PointerEvent, useEffect, useRef } from "react";
 import { flyPaper } from "./paper-flight";
+import { pickupEvent, dockEvent } from "./pencil-motion";
 import "./paper-bend.css";
 
 const strips = Array.from({ length: 24 }, (_, index) => index);
@@ -56,14 +57,15 @@ export function TearOffTabs() {
     if (field.top < 60 || field.bottom > window.innerHeight) input.scrollIntoView({ block: "center", behavior: "instant" });
     const slip = strip?.querySelector<HTMLElement>(".notice-slip");
     if (!strip || !slip || strip.hasAttribute("data-torn")) return;
-    input.dataset.paper = "";
     // Visibility keeps the original geometry measurable for the flight.
     strip.dataset.torn = "";
     if (reduceMotion() || typeof slip.animate !== "function") return;
     input.dataset.flying = "";
+    input.dispatchEvent(new Event(pickupEvent));
     const stop = flyPaper(slip, input, () => {
       delete input.dataset.flying;
       flight.current = null;
+      input.dispatchEvent(new Event(dockEvent));
     });
     if (input.hasAttribute("data-flying")) flight.current = stop;
   }
@@ -86,6 +88,7 @@ export function TearOffTabs() {
       const dy = event.clientY - hold.y;
       if (!hold.direction && Math.hypot(dx, dy) > 7) {
         hold.direction = Math.abs(dx) > Math.abs(dy) ? "brush" : "pull";
+        if (hold.direction === "pull") document.getElementById("alpha-entry")?.dispatchEvent(new Event(pickupEvent));
       }
       if (hold.direction !== "brush") {
         const slip = hold.strip.querySelector<HTMLElement>(".notice-slip");
@@ -140,7 +143,11 @@ export function TearOffTabs() {
     const slip = hold.strip.querySelector<HTMLElement>(".notice-slip");
     if (event.type === "pointerup" && hold.direction !== "brush" && dy >= 22 &&
         dy >= Math.abs(event.clientX - hold.x)) tear(hold.strip);
-    else if (typeof slip?.animate === "function" && hold.direction === "pull" && !reduceMotion()) swing(slip, 0, 0, 0);
+    else if (hold.direction === "pull") {
+      const field = document.getElementById("alpha-entry");
+      if (!field?.hasAttribute("data-flying")) field?.dispatchEvent(new Event(dockEvent));
+      if (typeof slip?.animate === "function" && !reduceMotion()) swing(slip, 0, 0, 0);
+    }
     slip?.style.removeProperty("--notice-sway");
     slip?.style.removeProperty("--notice-lift");
   }
@@ -165,7 +172,10 @@ export function TearOffTabs() {
         <span key={i} className="notice-tab" aria-hidden="true" data-index={i} data-strip={i === 4 ? undefined : i}>
           {i !== 4 && <>
             <span className="notice-slip">
-              <span className="notice-stock"><span className="notice-contact">pud.dev</span></span>
+              <span className="notice-stock"><span className="notice-contact">
+                <strong>SIGN ME UP</strong>
+                <span className="tabular-nums">#{String(i + 1).padStart(2, "0")}</span>
+              </span></span>
             </span>
             <span className="notice-grip" />
           </>}

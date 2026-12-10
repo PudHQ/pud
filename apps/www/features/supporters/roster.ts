@@ -1,4 +1,5 @@
 export const supporterIssue = 17;
+export const supporterPageSize = 24;
 export const repository = "PudHQ/pud";
 export const signupUrl = `https://github.com/${repository}/issues/${supporterIssue}`;
 export const rosterPath = "apps/www/public/supporters.json";

@@ -1,4 +1,5 @@
 import type { Ref } from "react";
+import { KeycapSheen } from "@/components/keycap";
 
 export function StarHalo() {
   return (
@@ -28,8 +29,7 @@ export function ChargedSurface({ meter }: { meter: Ref<HTMLCanvasElement> }) {
           <canvas ref={meter} className="absolute inset-0 size-full" />
           <span className="absolute inset-0 bg-crt-scanlines opacity-60" />
           <span className="absolute inset-0 bg-crt-glare" />
-          <span className="absolute inset-y-0 left-1/4 w-3/4 -skew-x-20 bg-linear-to-r from-transparent via-white/60 to-transparent
-            opacity-0 mix-blend-screen motion-safe:group-data-shimmer:animate-star-sheen-preview motion-safe:group-data-energized:animate-star-sheen-hot" />
+          <KeycapSheen className="motion-safe:group-data-shimmer:animate-star-sheen-preview motion-safe:group-data-energized:animate-star-sheen-hot" />
           <span className="absolute inset-0 bg-linear-to-br from-cyan-100/50 via-blue-300/25 to-transparent opacity-[var(--star-flash,0)]" />
         </span>
       </span>

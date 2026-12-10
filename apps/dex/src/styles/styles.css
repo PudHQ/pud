@@ -299,7 +299,7 @@
   .prose li > :is(ul, ol) { @apply my-0; }
   .prose hr { @apply my-3 border-line; }
 
-  .prose a, .footnote-ref a {
+  .prose :is(a, button[data-copy-email]), .footnote-ref a {
     @apply text-link underline underline-offset-3 visited:text-link-visited hover:text-link-hover;
   }
 
@@ -347,7 +347,7 @@
 
   [data-dex-teletext] {
     & .prose :is(h1, h2, h3, h4, h5, h6) { @apply font-pixel text-yellow-300; }
-    & :is(.prose, .footnote-ref) a { @apply text-cyan-300 visited:text-fuchsia-300 hover:text-yellow-200; }
+    & :is(.prose, .footnote-ref) :is(a, button[data-copy-email]) { @apply text-cyan-300 visited:text-fuchsia-300 hover:text-yellow-200; }
     & .prose :is(hr, blockquote, td, th), & .footnotes { @apply border-blue-800; }
     & .prose :is(pre, :not(pre) > code) { @apply bg-blue-950 text-cyan-100; }
     & .prose :is(.unresolved, .footnotes) { @apply text-zinc-300; }

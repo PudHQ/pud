@@ -1,72 +1,280 @@
+.chapter {
+  padding-block: clamp(1.5rem, 3.3vw, 3.75rem) clamp(3rem, 6.4vw, 7rem);
+}
+.perforation {
+  position: relative;
+  grid-column: full;
+  height: 4px;
+  margin-block-end: clamp(1.8rem, 4.2vw, 4.5rem);
+  /* A paper wheel punches short slots at constant pitch. Each has a bright
+     return lip and a shaded, slightly feathered entry cut. Repeat through trim. */
+  background:
+    radial-gradient(ellipse 1.4px .83px at 50% 1.35px, var(--color-stone-600) 42%, var(--color-stone-400) 72%, transparent 100%),
+    radial-gradient(ellipse 2.15px 1.22px at calc(50% + .25px) 1.65px, var(--color-stone-300) 38%, var(--color-stone-200) 74%, transparent),
+    radial-gradient(ellipse 2.5px .8px at 50% 2.95px, var(--color-stone-100), transparent);
+  background-size: 7px 4px;
+  background-position: center;
+  background-repeat: repeat-x;
+}
+@media (forced-colors: active) {
+  .perforation { border-block-start: 2px dotted CanvasText; }
+}
+.quotation {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: .1em;
+  padding-block: .24em .47em;
+  color: var(--color-ink);
+  font-size: clamp(2.1rem, 5.35vw, 4.8rem);
+  line-height: 1.02;
+  letter-spacing: -.043em;
+}
+.phrase { display: inline-block; max-width: 100%; }
+.openQuote, .closeQuote {
+  position: relative;
+  display: inline-block;
+  width: .75em;
+  height: .76em;
+  color: var(--color-vermilion);
+}
+.closeQuote { width: .72em; margin-inline-start: .045em; }
+.openQuote i, .closeQuote i {
+  position: absolute;
+  top: -.15em;
+  left: 0;
+  font: bold 1.65em/1 Georgia, "Times New Roman", serif;
+  letter-spacing: -.08em;
+  transform-origin: 45% 42%;
+}
+
 .match { padding-bottom: .75rem; }
+
+.contenders {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(4, auto);
+  row-gap: clamp(1rem, 2.4vw, 1.9rem);
+}
 
 .field {
   position: absolute;
-  inset: 4rem 0 4.5rem;
-  border: 1px solid var(--color-ink);
-  border-radius: .55rem;
-  background: var(--color-ink);
+  grid-area: 2 / 1 / -1 / -1;
+  inset: 1.35rem calc(-1 * var(--home-rail-inset)) 3.5rem;
+  isolation: isolate;
+  border: 1px solid #8c8b94;
+  border-top-color: #5e5d64;
+  border-bottom-color: #c3c4cc;
+  border-radius: .85rem;
+  background: linear-gradient(142deg, #0d1016 35%, #353445 46%, #1a1a27 52%, #0d0e12 69%, #27242f 92%);
+  box-shadow: 0 1px 0 #fff, 0 2px 0 #20203013;
   overflow: hidden;
   pointer-events: none;
 }
 
-.field::before, .field::after {
+.field > span, .field > span::before, .field::before, .field::after {
   position: absolute;
   inset: 0;
+}
+
+.field::after {
+  border-radius: inherit;
+  background: linear-gradient(to bottom, #15141d65, #15141d28 3px, transparent 11px),
+    linear-gradient(to right, #15141d43, transparent 6px),
+    linear-gradient(to top, #fff5, transparent 8px);
+  box-shadow: inset 0 1px 2px #13121adb, inset 3px 5px 11px #19182445,
+    inset 0 22px 27px -21px #191724cf, inset -1px -1px 0 #fff9;
   content: "";
 }
 
 .field::before {
-  background:
-    url("/keycap-grain.png"),
-    linear-gradient(145deg, var(--color-stone-100) 17%, var(--color-zinc-400) 77%, var(--color-zinc-200));
-  clip-path: polygon(0 0, 100% 0, 100% 48%, 59% 51%, 62% 47%, 0 50%);
+  background: radial-gradient(ellipse 7rem 9rem at var(--seam-x, 50%) var(--seam-y, 50%),
+    #edfaff9e, #8fe1fb70 13%, #8372e35e 34%, #3e327d2b 59%, transparent 78%);
+  opacity: 0;
+  content: "";
 }
 
-.field::after {
+.metal {
   background:
-    linear-gradient(149deg, transparent 58%, color-mix(in srgb, var(--color-fuchsia-500), transparent 28%)),
-    linear-gradient(150deg, var(--color-cyan-200), var(--color-cyan) 54%, var(--color-violet-600));
-  clip-path: polygon(0 53%, 60% 50%, 57% 54%, 100% 50.5%, 100% 100%, 0 100%);
+    repeating-linear-gradient(0deg, #21212b0e 0 .7px, transparent .7px 2.6px, #fff2 3px 3.7px, transparent 4px 6.1px),
+    linear-gradient(124deg, #9b9ca5, #e1e2e9 32%, #a8a9b3 57%, #818292 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 44.7%, 59% 46.15%, 62% 44.7%, 0 45.55%);
 }
 
-.contenders { gap: 2rem; }
-.contender { position: relative; z-index: 1; }
+.resin {
+  background:
+    radial-gradient(ellipse 54% 38% at 100% 100%, #e23fff, transparent),
+    linear-gradient(144deg, #b1fcf3 45%, var(--color-cyan) 67%, #672bf3);
+  clip-path: polygon(0 47.15%, 60% 46.25%, 57% 47.7%, 100% 46.25%, 100% 100%, 0 100%);
+}
+
+.field > span::before {
+  background: url("/qa-bar/plastic-grain.png") 0 0 / 112px;
+  mix-blend-mode: overlay;
+  opacity: .46;
+  content: "";
+}
+.field > .metal::before { background-size: 570px 108px; mix-blend-mode: soft-light; opacity: .63; }
+
+.contender {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1 / 3 / 2;
+  grid-template-rows: subgrid;
+}
 .contender[data-way="tests"] [data-model] { filter: grayscale(1); }
+.contender [data-model]::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3% 1% 1%;
+  transform: translate(2.5%, 2%);
+  border-radius: 5% 5% 15% 5%;
+  background: #1d19239f;
+  filter: blur(clamp(5px, 1vw, 14px));
+  pointer-events: none;
+  content: "";
+}
+.contender[data-way="pud"] { grid-area: 3 / 1 / 5 / 2; }
+.contender[data-way="pud"] .caption { padding-top: 1.75rem; }
+
+.captionLine {
+  --way-size: clamp(2rem, 1.55rem + 2.16vw, 3.65rem);
+  min-block-size: calc(var(--way-size) * 1.19);
+  gap: clamp(.6rem, 1.18vw, 1rem);
+}
+.captionLine, .captionLine * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.way {
+  flex: none;
+  isolation: isolate;
+  font-size: var(--way-size);
+  line-height: .98;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+}
+
+/* One pressure impression spans both words. Missing ink leaves the page showing
+   through the lettering, with a denser heel and a dry upper-right corner. */
+.ink { transform: rotate(-.85deg); }
+.stamp {
+  display: block; padding: .055em .018em .1em; margin: -.055em -.018em -.1em;
+  color: #282427;
+  mask: url("/qa-bar/stamp-contact.webp") center / 100% 100% no-repeat;
+}
+
+.gold {
+  transform: rotate(-1.4deg);
+  filter: drop-shadow(.1px 1.1px .35px #2918195c) drop-shadow(.25px 1.5px 1.35px #27131922);
+}
+.foil {
+  display: block;
+  padding: .095em .20em .135em;
+  /* Stamped gold on uncoated oxblood stock. Two guillotine cuts expose
+     its edge. The foil reflects light only where the lettering was struck. */
+  clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+  background: url("/keycap-grain.png"), linear-gradient(112deg, #3c2429, #26191d 52%, #3b242a);
+  box-shadow: inset 0 1px #70514e, inset 0 -1px #1e1215;
+  color: #f2d089;
+}
+.foil > span {
+  display: block;
+  filter: drop-shadow(-.15px -.7px .25px #0f0712) drop-shadow(.12px .65px .2px #f8de9c4d);
+}
+@supports (background-clip: text) {
+  .foil > span {
+    color: transparent;
+    background-image:
+      linear-gradient(112deg, transparent 36%, #fff5c675 46%, #fffaddc2 50%, transparent 57%),
+      url("/keycap-grain.png"),
+      linear-gradient(109deg, #c99d57 1%, #edcc88 16%, #fff0b2 26%, #d2a757 37%, #c8a061 54%, #f0d495 73%, #ffedb2 83%, #d4aa65);
+    background-size: 315% 100%, 66px, 100% 100%;
+    background-position: 100% center, center, center;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
 
 .plate {
-  color: var(--color-ink);
-  background: var(--color-white);
-  border: 1px solid var(--color-ink);
-  border-radius: 2px;
-  box-shadow: 2px 2px 0 var(--color-ink);
-}
-.contender[data-way="pud"] .plate { background: var(--color-cyan-200); }
-
-.versus {
   position: relative;
-  justify-self: center;
-  z-index: 2;
-  padding: .05em .2em .12em;
-  color: var(--color-white);
-  background: var(--color-ink);
-  font-size: clamp(2.4rem, 5vw, 4.5rem);
-  line-height: .9;
-  letter-spacing: -.1em;
-  rotate: -11deg;
-  pointer-events: none;
+  --cut: #555357;
+  display: inline-flex;
+  align-items: stretch;
+  padding: 1px;
+  background: var(--cut);
+  clip-path: polygon(2px 0, 100% 0, 100% calc(100% - 3px), calc(100% - 3px) 100%, 0 100%, 0 2px);
+  font-size: clamp(.69rem, .6rem + .33vw, .81rem);
+  line-height: 1;
+}
+.prefix, .subject {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: clamp(1.42rem, 1.24rem + .58vw, 1.72rem);
+  padding-inline: .42em;
+}
+.prefix {
+  background: url("/waitlist-vellum.webp") center / 9rem, linear-gradient(#f6f5ee, #e8e5db);
+  box-shadow: inset 0 1px #fff;
+  color: #494446;
+  font-weight: 600;
+}
+.subject {
+  gap: .26em;
+  padding-inline: .55em .64em;
+  background: url("/keycap-grain.png"), linear-gradient(170deg, #535056, #333136 72%);
+  color: #fffdf8;
+  font-weight: 720;
+  letter-spacing: -.02em;
+  text-shadow: 0 -.7px #1d1921;
+}
+.contender[data-way="pud"] .plate { --cut: #997b4f; }
+.contender[data-way="pud"] .prefix {
+  background: url("/waitlist-vellum.webp") center / 9rem, linear-gradient(112deg, #f9ebc9, #efe1bd);
+  color: #51422e;
+}
+.contender[data-way="pud"] .subject {
+  border-inline-start: 1px solid #c6a977;
+  background: linear-gradient(125deg, #fffdf4, #f4ead7);
+  color: var(--color-wordmark-ink);
+  font-size: 1.18em;
+  letter-spacing: 0;
+  text-shadow: none;
+}
+.plate img { width: 1.21em; height: 1.21em; object-fit: contain; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .gold:hover .foil > span {
+    background-position: 0% center, center, center;
+    transition: background-position 650ms cubic-bezier(.24,.65,.26,1);
+  }
+}
+@media (forced-colors: active) {
+  .way, .stamp, .gold, .foil > span { filter: none; mask: none; }
+  .stamp, .foil, .foil > span { color: CanvasText; background: Canvas; -webkit-text-stroke: 0; }
+  .foil, .plate { border: 1px solid CanvasText; clip-path: none; box-shadow: none; }
+  .contender .plate .prefix, .contender .plate .subject { color: CanvasText; background: Canvas; box-shadow: none; text-shadow: none; }
+  .contender .plate .subject { border-inline-start: 1px solid CanvasText; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .field::before { transition: opacity 300ms cubic-bezier(.19,.75,.32,1); }
+  .field[data-lit]::before { opacity: 1; }
 }
 
 @media (min-width: 48rem) {
-  .field { inset-block: 5.25rem clamp(4.5rem, 8vw, 8rem); }
-  .field::before { clip-path: polygon(0 0, 56% 0, 46% 44%, 53.1% 41%, 43.5% 100%, 0 100%); }
-  .field::after { clip-path: polygon(58% 0, 48.7% 40%, 55.8% 37%, 46% 100%, 100% 100%, 100% 0); }
-  .contenders { gap: clamp(4rem, 10vw, 10rem); }
-  .contender[data-way="pud"] { padding-top: 1.55rem; }
-  .versus {
-    position: absolute;
-    left: 50%;
-    top: 44%;
-    translate: -50% -50%;
+  .contenders {
+    grid-template: auto auto / repeat(2, minmax(0, 1fr));
+    column-gap: calc(2 * var(--home-rail-inset));
+  }
+  .contender[data-way="pud"] { grid-area: 1 / 2 / 3 / 3; }
+  .contender[data-way="pud"] .caption { padding-top: 0; }
+  .field { inset-block: 2.1rem clamp(4rem, 7vw, 7rem); }
+  .metal { clip-path: polygon(0 0, 56% 0, 46% 44%, 53.1% 41%, 43.5% 100%, 0 100%); }
+  .resin {
+    background:
+      radial-gradient(ellipse 47% 56% at 100% 100%, #c844ff, transparent),
+      linear-gradient(135deg, #b1fcf3 36%, var(--color-cyan) 63%, #632beb);
+    clip-path: polygon(58% 0, 48.7% 40%, 55.8% 37%, 46% 100%, 100% 100%, 100% 0);
   }
 }

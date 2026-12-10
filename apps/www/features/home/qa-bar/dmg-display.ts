@@ -77,20 +77,21 @@ export function paintTestboyHud(ctx: Context, status: ReturnType<typeof readout>
   if (status.action) letters(ctx, status.action, 80, 134);
 }
 
-export function paintTestboyGuide(ctx: Context, checked: number, total: number) {
+export function paintTestboyGuide(ctx: Context, checked: number, total: number, ending: boolean) {
   box(ctx, dmg.paper, 0, 0, testboyScreen.width, testboyScreen.height);
   box(ctx, dmg.depth, 4, 4, 152, 136);
   box(ctx, dmg.middle, 5, 5, 150, 134);
   box(ctx, dmg.paper, 6, 6, 148, 132);
-  letters(ctx, "Order checks", 80, 23, 2);
+  letters(ctx, ending ? "The till" : "Order checks", 80, 23, 2);
   letters(ctx, `${checked}/${total} orders checked`, 80, 48);
   for (let slot = 0; slot < total; slot++) {
     box(ctx, dmg.depth, 27 + slot * 18, 63, 16, 7);
     box(ctx, slot < checked ? dmg.ink : dmg.middle, 28 + slot * 18, 64, 14, 5);
   }
-  letters(ctx, "Walk to the bar.", 80, 85);
-  letters(ctx, "A · Next order", 80, 98);
-  letters(ctx, "B / SELECT · Close", 80, 121);
+  letters(ctx, ending ? "All six receipts passed." : "Walk to the counter.", 80, 83);
+  letters(ctx, ending ? "A till can price a mug." : "A · Check the next order", 80, 94);
+  if (ending) letters(ctx, "It cannot find a bathroom.", 80, 105);
+  letters(ctx, "B / SELECT · Back", 80, 122);
 }
 
 // Stepped manga contour and tail, kept on the same four-tone grid as the room.

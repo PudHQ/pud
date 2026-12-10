@@ -1,9 +1,10 @@
 import { quoteLine } from "../../../../../packages/pud/.examples/bar-tab.ts";
 
 type Line = readonly [item: bigint, quantity: bigint];
+export type Flavor = 0 | 1;
 
-const beer = 1n;
-const rootBeer = 2n;
+const ginger = 1n;
+const hibiscus = 2n;
 const lizard = 3n;
 
 function formatCharge(cents: bigint) {
@@ -23,12 +24,19 @@ function order(lines: readonly string[], items: readonly Line[], expected: bigin
   };
 }
 
+export const taps = [
+  { name: "Ginger", ...order(["One ginger", "kombucha, please."], [[ginger, 1n]], 600n) },
+  { name: "Hibiscus", ...order(["One hibiscus", "kombucha, please."], [[hibiscus, 1n]], 400n) },
+] as const;
+
 export const barScenes = [
-  order(["A beer, please."], [[beer, 1n]], 600n),
-  order(["Zero beers."], [[beer, 0n]], 0n),
-  order(["Minus two beers."], [[beer, -2n]], 0n),
-  order(["A million beers."], [[beer, 1_000_000n]], 600_000_000n),
-  order(["Two beers and", "a root beer."], [[beer, 2n], [rootBeer, 1n]], 1600n),
-  order(["One lizard."], [[lizard, 1n]], 0n),
+  taps[0],
+  order(["Now zero mugs."], [[ginger, 0n]], 0n),
+  order(["Make that", "minus two."], [[ginger, -2n]], 0n),
+  order(["A million mugs."], [[ginger, 1_000_000n]], 600_000_000n),
+  order(["Two ginger.", "One hibiscus."], [[ginger, 2n], [hibiscus, 1n]], 1600n),
+  order(["One lizard.", "To go."], [[lizard, 1n]], 0n),
   { kind: "bathroom", lines: ["Where’s the", "bathroom?"] },
 ] as const;
+
+export const testOrderCount = barScenes.length - 1;

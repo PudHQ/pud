@@ -1,6 +1,6 @@
 import type { FocusEvent, KeyboardEvent, PointerEvent, SyntheticEvent } from "react";
 
-type Key = HTMLAnchorElement | HTMLButtonElement;
+type Key = HTMLAnchorElement | HTMLButtonElement | HTMLLabelElement;
 type Reflection = {
   x: number;
   y: number;
@@ -68,7 +68,7 @@ function aimLight(event: PointerEvent<Key>) {
 
 function centerLight(event: FocusEvent<Key>) {
   const key = event.currentTarget;
-  if (!key.matches(":focus-visible")) return;
+  if (!event.target.matches(":focus-visible")) return;
   key.style.removeProperty("--keycap-x");
   key.style.removeProperty("--keycap-y");
   key.style.removeProperty("--keycap-roll");
@@ -91,7 +91,8 @@ function releaseTouch(event: PointerEvent<Key>) {
 
 function depressWithKeyboard(event: KeyboardEvent<Key>) {
   const key = event.currentTarget;
-  if (event.key === "Enter" || (event.key === " " && key instanceof HTMLButtonElement)) {
+  const isRadio = key instanceof HTMLLabelElement && key.control instanceof HTMLInputElement && key.control.type === "radio";
+  if ((!isRadio && event.key === "Enter") || (event.key === " " && (isRadio || key instanceof HTMLButtonElement))) {
     key.dataset.keyHeld = "";
   }
 }

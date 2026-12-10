@@ -14,10 +14,10 @@ function focusSignup(event: MouseEvent<HTMLAnchorElement>) {
 
 export function JoinWaitlistLink() {
   return (
-    <KeycapLink href={alphaEntryPath} variant="beige-pink" onClick={focusSignup}
-      face={{ className: "px-2.5 sm:px-3.5 phone:px-1 compact-nav:px-0.5" }}
-      className="shrink-0 whitespace-nowrap phone:text-xs">
-      Join waitlist
+    <KeycapLink href={alphaEntryPath} variant="beige-pink" onClick={focusSignup} aria-label="Join waitlist"
+      face={{ className: "px-1 compact-nav:px-0.5 sm:px-3.5" }}
+      className="shrink-0 whitespace-nowrap max-sm:text-xs">
+      <span><span className="small-phone:sr-only">Join </span><span className="small-phone:capitalize">waitlist</span></span>
     </KeycapLink>
   );
 }

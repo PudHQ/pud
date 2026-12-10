@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useRef, useState } from "react";
 import { alphaEntryPath } from "@/lib/links";
 import { assets, focus, proofLink } from "./proofs";
@@ -173,12 +174,12 @@ export function ExplodedView() {
         </div>
         <footer className="mt-4 flex flex-wrap items-center justify-between gap-x-6 border-t-2 border-blue-950 pb-4 font-mono text-xs sm:mt-6">
           <span className="py-2">Pud checks TypeScript claims with Lean.</span>
-          <a
+          <WebLink
             className={`inline-flex min-h-11 items-center font-bold underline underline-offset-4 ${focus}`}
             href={`${proofLink("clamp")}#L${part.line}`}
           >
             clamp.proof.ts ↗
-          </a>
+          </WebLink>
         </footer>
       </div>
     </main>

@@ -20,6 +20,7 @@
     "@fontsource-variable/pixelify-sans": "catalog:",
     "@pud/analytics": "workspace:*",
     "@pud/crt": "workspace:*",
+    "@pud/navigation": "workspace:*",
     "@react-three/drei": "catalog:",
     "@react-three/fiber": "catalog:",
     "@vinext/cloudflare": "catalog:",

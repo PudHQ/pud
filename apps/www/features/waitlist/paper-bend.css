@@ -47,8 +47,33 @@
 .notice-stock > .notice-contact {
   position: absolute;
   left: 50%;
-  top: 33%;
+  top: 50%;
   translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  white-space: nowrap;
+}
+
+.notice-contact > strong {
+  font-weight: 800;
+  letter-spacing: .015em;
+}
+
+.notice-contact > span {
+  font-size: .625rem;
+  letter-spacing: .05em;
+  font-weight: 500;
+}
+
+.notice-illustration[data-pencil-phase="rest"] .pencil-articulated,
+.notice-illustration:not([data-pencil-phase="rest"]) .pencil-still {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice-illustration[data-pencil-phase] .pencil-articulated { display: none; }
+  .notice-illustration[data-pencil-phase] .pencil-still { display: inline; }
 }
 
 /* Old creases give a few tips a slight set after they spring back. */

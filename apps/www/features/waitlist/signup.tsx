@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 import { analytics } from "@/lib/analytics";
 import { joinAlpha, type SignupState } from "./actions";
+import { WaitlistPencil } from "./pencil";
 
 const initialState: SignupState = { status: "idle" };
 
@@ -43,31 +44,33 @@ export function WaitlistSignup() {
     <div className="notice-form w-full min-w-0" data-status={state.status}>
       {state.status !== "joined" && (
         <form
-          className="grid grid-cols-signup items-end gap-x-2 gap-y-1"
+          className="notice-controls grid grid-cols-signup items-end gap-x-2 gap-y-1"
           action={nativeAction}
           onSubmit={submit}
           onInvalid={() => analytics?.capture("alpha_signup_result", { outcome: "invalid" })}
           aria-labelledby="waitlist-title"
           aria-busy={pending}
         >
-          <label className="col-span-full font-mono text-xs font-bold tracking-wider uppercase text-wordmark-ink" htmlFor="alpha-entry">Email address</label>
-          <input
-            className="notice-input min-h-11 w-full min-w-0 scroll-my-24 rounded-none border-b-2 border-wordmark-ink bg-transparent px-1 text-base text-ink
-              placeholder:text-stone-600 aria-invalid:border-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wordmark-domain"
-            ref={email}
-            id="alpha-entry"
-            name="email"
-            type="email"
-            autoComplete="email"
-            maxLength={254}
-            placeholder="you@example.com"
-            required
-            defaultValue={state.email}
-            aria-invalid={state.status === "invalid"}
-            aria-describedby={state.status === "invalid" ? "email-error" : "waitlist-help"}
-          />
+          <label className="notice-label col-span-full font-mono text-xs font-bold tracking-wider uppercase text-wordmark-ink" htmlFor="alpha-entry">Email address</label>
+          <div className="notice-field relative min-w-0">
+            <input
+              className="notice-input notice-ink-control block w-full min-w-0 scroll-my-24 px-3 text-base text-ink placeholder:text-stone-600"
+              ref={email}
+              id="alpha-entry"
+              name="email"
+              type="email"
+              autoComplete="email"
+              maxLength={254}
+              placeholder="you@example.com"
+              required
+              defaultValue={state.email}
+              aria-invalid={state.status === "invalid"}
+              aria-describedby={state.status === "invalid" ? "email-error" : "waitlist-help"}
+            />
+            <WaitlistPencil field={email} />
+          </div>
           <button
-            className="notice-submit min-h-11 cursor-pointer rounded-xs bg-wordmark-ink px-3 font-bold whitespace-nowrap text-amber-50 hover:bg-wordmark-domain focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wordmark-ink disabled:cursor-progress sm:px-4"
+            className="notice-submit notice-ink-control cursor-pointer px-3 font-citrustime text-xl leading-none whitespace-nowrap text-wordmark-ink disabled:cursor-progress sm:px-4"
             type="submit"
             disabled={pending}
           >

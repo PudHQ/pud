@@ -1,89 +1,204 @@
+/* The film fills the hero. The invisible framing rectangle only positions the subject. */
+.stage, .view, .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
 .stage {
-  padding: clamp(.5rem, 2.3vw, 1.85rem);
-  padding-bottom: clamp(.94rem, 2.8vw, 2.15rem);
-  border-radius: .85rem;
-  border: 1px solid color-mix(in srgb, var(--color-vermilion), var(--color-wordmark-ink) 55%);
-  background:
-    url("/keycap-grain.png"),
-    linear-gradient(156deg, var(--color-orange-300), var(--color-vermilion) 25% 64%, var(--color-red-700));
-  box-shadow: inset 0 1px color-mix(in srgb, var(--color-white), transparent 30%),
-    inset 0 -2px color-mix(in srgb, var(--color-wordmark-ink), transparent 70%);
+  /* The same stock dimensions define the mill cut and the keys that fit it.
+     Both banks can change width without subtracting pixels from the film. */
+  --test-key-width: clamp(7.15rem, 9.2vw, 8.25rem);
+  --proof-key-width: clamp(5.95rem, 8.25vw, 7.4rem);
+  --dock-wall: 9px;
+  --key-gap: 5px;
+  --dock-width: calc(var(--test-key-width) + var(--proof-key-width) + 2 * var(--dock-wall) + var(--key-gap));
+  --dock-rise: calc(2.875rem + 19px);
+  --rail-depth: 3px;
+  --night-resin: #282a32;
+  --side-light: #50545e;
+  --right-cut: calc(100% - var(--hero-inset));
+  --left-cut: calc(var(--right-cut) - var(--dock-width));
+  --top-cut: calc(100% - var(--dock-rise));
+  overflow: clip; isolation: isolate; margin: 0; pointer-events: none;
 }
-
-.case {
-  padding: .3rem .48rem .62rem;
-  border: 1px solid var(--color-black);
-  border-radius: .82rem;
-  background: linear-gradient(155deg, var(--color-zinc-700), var(--color-zinc-900) 38%, var(--color-zinc-950) 84%);
-  box-shadow: inset 0 1px 1px var(--color-zinc-400),
-    inset 0 -1px 1px var(--color-black),
-    0 2px var(--color-zinc-800), 0 5px var(--color-zinc-950),
-    3px 11px 17px -6px var(--color-wordmark-ink);
+.stage::after {
+  /* A single length of night gray casing closes the film and the switch
+     pocket together. Its top bevel catches light above the square foot. */
+  content: "";
+  position: absolute; z-index: 2;
+  inset: auto 0 0;
+  height: var(--rail-depth);
+  background: linear-gradient(180deg, var(--side-light) 0 1px, var(--night-resin) 1px 2px, #121318 2px);
+  pointer-events: none;
 }
-
-.glass {
-  border: 1px solid var(--color-black);
-  background: linear-gradient(98deg, var(--color-stone-950), var(--color-zinc-950) 52%, var(--color-slate-950));
-  box-shadow: 0 1px color-mix(in srgb, var(--color-white), transparent 72%),
-    inset 0 3px 12px var(--color-black);
+.view {
+  z-index: 1;
+  background: var(--hero-field);
+  /* The milled shoulder runs back into the lower rail. Clip the actual
+     canvas, both posters and the studio background to that one cut. */
+  clip-path: polygon(0 0, 100% 0, 100% 100%,
+    calc(var(--right-cut) + 9px) 100%, calc(var(--right-cut) + 6px) calc(100% - 1px),
+    calc(var(--right-cut) + 1px) calc(100% - 6px), var(--right-cut) calc(100% - 9px),
+    var(--right-cut) calc(var(--top-cut) + 9px), calc(var(--right-cut) - 1px) calc(var(--top-cut) + 6px),
+    calc(var(--right-cut) - 6px) calc(var(--top-cut) + 1px), calc(var(--right-cut) - 9px) var(--top-cut),
+    calc(var(--left-cut) + 9px) var(--top-cut), calc(var(--left-cut) + 6px) calc(var(--top-cut) + 1px),
+    calc(var(--left-cut) + 1px) calc(var(--top-cut) + 6px), var(--left-cut) calc(var(--top-cut) + 9px),
+    var(--left-cut) calc(100% - 9px), calc(var(--left-cut) - 1px) calc(100% - 6px),
+    calc(var(--left-cut) - 6px) calc(100% - 1px), calc(var(--left-cut) - 9px) 100%, 0 100%);
 }
-
-.glass::after {
+/* The still and the live canvas both sit in front of the same studio wall.
+   A single off-axis key keeps one shoulder of the glass against a lighter field. */
+.view::before {
+  content: "";
   position: absolute;
   inset: 0;
+  opacity: 0;
   pointer-events: none;
-  background: linear-gradient(154deg, color-mix(in srgb, var(--color-white), transparent 91%), transparent 31%),
-    repeating-linear-gradient(to bottom, transparent 0 2px, color-mix(in srgb, var(--color-black), transparent 85%) 2px 3px);
-  content: "";
+  background:
+    linear-gradient(180deg, transparent 48%, rgb(0 0 0 / .13) 67%, rgb(0 0 0 / .59) 85%, var(--color-black) 98%),
+    radial-gradient(var(--proof-key, ellipse 40% 78% at 80% 32%),
+      color-mix(in srgb, var(--color-stone-500) 28%, var(--color-slate-700)) 0%,
+      color-mix(in srgb, var(--color-slate-700) 66%, var(--color-zinc-800)) 25%,
+      color-mix(in srgb, var(--color-slate-800) 47%, var(--color-zinc-900)) 57%,
+      transparent 100%),
+    color-mix(in srgb, var(--color-zinc-900) 74%, var(--color-slate-950));
 }
-
-.digit {
-  font-size: clamp(2.25rem, 5.5vw, 4.1rem);
-  line-height: .95;
-  font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 13px color-mix(in srgb, currentColor, transparent 70%);
-}
-
-.cells {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 3px;
-}
-
-.cells > span {
-  min-width: 0;
-  height: .79rem;
-  border-radius: 2px;
-  background: var(--color-amber-300);
-  box-shadow: inset 0 1px var(--color-amber-100), inset 0 -2px var(--color-amber-500),
-    0 0 6px color-mix(in srgb, var(--color-amber-400), transparent 56%);
-}
-.cells > span[data-pass="false"] { background: var(--color-red-500); box-shadow: none; }
-
-.verdict {
-  height: calc(1.58rem + 3px);
-  border: 1px solid var(--color-cyan-300);
-  border-radius: 3px;
-  padding-inline: .38rem;
-  color: var(--color-cyan-100);
-  background: var(--color-cyan-950);
-  box-shadow: inset 0 0 10px color-mix(in srgb, var(--color-cyan-300) 34%, transparent),
-    0 0 9px color-mix(in srgb, var(--color-cyan-400) 25%, transparent);
-}
-.verdict[data-buggy="true"] {
-  border-color: var(--color-orange-400);
-  color: var(--color-orange-200);
-  background: var(--color-red-950);
-  box-shadow: inset 0 0 10px color-mix(in srgb, var(--color-orange-300) 34%, transparent);
-}
-
+.stage:has(input[value="proof"]:checked) .view::before { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
-  .cells > span { animation: lamp 205ms calc(var(--test-index) * 27ms) ease-out both; }
-  .verdict { animation: lamp 340ms 460ms ease-out both; }
+  .view::before { transition: opacity .56s cubic-bezier(.22,.68,.29,1); }
 }
-
-@keyframes lamp {
-  0% { opacity: .24; }
-  45% { opacity: 1; filter: brightness(1.35); }
-  100% { opacity: 1; filter: brightness(1); }
+.scene { display: block; opacity: 0; pointer-events: auto; }
+.stage[data-live] .scene { opacity: 1; }
+.framing {
+  position: absolute;
+  inset: 0 max(0px, calc((100% - 110rem) / 2)) 0 48%;
+  container-type: size;
+}
+.framing img {
+  position: absolute; top: 50%; left: 50%; translate: -50% -50%;
+  max-width: none; width: min(219.48cqw,180.65cqh); height: auto;
+}
+.framing .proofPoster { visibility: hidden; }
+.stage:has(input[value="proof"]:checked) .proofPoster { visibility: visible; }
+.stage:has(input[value="proof"]:checked) .testsPoster { visibility: hidden; }
+.stage[data-live] .view img { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .stage[data-live] .view img { display: block; }
+  .stage[data-live] .scene { visibility: hidden; }
+}
+/* Leave a little flight time past the right-hand guide without shrinking the rack. */
+@media(min-width:64rem) {
+  .framing { transform: translateX(-2.5vw); }
+}
+.selector {
+  position: absolute;
+  inset-inline-end: var(--hero-inset);
+  inset-block-end: 0;
+  z-index: 0;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: var(--test-key-width) var(--proof-key-width);
+  align-items: end;
+  gap: var(--key-gap);
+  inline-size: var(--dock-width);
+  block-size: var(--dock-rise);
+  min-inline-size: 0;
+  padding: 0 var(--dock-wall) calc(var(--rail-depth) + 5px);
+  margin: 0;
+  border: 0;
+  pointer-events: auto;
+}
+/* The imprint has the same graphite resin as the rail. A compact, cool
+   reflection picks out the shoulder where the film cuts around the keys. */
+.selector::before {
+  content: "";
+  position: absolute; z-index: -2; pointer-events: none;
+  inset: 0 -9px;
+  background:
+    linear-gradient(90deg, #61656f88, transparent 3px) 9px 7px / 3px calc(100% - 15px) no-repeat,
+    linear-gradient(270deg, #737984a6, transparent 3px) calc(100% - 9px) 7px / 3px calc(100% - 15px) no-repeat,
+    linear-gradient(180deg, #13141a, #686d78 1px, #4f535e 2px, #353842 4px, var(--night-resin) 6px, #202229 73%, var(--night-resin));
+}
+.selector::after {
+  content: "";
+  position: absolute; z-index: -1; pointer-events: none;
+  inset: 6px 5px var(--rail-depth);
+  border-radius: 5px 5px 3px 3px;
+  background: linear-gradient(165deg, #17181d 0%, #202229 55%, var(--night-resin));
+  /* Rear occlusion and a narrow reflected lower wall give the beds depth. */
+  box-shadow: inset 0 1px #09090b, inset 1px 3px 3px #08090bb3, inset -1px -1px #484c55;
+}
+.selector > [data-home-edge] { inset: 2px 10px auto; height: 1px; }
+.modeKey {
+  inline-size: 100%;
+  min-inline-size: 0;
+  white-space: nowrap;
+  font: 750 var(--text-sm)/1.1 var(--font-sans);
+}
+.modeKey::before { box-shadow: 0 0 0 1px var(--color-black), 0 -1px 2px 1px #000a; }
+.modeKey:where(:has(input:checked)) { --keycap-front: 4px; }
+.modeKey:where(:has(input:checked)) > [class~="keycap-cap"] {
+  translate: 0 2.6px;
+}
+.modeKey:has(input:focus-visible) { outline: 2px solid var(--color-cyan-200); outline-offset: 2px; z-index: 1; }
+.modeKey:has(input:focus-visible) [class~="keycap-face"]::before { opacity: .6; }
+.pilot {
+  --lamp: var(--color-cyan-400);
+  --lens: var(--color-cyan-200);
+  position: relative;
+  flex: none;
+  width: 11px; height: 7px;
+  border-radius: 2.5px;
+  background: linear-gradient(165deg, var(--color-zinc-950), var(--color-zinc-700));
+  box-shadow: 0 .65px 0 #fff9, inset 0 1px 1px var(--color-black);
+}
+.pilot::before {
+  content: "";
+  position: absolute; inset: -5px -8px; pointer-events: none;
+  background: radial-gradient(ellipse, var(--lens) 0%, color-mix(in srgb, var(--lamp) 55%, transparent) 28%, transparent 72%);
+  opacity: 0; mix-blend-mode: screen;
+}
+.pilot::after {
+  content: "";
+  position: absolute; inset: 1.25px; border-radius: 1.5px;
+  background: radial-gradient(ellipse at 43% 40%, white 10%, var(--lens) 43%, var(--lamp) 84%);
+  opacity: .13;
+}
+.modeKey:where(:has(input:checked)) .pilot::before { opacity: .95; }
+.modeKey:where(:has(input:checked)) .pilot::after {
+  opacity: 1; box-shadow: 0 0 2px 1px var(--lens), 0 0 5px var(--lamp);
+}
+.proofSheen { --tw-gradient-via: color-mix(in srgb, var(--color-pink-200) 17%, transparent); }
+.proofKey .pilot {
+  --lamp: var(--color-pink-300);
+  --lens: var(--color-pink-100);
+}
+/* The enamel reflects the pointer. The switch only moves along its stem. */
+.proofKey > [class~="keycap-cap"] { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .modeKey > [class~="keycap-cap"] { transition-property: transform, translate; }
+  .modeKey:where(:has(input:checked)) > [class~="keycap-cap"] { transition-duration: 80ms; }
+  .modeKey:where(:has(input:active)) > [class~="keycap-cap"],
+  .modeKey[data-key-held] > [class~="keycap-cap"] { translate: 0 3.5px; }
+  .pilot::before, .pilot::after { transition: opacity 85ms ease-out; }
+  .proofKey:has(input:focus-visible) .proofSheen {
+    animation: var(--animate-star-sheen-preview); animation-duration: 950ms; animation-delay: -230ms; animation-iteration-count: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .proofKey:hover .proofSheen {
+    animation: var(--animate-star-sheen-preview); animation-duration: 950ms; animation-delay: -230ms; animation-iteration-count: 1;
+  }
+}
+@media(max-width: 47.99rem) {
+  /* Keep the exposure in the lower, mobile art area as the copy wraps. */
+  .stage { --proof-key: ellipse 78% calc(var(--hero-art-height) * .83) at 68% calc(100% - var(--hero-art-height) * .65); }
+  .framing { inset: auto -4% 0 0; height: var(--hero-art-height); }
+  .stage { --dock-wall: 8px; }
+}
+@media(forced-colors:active) {
+  .selector::before, .selector::after { background: Canvas; box-shadow: none; }
+  .stage::after { background: ButtonText; }
+  .selector::after { border: 1px solid ButtonText; }
+  .modeKey:where(:has(input:checked)) [class~="keycap-legend"] { text-decoration: underline; text-underline-offset: .2em; }
+  .modeKey:has(input:focus-visible) { outline-color: Highlight; }
+  .pilot { border: 1px solid ButtonText; }
+  .proofKey [class~="keycap-legend"] { -webkit-text-stroke: 0; text-shadow: none; }
+  .modeKey:where(:has(input:checked)) .pilot { background: Highlight; forced-color-adjust: none; }
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useRef, useState } from "react";
 import { alphaEntryPath } from "@/lib/links";
 
@@ -163,12 +164,12 @@ export function ErrantPress() {
             </div>
           </div>
           <div className="mt-3 grid grid-cols-1 items-center gap-x-3 border-t-4 border-double pt-1 pb-2 sm:grid-cols-2 lg:mt-5">
-            <a
+            <WebLink
               href={page === 1 ? replay : sidecar}
               className={`inline-flex min-h-11 items-center font-mono text-xs font-bold uppercase underline underline-offset-4 ${keyline}`}
             >
               {page === 1 ? "Read the regression" : "Read the proof"} ↗
-            </a>
+            </WebLink>
             <button
               type="button"
               onClick={() => turn(1)}

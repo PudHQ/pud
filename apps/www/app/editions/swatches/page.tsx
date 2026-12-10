@@ -1,3 +1,4 @@
+import { WebLink } from "@/components/web-link";
 import type { Metadata } from "next";
 import { DesignSwatches } from "@/features/editions/design-swatches";
 
@@ -20,10 +21,10 @@ export default function SwatchesPage() {
       <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-7">
         <h1 className="font-mono text-xl leading-none font-bold tracking-tight sm:text-2xl">Swatches</h1>
         <DesignSwatches />
-        <a href="https://github.com/PudHQ/pud/blob/main/packages/pud/.examples/linear-search.proof.ts"
+        <WebLink href="https://github.com/PudHQ/pud/blob/main/packages/pud/.examples/linear-search.proof.ts"
           className={`${navigation} mt-2 font-mono text-xs underline`}>
           View the Pud + Lean proof <span aria-hidden="true">↗</span>
-        </a>
+        </WebLink>
       </div>
     </main>
   );

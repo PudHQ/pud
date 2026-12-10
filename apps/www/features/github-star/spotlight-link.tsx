@@ -9,7 +9,7 @@ import { ChargedSurface, StarHalo } from "./charged-surface";
 function Octocat() {
   return (
     <span aria-hidden="true" className="relative block size-7 drop-shadow-sm drop-shadow-black
-      grayscale-[calc(1_-_var(--star-light,0))] phone:size-5">
+      grayscale-[calc(1_-_var(--star-light,0))] max-sm:size-5">
       <span className="absolute inset-0 bg-octocat-relief bg-size-(--background-size-octocat-relief) bg-left bg-no-repeat
         opacity-[calc(1_-_var(--star-power,0))]" />
       <span className="absolute inset-0 opacity-[var(--star-power,0)] motion-safe:group-data-energized:animate-octocat-startle">
@@ -43,11 +43,11 @@ export function GitHubStarSpotlight({ href, children }: { href: string; children
 
   return (
     <>
-      <KeycapLink ref={anchor} capRef={cap} href={href} target="_blank" rel="noopener" variant="gloss-black"
-        className="group shrink-0 whitespace-nowrap data-spotlight:z-50 focus-visible:z-50 phone:text-xs"
+      <KeycapLink ref={anchor} capRef={cap} href={href} variant="gloss-black"
+        className="group shrink-0 whitespace-nowrap data-spotlight:z-50 focus-visible:z-50 max-sm:text-xs"
         face={{
-          className: "px-2.5 phone:px-0.5",
-          contentClassName: `flex items-center gap-2 leading-none phone:gap-1 compact-nav:has-data-star-count:grid
+          className: "px-2.5 max-sm:px-0.5",
+          contentClassName: `flex items-center gap-2 leading-none max-sm:gap-1 compact-nav:has-data-star-count:grid
             compact-nav:grid-flow-col compact-nav:content-center compact-nav:justify-items-start compact-nav:gap-x-1.5 compact-nav:gap-y-0.5`,
           overlay: <ChargedSurface meter={chargeFill} />,
         }}
@@ -55,7 +55,7 @@ export function GitHubStarSpotlight({ href, children }: { href: string; children
         <span ref={medallion} aria-hidden="true" className="relative grid size-7.5 shrink-0 place-items-center rounded-full
           border border-slate-500/65 bg-linear-to-br from-slate-800 via-slate-950 to-black inset-shadow-sm inset-shadow-black
           group-data-charging:border-sky-200/80 group-data-charging:from-blue-950 motion-safe:transition-colors
-          motion-safe:duration-220 phone:size-6 compact-nav:row-span-2">
+          motion-safe:duration-220 max-sm:size-6 compact-nav:row-span-2">
           <Octocat />
           <span className="absolute inset-0 opacity-[var(--star-power,0)]">
             <span className="absolute -top-1 -right-0.5 size-2.5 clip-octocat-bolt bg-cyan-100 motion-safe:group-data-energized:animate-star-twinkle-hot" />
@@ -64,7 +64,7 @@ export function GitHubStarSpotlight({ href, children }: { href: string; children
         </span>
         <span className="relative isolate group-data-charging:text-shadow-star-emboss before:pointer-events-none before:absolute
           before:-inset-1 before:-z-10 before:rounded-md before:bg-star-label-inset before:opacity-[var(--star-power,0)]">
-          <span className="phone:sr-only">Star on </span>GitHub
+          <span className="max-sm:sr-only">Star on </span>GitHub
         </span>
         {children}
       </KeycapLink>

@@ -1,17 +1,13 @@
 "use client";
 
 import { type KeyboardEvent, type PointerEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { controlForKey } from "./controls";
+import { DirectionalRocker } from "./directional-rocker";
 import { type Control, type Direction, isDirection, type Model } from "./game";
 import styles from "./handheld.module.css";
 
 const directionLabels: Record<Direction, string> = { up: "Up", down: "Down", left: "Left", right: "Right" };
 const directions = ["up", "left", "right", "down"] as const;
-
-const controlForKey: Readonly<Partial<Record<string, Control>>> = {
-  ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right",
-  KeyX: "a", KeyA: "a", Space: "a", KeyZ: "b", KeyB: "b", Escape: "b",
-  Enter: "start", KeyS: "select", ShiftRight: "select",
-};
 
 // Use the same CSS precision in JSC server renders and browser engines.
 const percent = (value: number) => `${Number(value.toFixed(3))}%`;
@@ -51,6 +47,10 @@ function ColorComponents() {
 type HandheldProps = {
   model: Model;
   active: boolean;
+  awaitingPlay: boolean;
+  menuOpen: boolean;
+  engage: (focused: boolean) => void;
+  enterCase: () => void;
   pressed: readonly Control[];
   hold: (control: Control, source: string) => void;
   release: (source: string) => void;
@@ -58,16 +58,14 @@ type HandheldProps = {
   children: ReactNode;
 };
 
-const keyClass = "cursor-pointer touch-none focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current";
+const keyClass = "cursor-pointer touch-manipulation focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current";
 
 function keyboardControl(event: KeyboardEvent<HTMLDivElement>) {
-  if ((event.code === "Space" || event.code === "Enter") && event.target instanceof HTMLButtonElement) {
-    return event.target.dataset.control as Control | undefined;
-  }
-  return controlForKey[event.code];
+  const target = event.target;
+  return controlForKey(event.code, target instanceof HTMLButtonElement ? target.dataset.control as Control : undefined);
 }
 
-export function Handheld({ model, active, pressed, hold, release, clear, children }: HandheldProps) {
+export function Handheld({ model, active, awaitingPlay, menuOpen, engage, enterCase, pressed, hold, release, clear, children }: HandheldProps) {
   const color = model === "pudboy-color";
   const label = color ? "Pudboy Color" : "Testboy";
   const instructions = useId();
@@ -78,6 +76,8 @@ export function Handheld({ model, active, pressed, hold, release, clear, childre
 
   function keydown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if ((event.code === "Space" || event.code === "Enter") && event.target instanceof HTMLButtonElement
+      && !event.target.dataset.control) return;
     if (event.code === "KeyF") {
       if (event.repeat) return;
       const node = event.currentTarget;
@@ -130,18 +130,35 @@ export function Handheld({ model, active, pressed, hold, release, clear, childre
   return (
     // biome-ignore lint/a11y/noNoninteractiveTabindex: Each keyboard-driven game has its own focus entry point.
     <div role="application" tabIndex={0} aria-label={label} aria-describedby={instructions}
-      data-model={model} data-active={active} onKeyDown={keydown} onKeyUp={keyup}
+      data-model={model} data-active={active} data-playable={!active || awaitingPlay || undefined}
+      onKeyDown={keydown} onKeyUp={keyup} onFocus={() => engage(true)}
+      onPointerDownCapture={event => {
+        if (event.button !== 0 || !(event.target instanceof Element)) return;
+        const key = event.target.closest("button");
+        // Safari does not always focus a mouse-pressed button. Keep subsequent
+        // keyboard input on the same cabinet, without claiming a shell swipe.
+        if (key && key !== document.activeElement) key.focus({ preventScroll: true });
+      }}
+      onClick={event => {
+        if (event.button !== 0 || event.defaultPrevented || !(event.target instanceof Element)) return;
+        if (event.target.closest("button, a, input, select, textarea, [data-handheld-menu]")) return;
+        if (document.fullscreenElement === event.currentTarget && event.target === event.currentTarget) return;
+        event.currentTarget.focus({ preventScroll: true });
+        enterCase();
+      }}
       onBlur={event => {
         if (event.currentTarget.contains(event.relatedTarget)) return;
+        engage(false);
         clear();
         window.clearTimeout(clickTimer.current);
         setClicked(undefined);
       }}
-      className={`${styles.device} relative isolate select-none focus-visible:outline-2 focus-visible:outline-ink`}>
+      className={`${styles.device} relative isolate select-none`}>
       <p id={instructions} className="sr-only">
-        Use arrow keys to move, X to act, Z to go back, Enter to start, and S for the guide.
+        Click the case to play or resume. Arrow keys move or pick a flavor. X acts, Z goes back, Enter starts or pauses, and S opens the guide. F toggles full screen.
       </p>
       <div className={`${styles.body} ${color ? styles.color : styles.dmg} relative isolate`}>
+        <span aria-hidden="true" className={styles.shellEdge} />
         {color ? <ColorComponents /> : <>
           <div aria-hidden="true" className={styles.topBand}><span>◂ OFF · ON ▸</span></div>
           <span aria-hidden="true" className={styles.phones}>PHONES</span>
@@ -152,7 +169,7 @@ export function Handheld({ model, active, pressed, hold, release, clear, childre
         <div className={`${styles.lens} absolute z-10`}>
           {!color && <span aria-hidden="true" className={styles.lensLegend}>DOT MATRIX WITH STEREO SOUND</span>}
           <span aria-hidden="true" className={`${styles.power} pointer-events-none absolute`} />
-          <div className={`${styles.lcd} absolute`}>{children}</div>
+          <div data-handheld-menu={menuOpen || undefined} className={`${styles.lcd} absolute`}>{children}</div>
           {color && <span aria-hidden="true" className={`${styles.model} absolute flex items-baseline justify-center leading-none font-black italic`}>
             PUDBOY <span className={`${styles.modelColor} inline-flex`}>{Array.from("COLOR", (letter, index) => <span key={index}>{letter}</span>)}</span>
           </span>}
@@ -160,11 +177,9 @@ export function Handheld({ model, active, pressed, hold, release, clear, childre
         {!color && <span aria-hidden="true" className={`${styles.stamp} absolute leading-none font-bold`}>TESTBOY</span>}
         <fieldset aria-label="Directional pad" className={`${styles.dpad} absolute`}>
           <span aria-hidden="true" className={`${styles.dpadWell} absolute`} />
+          <span aria-hidden="true" className={`${styles.dpadShadow} absolute`} />
           <div aria-hidden="true" data-rocking={direction} className={`${styles.rocker} pointer-events-none absolute`}>
-            <span className={`${styles.rockerSeat} absolute`} />
-            <span className={`${styles.rockerFace} absolute`}>
-              {directions.map(arm => <span key={arm} data-arm={arm} className={color ? styles.dpadMark : styles.thumbRibs} />)}
-            </span>
+            <DirectionalRocker color={color} />
           </div>
           {directions.map(direction => (
             <button key={direction} {...button(direction)} aria-label={directionLabels[direction]} data-direction={direction}

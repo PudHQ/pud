@@ -1,25 +1,25 @@
 import { display } from "@/app/fonts";
-import { KeycapLink } from "@/components/keycap";
+import styles from "./hero.module.css";
 import { ProofComparison } from "./proof-comparison";
+import { DesktopOnly } from "./home-width";
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="home-case case-shell rounded-2xl">
-      <div className="home-inner grid items-center gap-6 py-6 sm:gap-8 sm:py-8 md:grid-cols-2 lg:gap-10">
-        <div className="@container min-w-0">
-          <h1 id="hero-title" className={`${display.className} text-[length:clamp(2.9rem,14.2cqw,5.1rem)] leading-[.93] tracking-tight`}>
-            Prove your{" "}
-            <span className="block text-wordmark-domain">TypeScript.</span>
+    <section data-home-entrance="existing" aria-labelledby="hero-title" className={`home-row relative isolate ${styles.hero}`}>
+      <div className={`home-inner ${styles.layout}`}>
+        <div className={`@container min-w-0 ${styles.copy}`}>
+          <h1 id="hero-title" data-home-cue="existing" aria-label="Prove your TypeScript." className={`${display.className} ${styles.title}`}>
+            <span aria-hidden="true" className={styles.line}><span className={styles.prove}>Prove</span>{" "}<span className={styles.your}>your</span></span>
+            <span aria-hidden="true" className={`${styles.line} ${styles.language}`}><span className={styles.type}>Type</span><span className={styles.script}>Script</span><span className={styles.stop}>.</span></span>
           </h1>
-          <p className="mt-5 max-w-94 text-base leading-relaxed text-neutral-700 lg:mt-6 lg:text-xl">
-            Write a property in TypeScript. Pud uses Lean to prove it for every input it covers.
-          </p>
-          <KeycapLink href="#get-started" variant="maroon" className="mt-5 lg:mt-7"
-            face={{ className: "px-3.5 sm:px-5" }}>
-            Get started <span aria-hidden="true" className="font-mono">↓</span>
-          </KeycapLink>
+          <DesktopOnly>
+            <p className={styles.intro}>Formally verify properties about your TypeScript code using Lean, made easy with Pud</p>
+            <div className={styles.actions}>
+              <a href="#rory-letter" className={styles.source}>Read the letter <span aria-hidden="true">↓</span></a>
+            </div>
+          </DesktopOnly>
         </div>
-        <ProofComparison />
+        <DesktopOnly><ProofComparison opening={Math.random() < .5 ? 0 : 1} /></DesktopOnly>
       </div>
     </section>
   );

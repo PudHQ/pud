@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useState } from "react";
 import { alphaEntryPath } from "@/lib/links";
 import { low64 } from "../../../../../../packages/pud/.examples/bigint-bits";
@@ -168,12 +169,12 @@ export function PocketDebugger() {
         <p className="text-sm font-semibold sm:text-base">
           Pud proves the same rule for every bigint. The keys select one signed byte.
         </p>
-        <a
+        <WebLink
           href="https://github.com/PudHQ/pud/blob/main/packages/pud/.examples/low-64.proof.ts#L7"
           className="inline-flex min-h-11 items-center font-mono text-xs font-bold text-orange-200 underline underline-offset-4 sm:text-sm"
         >
           Read the Lean-checked claim ↗
-        </a>
+        </WebLink>
       </div>
     </main>
   );

@@ -6,14 +6,41 @@
 
 .device {
   container-type: inline-size;
-  width: min(100%, 26rem);
+  width: min(100%, 27.25rem);
   margin-inline: auto;
-  outline-offset: 0.55rem;
-  border-radius: 1rem;
 }
 
-.device[data-model="pudboy-color"] { width: min(100%, 24.75rem); }
+.device[data-model="pudboy-color"] { width: min(100%, 28rem); }
 .body { aspect-ratio: 1 / 1.64; }
+
+/* The perimeter borrows the exact radii of the molded case, including Color's
+   elliptical foot. Neither the rectangular wrapper nor its cast shadow is part of the ring. */
+.device:focus { outline: none; }
+.shellEdge {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  box-shadow: 0 0 0 2px var(--color-ink), 0 0 0 3.5px var(--color-amber-50), 0 0 0 6px var(--color-ink);
+}
+.device[data-active="true"] .shellEdge, .device:focus-visible .shellEdge { opacity: 1; }
+.device:focus-visible .shellEdge {
+  box-shadow: 0 0 0 2px var(--color-ink), 0 0 0 4.5px var(--color-white), 0 0 0 7px var(--color-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .device[data-playable] .body { cursor: url("/qa-bar/click-to-play.svg") 2 2, pointer; }
+  .device [data-handheld-menu] { cursor: auto; }
+  .device [data-handheld-menu] button { cursor: pointer; }
+}
+@media (forced-colors: active) {
+  .shellEdge, .device:focus-visible .shellEdge {
+    border: 3px solid Highlight;
+    box-shadow: none;
+    forced-color-adjust: none;
+  }
+}
 
 .device:fullscreen {
   display: grid;
@@ -293,10 +320,16 @@
 
 .dpad {
   --cross: polygon(35% 0,65% 0,67% 2%,67% 32%,68% 33%,98% 33%,100% 35%,100% 65%,98% 67%,68% 67%,67% 68%,67% 98%,65% 100%,35% 100%,33% 98%,33% 68%,32% 67%,2% 67%,0 65%,0 35%,2% 33%,32% 33%,33% 32%,33% 2%);
+  --rocker-half: 12cqw;
   width: min(44%, max(34cqw, 106px));
   aspect-ratio: 1;
 }
-.color .dpad { top: 114cqw; left: 21.65%; translate: -50% -50%; }
+.color .dpad {
+  --rocker-half: 12.8cqw;
+  top: 114cqw;
+  left: 21.65%;
+  translate: -50% -50%;
+}
 @supports (clip-path: shape(from 0 0, line to 1px 1px, close)) {
   .color .dpad {
     --cross: shape(from 37% 0, hline to 63%,
@@ -311,130 +344,47 @@
   }
 }
 
-.color .dpadWell {
-  inset: calc(50% - 13.5cqw);
-  filter: drop-shadow(-0.12cqw -0.15cqw 0.16cqw #82432e) drop-shadow(0.13cqw 0.3cqw 0.12cqw #ffd39ca1);
+.dmg .dpad {
+  top: 67.95%; left: 19.4%; width: max(27.6cqw, 88px);
+  translate: -50% -50%;
 }
-.dpadWell::before {
-  position: absolute;
-  inset: 0;
-  clip-path: var(--cross);
-  content: "";
+.dpadWell, .dpadShadow, .rocker { inset: calc(50% - var(--rocker-half)); }
+.dpadWell { translate: 0 .38cqw; }
+.dpadWell::before, .dpadShadow::before {
+  position: absolute; inset: 0; clip-path: var(--cross); content: "";
 }
-.color .dpadWell::before { background: linear-gradient(142deg, #261b18 8%, #3b2921 77%, #574034); }
+.dpadWell::before { background: #282522; }
+.dpadShadow {
+  transform: translate(.57cqw, .90cqw);
+  filter: blur(.49cqw);
+  opacity: .46;
+  transition: transform 130ms ease-out;
+}
+.dpadShadow::before { background: #211b15; }
+.color .dpadWell { translate: 0 .17cqw; }
+.color .dpadShadow {
+  transform: translate(.27cqw, .42cqw);
+  filter: blur(.28cqw);
+  opacity: .34;
+}
+.dpad:has([data-rocking]) .dpadShadow { transform: translate(.46cqw, .72cqw); }
+.color .dpad:has([data-rocking]) .dpadShadow { transform: translate(.21cqw, .34cqw); }
 
 .rocker {
-  transition: transform 125ms cubic-bezier(.19,.78,.28,1);
-  transform: perspective(43cqw)
-    translate3d(var(--press-x, 0px), var(--press-y, 0px), var(--press-depth, 0px))
-    rotateX(var(--pitch, 0deg)) rotateY(var(--roll, 0deg));
+  transform-origin: 50% 52%;
+  transform: perspective(55cqw) rotateX(var(--pitch, 0deg)) rotateY(var(--roll, 0deg));
+  transition: transform 150ms cubic-bezier(.18,.85,.24,1);
 }
-.rocker[data-rocking] { --press-depth: -0.31cqw; transition-duration: 58ms; }
-.rocker[data-rocking="up"] { --pitch: 13deg; --press-y: -0.34cqw; }
-.rocker[data-rocking="down"] { --pitch: -13deg; --press-y: 0.34cqw; }
-.rocker[data-rocking="left"] { --roll: -13deg; --press-x: -0.34cqw; }
-.rocker[data-rocking="right"] { --roll: 13deg; --press-x: 0.34cqw; }
-.color .rocker {
-  inset: calc(50% - 12.75cqw);
-  filter: drop-shadow(0.1cqw 0.34cqw 0.2cqw #150e0c);
-}
-.rockerSeat { inset: 0; clip-path: var(--cross); }
-.color .rockerSeat {
-  background: linear-gradient(139deg, #858078 7%, #514d48 27%, #292725 63%, #171615 90%);
-}
-.rockerFace { clip-path: var(--cross); }
-.color .rockerFace {
-  inset: 2% 3% 4.2% 2.6%;
-  background: radial-gradient(ellipse at 30% 21%, #807b72, #68645e 41%, #4e4b47 82%);
-}
-.color .rockerFace::before {
-  position: absolute;
-  inset: 0;
-  background: url("/qa-bar/plastic-grain.png") 0 0 / 65px;
-  mix-blend-mode: screen;
-  opacity: .2;
-  content: "";
-}
-.rockerFace::after {
-  position: absolute;
-  border-radius: 50%;
-  content: "";
-}
-.color .rockerFace::after {
-  inset: 39%;
-  background: radial-gradient(circle at 68% 78%, #aaa398 0, #716c64 24%, #4b4743 64%, #373431 94%);
-  box-shadow: inset 0.16cqw 0.34cqw 0.51cqw #24221e, 0 0.17cqw 0.14cqw #ada598ad;
-}
-.dpadMark {
-  position: absolute;
-  left: 50%;
-  top: 16%;
-  width: 20%;
-  aspect-ratio: 1.08;
-  translate: -50% -50%;
-  filter: drop-shadow(0 0.19cqw 0.08cqw #b3aa9b96);
-}
-.dpadMark::before {
-  position: absolute;
-  inset: 0;
-  clip-path: polygon(50% 0, 96% 90%, 93% 100%, 7% 100%, 4% 90%);
-  background: linear-gradient(#292725, #484540);
-  content: "";
-}
-.dpadMark[data-arm="down"] { top: 84%; rotate: 180deg; }
-.dpadMark[data-arm="right"] { top: 50%; left: 84%; rotate: 90deg; }
-.dpadMark[data-arm="left"] { top: 50%; left: 16%; rotate: -90deg; }
-
-.dmg .dpad {
-  top: 67.95%;
-  left: 19.4%;
-  width: max(27.6cqw, 88px);
-  translate: -50% -50%;
-}
-.dmg .dpadWell {
-  inset: calc(50% - 12.75cqw);
-  filter: drop-shadow(-0.15cqw -0.18cqw 0.16cqw #948e84) drop-shadow(0.17cqw 0.26cqw 0.12cqw #fffaf1);
-}
-.dmg .dpadWell::before { background: #252326; }
-.dmg .rocker {
-  inset: calc(50% - 12cqw);
-  filter: drop-shadow(0.22cqw 0.39cqw 0.18cqw #181615);
-}
-.dmg .rockerSeat {
-  background: linear-gradient(125deg, #747475, #4d4e4e 18%, #272929 59%, #141517 83%);
-}
-.dmg .rockerSeat::before {
-  position: absolute;
-  inset: 2.4% 3.4% 5.3% 2.9%;
-  transform: translate(-0.18cqw, -0.28cqw);
-  clip-path: var(--cross);
-  background: linear-gradient(135deg, #92918a, #757670 48%, #515452);
-  content: "";
-}
-.dmg .rockerFace {
-  inset: 2.4% 3.4% 5.3% 2.9%;
-  background: radial-gradient(ellipse at 34% 14%, #4e5050, #3a3c3d 50%, #303233 91%);
-  box-shadow: none;
-}
-.dmg .rockerFace::after {
-  inset: 37%;
-  background: radial-gradient(ellipse at 74% 85%, #656965, #393d3a 31%, #222525 74%);
-  box-shadow: inset 0.23cqw 0.33cqw 0.42cqw #17191a, 0.06cqw 0.28cqw 0.28cqw #757574;
-}
-.thumbRibs {
-  position: absolute;
-  left: 38.5%;
-  top: 7%;
-  width: 23%;
-  height: 23%;
-  border-radius: 14%;
-  background: repeating-linear-gradient(180deg, #c2c1b52f 0 6%, #92928916 9%, transparent 14% 25%, #171b1d52 30%, #86867c18 33.3%);
-  mask-image: linear-gradient(90deg, transparent, black 12% 83%, transparent);
-}
-.thumbRibs[data-arm="down"] { top: 70%; }
-.thumbRibs[data-arm="left"] { left: 7%; top: 38.5%; rotate: -90deg; }
-.thumbRibs[data-arm="right"] { left: 70%; top: 38.5%; rotate: 90deg; }
-/* Split the entire thumb area at its diagonals. The four touch targets never overlap. */
+.rocker svg { display: block; overflow: visible; }
+.rocker[data-rocking] { transition-duration: 74ms; }
+.rocker[data-rocking="up"] { --pitch: 11deg; }
+.rocker[data-rocking="down"] { --pitch: -11deg; }
+.rocker[data-rocking="left"] { --roll: -11deg; }
+.rocker[data-rocking="right"] { --roll: 11deg; }
+.color .rocker[data-rocking="up"] { --pitch: 6.5deg; }
+.color .rocker[data-rocking="down"] { --pitch: -6.5deg; }
+.color .rocker[data-rocking="left"] { --roll: -6.5deg; }
+.color .rocker[data-rocking="right"] { --roll: 6.5deg; }
 .dpadKey { left: 0; top: 0; width: 100%; height: 50%; }
 .dpadKey[data-direction="up"] { clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .dpadKey[data-direction="down"] { top: 50%; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
@@ -624,5 +574,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .device :is(.rocker, .actionKey, .systemPill), .device .actionKey::after { transition: none; }
+  .device :is(.rocker, .dpadShadow, .actionKey, .systemPill), .device .actionKey::after { transition: none; }
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useState } from "react";
 import results from "../../../../../experiments/compatibility/baseline.json";
 import { BenchNav, control } from "./bench-ui";
@@ -35,7 +36,7 @@ export function PressCheck() {
           <figcaption className="mt-3 flex flex-wrap justify-between gap-2 border-t border-ink/40 pt-2 font-mono text-xs"><span>{group.operator}/bigint-arithmetic.js</span><span>Lean {results.lean}</span></figcaption>
         </figure>
       </section>
-      <a href="https://dex.pud.dev/compatibility/tree/" className="inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4">Explore the coverage map ↗</a>
+      <WebLink href="https://dex.pud.dev/compatibility/tree/" className="inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4">Explore the coverage map ↗</WebLink>
     </div>
   </main>;
 }

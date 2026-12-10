@@ -1,3 +1,4 @@
+import { WebLink } from "@/components/web-link";
 import { alphaEntryPath } from "@/lib/links";
 
 export const art = "/editions/remix/places";
@@ -16,5 +17,5 @@ export function AlphaLink() {
 }
 
 export function ProofLink({ href, children = "Read the TypeScript proof" }: { href: string; children?: string }) {
-  return <a href={href} className={`${navLink} mt-1 font-mono text-sm underline`}>{children} ↗</a>;
+  return <WebLink href={href} className={`${navLink} mt-1 font-mono text-sm underline`}>{children} ↗</WebLink>;
 }

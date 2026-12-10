@@ -1,6 +1,6 @@
 import { dmg, paintTestboyBalloon, paintTestboyGuide, paintTestboyHud, testboyRoomHeight, testboyScreen } from "./dmg-display";
-import { atBar, atStool, bar, type Game, readout, stool } from "./game";
-import { barScenes } from "./orders";
+import { atBar, atStool, bar, type Game, gameScene, nearestStool, readout } from "./game";
+import { testOrderCount } from "./orders";
 
 export const screen = { width: 192, height: 125 };
 export const ignition = 650;
@@ -161,7 +161,7 @@ function paintBottle(ctx: Pixel, p: Palette, x: number, bottom: number, height: 
   rect(ctx, p.shine, x + 1, bottom - 4, 2);
 }
 
-function paintMug(ctx: Pixel, p: Palette, x: number, y: number, scale = 1) {
+function paintMug(ctx: Pixel, p: Palette, x: number, y: number, scale = 1, hibiscus = false) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(scale, scale);
@@ -169,11 +169,12 @@ function paintMug(ctx: Pixel, p: Palette, x: number, y: number, scale = 1) {
   rect(ctx, p.dark, 9, 2, 4, 6);
   rect(ctx, p.light, 9, 3, 3, 4);
   rect(ctx, p.dark, 9, 4, 2, 2);
-  rect(ctx, p.brass, 1, 2, 7, 8);
+  rect(ctx, p.light, 1, 1, 7, 9);
+  rect(ctx, hibiscus ? "#d45570" : p.brass, 2, 3, 6, 7);
   rect(ctx, p.floor, 6, 4, 2, 6);
   rect(ctx, p.shine, 2, 3, 1, 5);
-  rect(ctx, p.shine, 1, 1, 7, 2);
-  rect(ctx, p.shine, 2, 0, 5);
+  rect(ctx, p.shine, 1, 1, 7);
+  rect(ctx, p.shine, 5, 7);
   ctx.restore();
 }
 
@@ -295,17 +296,17 @@ function paintFire(ctx: Pixel, elapsed: number, reduced: boolean) {
 }
 
 function paintWorld(ctx: Pixel, game: Game, p: Palette, elapsed: number, reduced: boolean) {
-  const scene = game.dialogue === null ? undefined : barScenes[game.dialogue];
+  const scene = gameScene(game);
   const guestEntering = game.mode === "fire" && elapsed < ignition && !reduced;
   paintRoom(ctx, p, guestEntering && elapsed < 240);
   sprite(ctx, { "#": p.dark, f: p.shine, l: p.light, s: p.wood }, bartender, 111, 45);
   paintBar(ctx, p);
   paintSeat(ctx, p, 122, 81);
   paintSeat(ctx, p, 155, 81);
-  if (game.mode === "room" && !game.dialogue) {
+  if (game.mode === "room" && game.dialogue === null && game.choice === null) {
     const wantsSeat = game.model === "pudboy-color" && game.progress > 0;
-    const target = wantsSeat ? stool : bar;
-    const x = target.x + (wantsSeat ? 6 : 0);
+    const target = wantsSeat ? nearestStool(game) : bar;
+    const x = target.x;
     const y = wantsSeat ? 72 : 47;
     const reachable = wantsSeat ? atStool(game) : atBar(game);
     const color = reachable ? p.shine : (game.model === "testboy" ? dmg.middle : p.light);
@@ -332,25 +333,24 @@ function paintWorld(ctx: Pixel, game: Game, p: Palette, elapsed: number, reduced
   } else if (scene?.kind === "order" && scene.lizard) {
     sprite(ctx, { "#": p.dark, l: p.shine, c: p.cloth }, lizard, 94, 54);
   } else if (game.model === "pudboy-color" && game.progress > 0) {
-    paintMug(ctx, p, game.x + (game.facing === "right" ? 6 : -18), game.y - 15);
+    paintMug(ctx, p, game.x + (game.facing === "right" ? 6 : -18), game.y - 15, 1, game.drink === 1);
   } else if (game.dialogue === 0) {
     paintMug(ctx, p, 103, 52);
   }
 }
 
 export function displayReadout(game: Game, fireRevealed: boolean) {
-  return game.mode === "fire" && !fireRevealed ? { title: "A customer walks in.", action: "" } : readout(game);
+  return game.panel === "play" && game.mode === "fire" && !fireRevealed ? { title: "A customer walks in.", action: "" } : readout(game);
 }
 
 export function paintGame(ctx: Pixel, game: Game, elapsed: number, reduced: boolean) {
   if (game.model === "pudboy-color") {
-    if (game.mode === "cheers") paintPint(ctx, elapsed, reduced || elapsed > 2200);
+    if (game.mode === "cheers") paintCheers(ctx, elapsed, reduced || elapsed > 2200, game.drink === 1);
     else paintWorld(ctx, game, colorInk, elapsed, reduced);
     return;
   }
   if (game.panel === "guide") {
-    const orderCount = barScenes.length - 1;
-    paintTestboyGuide(ctx, Math.min(game.progress, orderCount), orderCount);
+    paintTestboyGuide(ctx, Math.min(game.progress, testOrderCount), testOrderCount, game.mode === "fire");
     return;
   }
 
@@ -366,14 +366,14 @@ export function paintGame(ctx: Pixel, game: Game, elapsed: number, reduced: bool
   paintWorld(ctx, game, olive, elapsed, reduced);
   ctx.restore();
 
-  const scene = game.dialogue === null ? undefined : barScenes[game.dialogue];
+  const scene = gameScene(game);
   const fireRevealed = reduced || elapsed >= ignition;
   if (scene?.kind === "order") paintTestboyBalloon(ctx, scene.lines, game.x + 3 - cameraX, game.y - 18 - cameraY);
   if (scene?.kind === "bathroom" && fireRevealed) paintTestboyBalloon(ctx, scene.lines, 58 - cameraX, 80 - cameraY);
   paintTestboyHud(ctx, displayReadout(game, fireRevealed));
 }
 
-function paintPint(ctx: Pixel, elapsed: number, still: boolean) {
+function paintCheers(ctx: Pixel, elapsed: number, still: boolean, hibiscus: boolean) {
   const p = colorInk;
   rect(ctx, p.wall, 0, 0, screen.width, screen.height);
   rect(ctx, p.shade, 0, 0, screen.width, 11);
@@ -407,7 +407,7 @@ function paintPint(ctx: Pixel, elapsed: number, still: boolean) {
     rect(ctx, p.dark, 90, 66, 12, 8);
     rect(ctx, p.cloth, 91, 67, 9, 5);
     rect(ctx, p.face, 98, 65, 6, 6);
-    paintMug(ctx, p, 100, 55, 2);
+    paintMug(ctx, p, 100, 55, 2, hibiscus);
     rect(ctx, p.shine, 116, 50, 2, 4);
     rect(ctx, p.shine, 119, 53, 4, 2);
   } else {
@@ -416,7 +416,7 @@ function paintPint(ctx: Pixel, elapsed: number, still: boolean) {
     rect(ctx, p.cloth, 89, 78, 7, 11);
     rect(ctx, p.cloth, 95, 87, 12, 4);
     rect(ctx, p.face, 107, 85, 6, 6);
-    paintMug(ctx, p, 110, 71, 2);
+    paintMug(ctx, p, 110, 71, 2, hibiscus);
   }
 
   rect(ctx, p.dark, 0, 92, screen.width, screen.height - 92);

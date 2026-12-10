@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useState } from "react";
 import { divide } from "../../../../../../packages/pud/.examples/bigint-division.ts";
 import { countdownSum } from "../../../../../../packages/pud/.examples/termination.ts";
@@ -69,7 +70,7 @@ export function Flipbook() {
         </section>
         <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-amber-200/35 py-3">
           <p className="max-w-2xl font-serif text-lg leading-snug">For every nonnegative bigint <i>n</i>, Pud proves the loop’s total satisfies <span className="whitespace-nowrap">2 × total = <i>n</i>(<i>n</i> + 1).</span></p>
-          <a href={`${example}/countdown-sum.proof.ts`} className={sourceLink}>See the TypeScript proof ↗</a>
+          <WebLink href={`${example}/countdown-sum.proof.ts`} className={sourceLink}>See the TypeScript proof ↗</WebLink>
         </footer>
       </div>
     </main>
@@ -140,7 +141,7 @@ export function Rulebook() {
         </section>
         <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-amber-300/50 py-3">
           <p className="max-w-2xl font-serif text-lg leading-snug">One TypeScript sidecar covers both rules. Pud uses Lean to check every signed bigint numerator and divisor in its model.</p>
-          <a href={`${example}/bigint-division.proof.ts`} className={sourceLink}>Read the rules ↗</a>
+          <WebLink href={`${example}/bigint-division.proof.ts`} className={sourceLink}>Read the rules ↗</WebLink>
         </footer>
       </div>
     </main>

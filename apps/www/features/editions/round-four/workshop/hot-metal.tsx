@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { alphaEntryPath } from "@/lib/links";
 import { assets, focus, proofLink } from "./proofs";
@@ -179,12 +180,12 @@ export function HotMetal() {
               </a>
             )}
           </div>
-          <a
+          <WebLink
             href={proofLink("clamp")}
             className={`inline-flex min-h-11 items-center font-mono text-xs font-semibold underline underline-offset-4 ${focus}`}
           >
             Read the source ↗
-          </a>
+          </WebLink>
         </div>
       </div>
     </main>

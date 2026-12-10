@@ -2,10 +2,10 @@ import implementation from "../../../../packages/pud/.examples/cents.ts?raw";
 import property from "../../../../packages/pud/.examples/cents.proof.ts?raw";
 import toolchain from "../../../../packages/pud/.examples/lean-toolchain?raw";
 
-export const npmPackage = "https://www.npmjs.com/package/pud.dev";
 export const proofSource = "https://github.com/PudHQ/pud/blob/main/packages/pud/.examples/cents.proof.ts";
 export const leanVersion = toolchain.trim().split(":v")[1];
-export const checkCommand = "bunx pud.dev check cents.proof.ts";
+export const proofFile = { name: "cents.proof.ts", source: property };
+export const checkCommand = `bunx pud.dev check ${proofFile.name}`;
 
 const config = `import { defineConfig } from "pud.dev";
 import { leanAdapter } from "pud.dev/lean";
@@ -17,7 +17,7 @@ export const starterFiles = [
   { name: "lean-toolchain", source: toolchain },
   { name: "pud.config.ts", source: config },
   { name: "cents.ts", source: implementation },
-  { name: "cents.proof.ts", source: property },
+  proofFile,
 ];
 
 // An existing pud-cents directory stops the subshell before it can overwrite a file.

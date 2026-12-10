@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useState } from "react";
 import { debit } from "../../../../../../packages/pud/.examples/debit.ts";
 import { secondsToMilliseconds } from "../../../../../../packages/pud/.examples/motion/time-conversion.ts";
@@ -51,7 +52,7 @@ export function Errata() {
             </p>
             <div className="flex flex-wrap items-center gap-x-4 md:col-span-2 md:justify-self-end">
               <a href="/editions/remix/machines/motion-license.txt" className="inline-flex min-h-11 items-center text-xs underline underline-offset-2">Motion source notice</a>
-              <a href={`${blob}/test/number.test.ts#L36`} className={sourceLink}>Read the regression ↗</a>
+              <WebLink href={`${blob}/test/number.test.ts#L36`} className={sourceLink}>Read the regression ↗</WebLink>
             </div>
           </footer>
         </article>
@@ -122,7 +123,7 @@ export function CarbonCopy() {
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-blue-300/50 py-3">
           <p className="max-w-2xl font-serif text-lg leading-snug">For every nonnegative opening balance, the proved result stays between zero and the opening balance.</p>
-          <a href={`${example}/debit.proof.ts`} className={sourceLink}>Inspect the debit laws ↗</a>
+          <WebLink href={`${example}/debit.proof.ts`} className={sourceLink}>Inspect the debit laws ↗</WebLink>
         </div>
       </div>
     </main>
@@ -167,7 +168,7 @@ export function MarginCall() {
           </div>
           <footer className="flex flex-wrap items-center justify-between gap-2 pt-2">
             <p className="font-serif text-sm italic">A TypeScript proof checked with Lean.</p>
-            <a href={`${blob}/test/number.test.ts#L100`} className={sourceLink}>See the exact-result checks ↗</a>
+            <WebLink href={`${blob}/test/number.test.ts#L100`} className={sourceLink}>See the exact-result checks ↗</WebLink>
           </footer>
         </article>
       </div>

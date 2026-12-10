@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useRef, useState } from "react";
 import { alphaEntryPath } from "@/lib/links";
 import { countBatch, countFreeReference } from "../../remix/places/fixtures";
@@ -156,12 +157,12 @@ export function CaseFiles() {
             </div>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
               {replay ? (
-                <a
+                <WebLink
                   href={regression}
                   className={`inline-flex min-h-11 items-center bg-indigo-950 px-4 text-sm font-bold text-white ${focus}`}
                 >
                   Read the regression ↗
-                </a>
+                </WebLink>
               ) : (
                 <button
                   type="button"
@@ -180,12 +181,12 @@ export function CaseFiles() {
                   Close file
                 </button>
               ) : (
-                <a
+                <WebLink
                   href={implementation}
                   className={`inline-flex min-h-11 items-center font-mono text-xs underline ${focus}`}
                 >
                   Source file ↗
-                </a>
+                </WebLink>
               )}
             </div>
           </div>
