@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { type FormEvent, useState } from "react";
 import { decode, encode } from "../../../../../../packages/pud/.examples/zigzag.ts";
 import { action, artwork, example, Imprint, sourceLink } from "./imprint";
@@ -69,7 +70,7 @@ export function LabelMaker() {
             <p className="font-mono text-sm">decode(encode(value)) === value</p>
             <a href="/editions/remix/places/lemmascript-license.txt" className="inline-flex min-h-11 items-center text-xs text-zinc-300 underline underline-offset-2">Codec source notice</a>
           </div>
-          <a href={`${example}/zigzag-roundtrip.proof.ts`} className={`${sourceLink} sm:justify-self-end`}>Pud’s proof for every signed bigint ↗</a>
+          <WebLink href={`${example}/zigzag-roundtrip.proof.ts`} className={`${sourceLink} sm:justify-self-end`}>Pud’s proof for every signed bigint ↗</WebLink>
         </div>
       </div>
     </main>

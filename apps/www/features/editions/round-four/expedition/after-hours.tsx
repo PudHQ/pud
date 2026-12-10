@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useEffect, useRef, useState } from "react";
 import { alphaEntryPath } from "@/lib/links";
 import { partsOrEmpty } from "../../../../../../packages/pud/.examples/content-dispatch";
@@ -281,12 +282,12 @@ export function AfterHours() {
               </button>
             ))}
           </fieldset>
-          <a
+          <WebLink
             href={program.href}
             className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4"
           >
             {program.link} ↗
-          </a>
+          </WebLink>
         </div>
       </div>
     </main>

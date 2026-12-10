@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useEffect, useRef, useState } from "react";
 import { alphaEntryPath } from "@/lib/links";
 import { startAudio } from "../round-three/sound/audio";
@@ -137,7 +138,7 @@ export function DialAProof() {
                   {replay && <output>Returned {replay.actual}n · Expected {replay.expected}n</output>}
                 </div>
               )}
-              <a href={call.href} className={`inline-flex min-h-11 items-center font-mono text-xs font-bold underline underline-offset-4 ${focus}`}>{call.link} ↗</a>
+              <WebLink href={call.href} className={`inline-flex min-h-11 items-center font-mono text-xs font-bold underline underline-offset-4 ${focus}`}>{call.link} ↗</WebLink>
             </div>
           </div>
         </section>

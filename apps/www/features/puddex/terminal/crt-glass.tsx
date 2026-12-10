@@ -1,3 +1,4 @@
+import { WebLink } from "@/components/web-link";
 import { crtFrameName, crtWarpScale, rasterDisplacement } from "@pud/crt";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { glassOutline } from "../glass-profile";
@@ -55,7 +56,7 @@ export function CrtGlass({ lit, src, showPage, address, children }: {
         <div className="absolute inset-0 flex flex-col overflow-hidden bg-neutral-950" style={glassClip}>
           {src && (
             <div className={`flex min-h-0 flex-1 flex-col ${pageVisibility}`}>
-              <a href={address} target="_blank" rel="noopener"
+              <WebLink href={address}
                 className="group relative z-10 flex min-h-12 shrink-0 items-center justify-center border-b border-white/10 bg-black px-4 pt-2.5 pb-1.5
                   shadow-lg shadow-black/85 focus-visible:outline-none">
                 <span className="relative grid min-h-8 w-full max-w-64 place-items-center rounded-full border border-white/15 bg-linear-to-b
@@ -66,7 +67,7 @@ export function CrtGlass({ lit, src, showPage, address, children }: {
                   <span aria-hidden="true" className="absolute inset-y-0 end-3 grid place-items-center text-xs text-stone-400">↗</span>
                 </span>
                 <span className="sr-only"> (open PudDex in a new tab)</span>
-              </a>
+              </WebLink>
               <div className="min-h-0 flex-1 overflow-hidden">
                 <iframe name={crtFrameName} src={src} title="PudDex wiki" style={iframeStyle}
                   className="block size-full origin-top-left border-0 bg-neutral-950 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-paper" />

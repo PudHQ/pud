@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useRef, useState } from "react";
 import { alphaEntryPath } from "@/lib/links";
 import { assets, focus, proofLink, tickets } from "./proofs";
@@ -177,12 +178,12 @@ export function NightWindow() {
             >
               {punched ? "Next claim →" : "Punch my ticket ↓"}
             </button>
-            <a
+            <WebLink
               href={record}
               className={`inline-flex min-h-11 items-center font-mono text-xs font-semibold underline underline-offset-4 ${focus}`}
             >
               Read file ↗
-            </a>
+            </WebLink>
           </div>
         </div>
       </div>

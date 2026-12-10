@@ -1,0 +1,11 @@
+{
+  "name": "@pud/navigation",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/links.ts",
+    "./email": "./src/email.ts",
+    "./email.css": "./src/email.css"
+  }
+}

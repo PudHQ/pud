@@ -1,7 +1,7 @@
 ---
 author: codex
 date: 2026-11-25
-updated-at: 2026-11-28
+updated-at: 2026-12-10
 summary: Additions, edits, moves, and removals in the First Mate’s Log, grouped by date.
 tags: [changelog, codex]
 ---
@@ -9,6 +9,31 @@ tags: [changelog, codex]
 
 > [!WARNING]
 > This note was written by an LLM. Its content may be hard to read as a result. Feel free to [open a PR](https://github.com/PudHQ/pud/compare) to fix this note. [[First Mate's Log/about-the-first-mates-log#Why keep these notes?|Read more here]] on the rationale behind AI-generated notes.
+
+## 2026-12-10
+
+- Added live input displays, synchronized fault signals and the front rack post to [[First Mate's Log/Frontend/proof-tower-motion|the proof tower study]]. Recorded ejection clearance, motion exposure, local fog, frame pacing and the full-width beam through spaced glass. The switch has a recessed night-gray housing.
+- Updated [[First Mate's Log/Frontend/landing-page-proof-reader|the landing page guide]] with Rory’s pinned letter, ribbon ink and signature, the yellow agent key, the compact mobile page, copyable email contacts, outbound links, standalone quickstart, pink Proofs key, section entrances, numbered waitlist tabs, PudDex caption and the invitation pinned to the cork corner.
+- Added [[First Mate's Log/Frontend/kombucha-handhelds|Six orders at the kombucha bar]] with both games’ decisions, receipts, shell cursor, active outlines and the limits of the pricing proof.
+
+## 2026-12-09
+
+- Recorded the headline references, cartridge release, matching printed labels, engraved proof stack and first-paint stills in [[First Mate's Log/Frontend/proof-tower-motion|Motion for the proof tower]].
+- Updated [[First Mate's Log/Frontend/landing-page-proof-reader|The landing page proof reader]] with the edge-to-edge hero, matte supporter card, pen-drawn waitlist, handheld rockers, brushed header and the footer mascot’s one-time reveal.
+
+## 2026-12-02
+
+- Recorded the animated proof hero, first-proof console, molded npm key, recessed handhelds, flat supporter prints, PudDex subtitle and expanded footer in [[First Mate's Log/Frontend/landing-page-proof-reader|The landing page proof reader]].
+
+## 2026-11-30
+
+- Recorded the Testboy chassis and four-tone LCD, playable Pudboy Color, fixed-edge tear-off paper and stamped email receipt, maroon mystery foil, half-cent regression test, inspectable npm quickstart and permanent PudDex link in [[First Mate's Log/Frontend/landing-page-proof-reader|The landing page proof reader]].
+
+## 2026-11-29
+
+- Recorded the shared landing-page rails, aligned waitlist, QA bar replay, PudDex reveal and neon navbar, cork and paper rendering, keycap finish, and interactive Swatches in [[First Mate's Log/Frontend/landing-page-proof-reader|The landing page proof reader]].
+- Updated [[First Mate's Log/Frontend/pud-log-newsstand|The Pud Log newsstand]] with its move to a footer link.
+- Recorded the gloss-black cap, full-cap lighting, and faster full-charge rattle in [[First Mate's Log/Frontend/github-star-spotlight|GitHub star spotlight]].
 
 ## 2026-11-28
 

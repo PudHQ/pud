@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useEffect, useState } from "react";
 import { alphaEntryPath } from "@/lib/links";
 import { SumFigure } from "./sum-figure";
@@ -243,12 +244,12 @@ export function MidnightImpact() {
             >
               {broken ? "Smallest counterexample" : "Break it at n = 1"} →
             </button>
-            <a
+            <WebLink
               href={sumSources.sidecar}
               className={`inline-flex min-h-11 items-center font-mono text-xs font-bold underline underline-offset-4 hover:text-indigo-800 ${focus}`}
             >
               Read the proof ↗
-            </a>
+            </WebLink>
           </div>
         </section>
       </div>

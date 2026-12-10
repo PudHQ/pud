@@ -2,11 +2,7 @@ import type { CSSProperties } from "react";
 
 export const loaderBloomDuration = 460;
 
-function OpenDex({ address }: { address: string }) {
-  return <a href={address} target="_blank" rel="noopener" className="text-sm text-[#ffb8ce] underline underline-offset-4">Open PudDex ↗</a>;
-}
-
-export function DexLoader({ progress, failed, address }: { progress: number; failed: boolean; address: string }) {
+export function DexLoader({ progress, failed }: { progress: number; failed: boolean }) {
   const complete = progress === 100;
   const filled = Math.floor(progress * 40 / 100) / 40 * 100;
   const fill = { "--pud-fill": `${100 - filled}%` } as CSSProperties;
@@ -23,13 +19,12 @@ export function DexLoader({ progress, failed, address }: { progress: number; fai
               className="puddex-loader-clip pixelated size-full select-none" />
           </div>
         </div>
-        {failed ? <OpenDex address={address} /> : (
-          <div className="grid justify-items-center gap-2 font-mono text-sm tracking-widest text-[#f2a4bc]">
+        {failed ? <p role="status" className="text-sm text-rose-200">The terminal preview couldn’t load.</p> : (
+          <div className="grid justify-items-center gap-2 font-mono text-sm tracking-widest text-[#f2a4bc] [@media(scripting:none)]:hidden">
             <span className="puddex-loader-caption font-semibold">Loading the proof factory</span>
             <span role="progressbar" aria-label="Loading PudDex" aria-valuenow={progress} className="tabular-nums">{progress}%</span>
           </div>
         )}
-        <noscript><OpenDex address={address} /></noscript>
       </div>
     </div>
   );

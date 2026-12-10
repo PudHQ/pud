@@ -41,8 +41,8 @@ async function StarCount() {
       title={label}
       data-star-count
       className="inline-flex items-center gap-1 border-s border-white/30 ps-2 font-mono text-sm leading-none text-neutral-200 tabular-nums
-        group-data-charging:border-sky-200/75 group-data-charging:text-white phone:ps-1.5
-        small-phone:col-start-2 small-phone:row-start-2 small-phone:gap-0.5 small-phone:border-0 small-phone:ps-0"
+        group-data-charging:border-sky-200/75 group-data-charging:text-white max-sm:ps-1.5 max-sm:text-xs
+        compact-nav:col-start-2 compact-nav:row-start-2 compact-nav:gap-0.5 compact-nav:border-0 compact-nav:ps-0"
     >
       <span aria-hidden="true">{count.short}</span>
       <span aria-hidden="true" className="relative size-3 clip-star-crystal bg-neutral-200

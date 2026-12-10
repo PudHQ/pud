@@ -5,6 +5,7 @@ import "@fontsource-variable/atkinson-hyperlegible-next";
 import "@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css";
 import "@fontsource-variable/pixelify-sans";
 import readingFont from "@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url";
+import EmailFeedback from "../components/email-feedback.astro";
 import "../styles/styles.css";
 import { ClientRouter } from "astro:transitions";
 import { vault } from "../lib/content";
@@ -114,6 +115,7 @@ const { notes, links } = vault;
     <TeletextControls />
     </div>
     </div>
+    <EmailFeedback />
   </body>
 </html>
 <script>

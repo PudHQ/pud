@@ -117,8 +117,22 @@ describe("Markdown vault", () => {
     expect(icons).toHaveLength(2);
     expect(new Set(icons).size).toBe(1);
     expect(html).toContain('<a href="/notes/other/">Other</a>');
-    expect(html).toContain('<a href="https://dex.pud.dev/">here</a>');
+    expect(html).toContain('<a href="/">here</a>');
     expect(vault.links).toContainEqual(expect.objectContaining({ href: "https://www.example.org/b" }));
+  });
+
+  test("explicit and autolinked email renders as a native copy action without changing code, formatting or internal links", () => {
+    const { notes: [note] } = buildVault({
+      "A.md": "[**Email me**](mailto:rory%2Bproof@pud.dev?subject=Hello) and <team@pud.dev>. `mailto:no@change.org` [[B]].",
+      "B.md": "Second.",
+    });
+    expect(note.html).toContain('type="button" data-copy-email="rory+proof@pud.dev"');
+    expect(note.html).toContain('<strong>Email me</strong></button>');
+    expect(note.html).toContain('data-copy-email="team@pud.dev"');
+    expect(note.html).toContain('<noscript>team@pud.dev</noscript>');
+    expect(note.html).not.toContain('href="mailto:');
+    expect(note.html).toContain("<code>mailto:no@change.org</code>");
+    expect(note.html).toContain('<a href="/notes/b/">B</a>');
   });
 
   test("footnotes follow reference order and link back to each occurrence", () => {

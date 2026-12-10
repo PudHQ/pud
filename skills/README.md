@@ -27,6 +27,7 @@ Read the guides for the app and any shared work the task touches.
 
 - Choose and check palettes and text contrast. [Color](design/color.md)
 - Use Tailwind classes, theme variables, and stylesheets. [Styling](design/styling.md)
+- Open external links and copy email contacts consistently across WWW and PudDex. [Web links and email](design/web-links/SKILL.md)
 
 ## Documentation
 

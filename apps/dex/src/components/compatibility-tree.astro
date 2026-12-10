@@ -1,4 +1,5 @@
 ---
+import WebLink from "./web-link.astro";
 import baseline from "../../../../experiments/compatibility/baseline.json";
 import inventory from "../../../../experiments/compatibility/test262/inventory.json";
 import typescript from "../../../../experiments/compatibility/typescript-inventory.json";
@@ -40,7 +41,7 @@ const cards = [
     </a>)}
   </div>
   <p class={tally}>{baseline.profile} · Bun {baseline.bun} · Lean {baseline.lean} ·
-    {" "}<a class={link} href="https://github.com/PudHQ/pud/commits/main/experiments/compatibility/baseline.json">Score history</a></p>
+    {" "}<WebLink class={link} href="https://github.com/PudHQ/pud/commits/main/experiments/compatibility/baseline.json">Score history</WebLink></p>
   <nav aria-label="Coverage sections" class="flex flex-wrap gap-x-4 gap-y-1">
     <a class:list={[link, "font-semibold"]} href="/compatibility/tree/" data-astro-reload>Open full-screen technology tree ↗</a><a class={link} href="#capability-tree">Text tree</a><a class={link} href="#upstream-inventory">Upstream inventory</a>
     <a class={link} href="#coverage-target">Path to full coverage</a>
@@ -56,7 +57,7 @@ const cards = [
         <ul class:list={[twig, "mb-3 space-y-3"]}>{project.targets.map(target => {
           const row = rows.find(r => r.name === target.name)!;
           return <li id={"case-" + project.repo.replaceAll("/", "-").toLowerCase() + "-" + target.name.toLowerCase()}>
-            <a class={link} href={"https://github.com/" + project.repo + "/blob/" + project.revision + "/" + target.file} target="_blank" rel="noreferrer">{target.name}</a>
+            <WebLink class={link} href={"https://github.com/" + project.repo + "/blob/" + project.revision + "/" + target.file}>{target.name}</WebLink>
             <span class={tally}> · quantified law · {row.verdict}</span>
             <p>{target.law}</p>
             <p class="text-small">{target.inputs.map(([name, domain]) =>
@@ -81,7 +82,7 @@ const cards = [
           <dt class="font-semibold">{topic} <span class={tally}>· {status}</span></dt><dd>{scope}</dd>
         </div>)}</dl>
         <p><strong>Acceptance check.</strong> {group.gate}</p>
-        <p><a class={link} href={group.evidence[1]}>{group.evidence[0]}</a> · <a class={link} href={"/compatibility/tree/#" + group.id} data-astro-reload>View on the map</a></p>
+        <p><WebLink class={link} href={group.evidence[1]}>{group.evidence[0]}</WebLink> · <a class={link} href={"/compatibility/tree/#" + group.id} data-astro-reload>View on the map</a></p>
       </div>
     </details>)}
   </section>
@@ -89,12 +90,12 @@ const cards = [
   <section aria-labelledby="arithmetic-profile">
     <h2 id="arithmetic-profile" class={title}>Bigint arithmetic conformance</h2>
     <p>The selection includes every <code>test/language/expressions/*/bigint-arithmetic.js</code> at Test262 revision
-      {" "}<a class={link} href={upstream + "/tree/" + inventory.revision} target="_blank" rel="noreferrer">{inventory.revision.slice(0, 8)}</a>.
+      {" "}<WebLink class={link} href={upstream + "/tree/" + inventory.revision}>{inventory.revision.slice(0, 8)}</WebLink>.
       A file earns one pass when every assertion agrees with its upstream expected value in Bun and in Pud’s generated Lean.</p>
     <ul class="mt-2">{baseline.arithmetic.map(row => {
       const file = inventory.files.find(f => f.path.split("/").at(-2) === row.operator)!;
       return <li class:list={[rule, "flex flex-wrap items-baseline justify-between gap-x-2 py-1.5"]}>
-        <a class={link} href={upstream + "/blob/" + inventory.revision + "/" + file.path} target="_blank" rel="noreferrer">{row.operator}</a>
+        <WebLink class={link} href={upstream + "/blob/" + inventory.revision + "/" + file.path}>{row.operator}</WebLink>
         <span class={tally}>{row.assertions - row.unsupported.length}/{row.assertions} assertions · {row.unsupported.length ? "incomplete" : "matched"}</span>
         {"reason" in row && <span class="w-full text-small">{row.reason}</span>}
       </li>;
@@ -110,7 +111,7 @@ const cards = [
       return <details class={rule} id={"suite-" + family}>
         <summary class={disclosure}>{family} <span class={tally}>· {selectedIn(family)}/{number(children.reduce((n, [, count]) => n + count, 0))} assessed</span></summary>
         <ul class:list={[twig, "mb-2"]}>{children.map(([path, count]) => <li class="flex justify-between gap-2 py-0.5">
-          <a class={link} href={upstream + "/tree/" + inventory.revision + "/test/" + path} target="_blank" rel="noreferrer">{path.split("/").slice(1).join("/") || family}</a>
+          <WebLink class={link} href={upstream + "/tree/" + inventory.revision + "/test/" + path}>{path.split("/").slice(1).join("/") || family}</WebLink>
           <span class={tally}>{selectedIn(path)}/{number(count)}</span>
         </li>)}</ul>
       </details>;
@@ -120,7 +121,7 @@ const cards = [
       <div class:list={[twig, "mb-2"]}>
         <p>Microsoft’s v7.0.2 source and emit corpus is indexed by directory. Pud has yet to assess these compiler baselines. A file can describe multiple compiler configurations or virtual source files.</p>
         <ul>{compilerCases.map(([family, count]) => <li class="flex justify-between gap-2 py-0.5">
-          <a class={link} href={family === "." ? compilerRoot : compilerRoot + "/" + family} target="_blank" rel="noreferrer">{family === "." ? "Directory root" : family}</a>
+          <WebLink class={link} href={family === "." ? compilerRoot : compilerRoot + "/" + family}>{family === "." ? "Directory root" : family}</WebLink>
           <span class={tally}>{number(count)} files</span></li>)}</ul>
       </div>
     </details>
@@ -129,13 +130,13 @@ const cards = [
   <section aria-labelledby="coverage-target">
     <h2 id="coverage-target" class={title}>Path to full coverage</h2>
     <ol class="list-decimal space-y-2 pl-5">
-      <li><strong>Prove an application’s currency rule.</strong> Motion’s two unchanged time conversions have six laws, including an exact result rule for each export. Actual Budget’s cents round trip still needs its original imports, default precision and power of ten. <a class={link} href={roadmap.find(group => group.id === "values")!.evidence[1]}>Proofs and rounding regressions</a></li>
+      <li><strong>Prove an application’s currency rule.</strong> Motion’s two unchanged time conversions have six laws, including an exact result rule for each export. Actual Budget’s cents round trip still needs its original imports, default precision and power of ten. <WebLink class={link} href={roadmap.find(group => group.id === "values")!.evidence[1]}>Proofs and rounding regressions</WebLink></li>
       <li><strong>Support the code around that rule.</strong> Resolve imported helpers and type aliases and account for module initialization. Add the records, optional fields and indexed loops that block the next real rules.</li>
       <li><strong>Connect the rule to its host.</strong> Introduce explicit contracts for I/O, time, database state, and scheduling. Show which assumptions a pass uses and test those assumptions against the actual dependency.</li>
       <li><strong>Expand the corpus.</strong> Freeze tasks from independent applications, including failed onboarding attempts. Publish results per project, framework and runtime, along with the share of projects that can prove their first useful rule.</li>
     </ol>
     <p class="mt-3">100% on a fixed profile means every registered obligation passed. Every finite conformance suite leaves programs outside its cases. For arbitrary programs, an always-correct terminating checker for every claim would also decide whether any program halts. Particular claims can still have machine-checked proofs.</p>
-    <p class="mt-2"><a class={link} href="https://github.com/tc39/test262#goals--state-of-test262" target="_blank" rel="noreferrer">Test262 scope</a> · <a class={link} href="https://www.cs.cornell.edu/courses/cs4820/2019fa/lectures/4820_computability.pdf" target="_blank" rel="noreferrer">Computability limits</a></p>
+    <p class="mt-2"><WebLink class={link} href="https://github.com/tc39/test262#goals--state-of-test262">Test262 scope</WebLink> · <WebLink class={link} href="https://www.cs.cornell.edu/courses/cs4820/2019fa/lectures/4820_computability.pdf">Computability limits</WebLink></p>
     <p class="mt-3">Run <code>bun run compat:check</code> after <code>bun run setup</code>. Use <code>bun run compat:update</code> to record an improvement. CI checks individual results. Changing the set of tasks or upstream files starts a new version of the score.</p>
   </section>
 </section>

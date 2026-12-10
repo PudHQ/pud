@@ -179,6 +179,7 @@ export function mountTeletext(controls: HTMLElement, signal: AbortSignal) {
     if (!active() || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const target = event.target;
     if (target instanceof Element) {
+      if (target.closest("[data-copy-email],[data-email-feedback]")) return;
       if (event.key === "Enter" && target.closest(keySelector)) return;
       if (event.key !== "Escape" && target.closest("input, textarea, select, [contenteditable]")) return;
     }

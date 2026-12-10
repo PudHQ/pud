@@ -1,16 +1,23 @@
 "use client";
 
 import type { MouseEvent } from "react";
-import { NavAction } from "@/components/nav-action";
+import { KeycapLink } from "@/components/keycap";
 import { analytics } from "@/lib/analytics";
+import { alphaEntryPath } from "@/lib/links";
 
 function focusSignup(event: MouseEvent<HTMLAnchorElement>) {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   analytics?.capture("alpha_signup_cta_clicked");
-  // Allow native fragment navigation to scroll before focusing the field.
-  requestAnimationFrame(() => document.getElementById("alpha-entry")?.focus({ preventScroll: true }));
+  const target = document.getElementById("alpha-entry");
+  target?.focus({ preventScroll: true });
 }
 
 export function JoinWaitlistLink() {
-  return <NavAction href="/#waitlist" tone="muted" onClick={focusSignup}>Join waitlist</NavAction>;
+  return (
+    <KeycapLink href={alphaEntryPath} variant="beige-pink" onClick={focusSignup} aria-label="Join waitlist"
+      face={{ className: "px-1 compact-nav:px-0.5 sm:px-3.5" }}
+      className="shrink-0 whitespace-nowrap max-sm:text-xs">
+      <span><span className="small-phone:sr-only">Join </span><span className="small-phone:capitalize">waitlist</span></span>
+    </KeycapLink>
+  );
 }

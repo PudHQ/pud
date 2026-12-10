@@ -1,4 +1,6 @@
 ---
+import EmailFeedback from "../../components/email-feedback.astro";
+import WebLink from "../../components/web-link.astro";
 import "@fontsource-variable/atkinson-hyperlegible-next";
 import "../../styles/styles.css";
 import Emblem from "../../components/technology-emblem.astro";
@@ -121,7 +123,7 @@ const datum = { width, height, nodes: nodes.map(n => ({ id: n.id, x: n.x, y: n.y
         <dl class="space-y-2 lg:col-span-4">{n.leaves.map(([topic,status,scope]) => <div><dt class="font-semibold text-amber-100">{topic} <span class="text-xs font-normal text-teal-200">· {status}</span></dt><dd class="text-sm/relaxed text-stone-200">{scope}</dd></div>)}</dl>
         <div class="border-l-2 border-amber-300/55 pl-3 lg:col-span-3">
           <h3 class="font-serif text-lg text-amber-100">Acceptance check</h3><p class="mt-1 text-sm/relaxed text-stone-200">{n.gate}</p>
-          <a class:list={[textLink, "mt-3 inline-block text-sm"]} href={n.evidence[1]}>{n.evidence[0]} ↗</a>
+          <WebLink class:list={[textLink, "mt-3 inline-block text-sm"]} href={n.evidence[1]}>{n.evidence[0]} ↗</WebLink>
         </div>
       </div>
     </section>)}
@@ -132,4 +134,5 @@ const datum = { width, height, nodes: nodes.map(n => ({ id: n.id, x: n.x, y: n.y
   </footer>
 </main>
 <script>import "../../lib/technology-tree";</script>
+<EmailFeedback />
 </body></html>

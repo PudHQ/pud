@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useState } from "react";
 import { alphaEntryPath, pudDexUrl } from "@/lib/links";
 
@@ -24,7 +25,7 @@ export function TestKitchen() {
             <img src="/pud.svg" alt="" width="34" height="34" className="size-8 object-contain" /> Pud<span className="-ml-2 text-red-700">.</span>
           </a>
           <nav aria-label="Test kitchen" className="flex items-center gap-4 text-sm font-semibold sm:gap-7">
-            <a className={`inline-flex min-h-11 items-center hover:underline ${interactive}`} href={pudDexUrl}>Handbook</a>
+            <WebLink className={`inline-flex min-h-11 items-center hover:underline ${interactive}`} href={pudDexUrl}>Handbook</WebLink>
             <a className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-wordmark-ink px-4 hover:bg-wordmark-ink hover:text-amber-50 ${interactive}`} href={alphaEntryPath}>Join the alpha <span aria-hidden="true">↗</span></a>
           </nav>
         </header>
@@ -48,7 +49,7 @@ export function TestKitchen() {
             <p className="font-mono text-xs font-semibold tracking-widest uppercase text-red-800">Recipe / cents.proof.ts</p>
             <h2 id="rounding-title" className="mt-3 font-serif text-4xl leading-none font-semibold tracking-tight sm:text-5xl">Which way is half?</h2>
             <p className="mt-3 max-w-md leading-snug">Scale a JavaScript number by 100 and round to the nearest integer. Exactly halfway? Take the higher cent.</p>
-            <a href={centsSource} className={`mt-1 inline-flex min-h-11 items-center font-mono text-sm font-semibold underline underline-offset-4 ${interactive}`}>Inspect the TypeScript rule ↗</a>
+            <WebLink href={centsSource} className={`mt-1 inline-flex min-h-11 items-center font-mono text-sm font-semibold underline underline-offset-4 ${interactive}`}>Inspect the TypeScript rule ↗</WebLink>
           </div>
           <div className="border-l-4 border-red-800 bg-amber-100 px-4 py-4 sm:px-6">
             <fieldset>

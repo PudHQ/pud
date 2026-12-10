@@ -1,11 +1,10 @@
 import type { APIRoute } from "astro";
 import { vault } from "../../lib/content";
 import { faviconForHost } from "../../lib/favicons";
-import { dexHost, faviconId, pudHome } from "../../lib/web-links";
+import { faviconId, faviconUrl, pudHome } from "../../lib/web-links";
 
 export function getStaticPaths() {
-  const hosts = new Set([new URL(pudHome).hostname, ...vault.links.map(link => link.host)]);
-  hosts.delete(dexHost);
+  const hosts = new Set([new URL(pudHome).hostname, ...vault.links.filter(link => faviconUrl(link.href)).map(link => link.host)]);
   return [...hosts].map(host => ({ params: { id: faviconId(host) }, props: { host } }));
 }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useRef, useState } from "react";
 import { alphaEntryPath, pudDexUrl } from "@/lib/links";
 
@@ -27,7 +28,7 @@ export function Factory() {
             <FactoryMark /><span className="text-2xl leading-none font-black tracking-tighter sm:text-3xl">PUD WORKS</span>
           </a>
           <nav className="flex gap-3 font-mono text-xs font-bold uppercase sm:gap-7" aria-label="Pud Works">
-            <a className={inlineLink} href={pudDexUrl}>Handbook ↗</a><a className={inlineLink} href={repo}>GitHub ↗</a>
+            <WebLink className={inlineLink} href={pudDexUrl}>Handbook ↗</WebLink><WebLink className={inlineLink} href={repo}>GitHub ↗</WebLink>
           </nav>
         </header>
         <section aria-labelledby="factory-headline" className="isolate mt-4 border-2 border-ink">
@@ -64,7 +65,7 @@ export function Factory() {
           <div className="min-w-0 border-l-4 border-amber-400 pl-5 md:col-span-8">
             <code className="break-words font-mono text-base font-bold sm:text-xl">expect(result).to(pud.bigint().gte(lower).lte(upper))</code>
             <p className="mt-2 max-w-2xl text-base">For any bigint and any ordered pair of bounds, the clamp must return a value inside the interval.</p>
-            <a href={`${exampleSource}/clamp.proof.ts`} className={`${inlineLink} mt-1 font-mono text-sm font-bold`}>Read the proof suite ↗</a>
+            <WebLink href={`${exampleSource}/clamp.proof.ts`} className={`${inlineLink} mt-1 font-mono text-sm font-bold`}>Read the proof suite ↗</WebLink>
           </div>
         </section>
       </div>
@@ -80,7 +81,7 @@ export function Theatre() {
         <header className="flex flex-wrap items-center justify-between gap-x-4 border-b border-amber-200/50 py-2">
           <a href="/" className={`${inlineLink} gap-2 font-serif text-2xl font-bold italic`}><span aria-hidden="true" className="text-amber-400">✦</span> Pud Theatre</a>
           <nav aria-label="Pud Theatre" className="flex items-center gap-4 text-sm sm:gap-7">
-            <a href={pudDexUrl} className={inlineLink}>PudDex ↗</a><a href={alphaEntryPath} className={`${inlineLink} font-bold`}>Join the alpha →</a>
+            <WebLink href={pudDexUrl} className={inlineLink}>PudDex ↗</WebLink><a href={alphaEntryPath} className={`${inlineLink} font-bold`}>Join the alpha →</a>
           </nav>
         </header>
         <section aria-labelledby="theatre-headline" className="relative isolate mt-3 flex min-h-108 flex-col items-center justify-center overflow-hidden bg-stone-950 pt-8 pb-7 sm:mt-5 sm:min-h-132 lg:aspect-2/1 lg:min-h-0">
@@ -108,7 +109,7 @@ export function Theatre() {
           </div>
           <div className="md:col-span-8">
             <p className="max-w-2xl text-base leading-relaxed sm:text-lg">A scheduler counts two batches of participants. Its refactor drops the second batch. Pud replays the broken function against the reference and shows the input where they disagree.</p>
-            <a href={`${repo}/tree/main/packages/pud/.examples/availability`} className={`${inlineLink} mt-1 font-bold text-amber-200`}>Read the full case ↗</a>
+            <WebLink href={`${repo}/tree/main/packages/pud/.examples/availability`} className={`${inlineLink} mt-1 font-bold text-amber-200`}>Read the full case ↗</WebLink>
           </div>
         </section>
       </div>
@@ -164,7 +165,7 @@ export function Desktop() {
           <img src="/puddex-loader.png" alt="" width="32" height="32" className="pixelated size-7" /> Pud Desktop
         </a>
         <nav aria-label="Desktop menu" className="flex items-center gap-3 sm:gap-6">
-          <a className={inlineLink} href={pudDexUrl}>Handbook</a><a className={inlineLink} href={repo}>GitHub ↗</a>
+          <WebLink className={inlineLink} href={pudDexUrl}>Handbook</WebLink><WebLink className={inlineLink} href={repo}>GitHub ↗</WebLink>
         </nav>
       </header>
       <section aria-labelledby="desktop-headline" className="relative isolate overflow-hidden bg-sky-300">
@@ -213,7 +214,7 @@ export function Desktop() {
           <p className="mt-2">{file.rule}</p>
           <pre className="mt-4 border-2 border-ink bg-white p-3 font-mono text-sm wrap-anywhere whitespace-pre-wrap"><code>{file.code}</code></pre>
           <p className="mt-4 font-mono text-sm">{file.sample}</p>
-          <a href={`${exampleSource}/${file.file}`} className={`${inlineLink} mt-2 font-bold underline`}>Open proof source ↗</a>
+          <WebLink href={`${exampleSource}/${file.file}`} className={`${inlineLink} mt-2 font-bold underline`}>Open proof source ↗</WebLink>
         </article>
       </dialog>
     </main>

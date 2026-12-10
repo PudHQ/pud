@@ -1,3 +1,4 @@
+import { copyAddressAttributes, emailDestination } from "@pud/navigation";
 import path from "node:path/posix";
 import { markdown, parseNote, plain, slug } from "./markdown";
 import { noteSortDate } from "./note-date";
@@ -139,6 +140,21 @@ export function buildVault(files: Record<string, string>, assets: Record<string,
         if (!wiki && token.type !== "link_open" && token.type !== "image") continue;
         const attr = token.type === "image" ? "src" : "href";
         const raw = String((wiki ? token.meta?.target : token.attrGet(attr)) ?? "");
+        const contact = token.type === "link_open" && emailDestination(raw);
+        if (contact) {
+          const close = inline.findIndex((t, j) => j > i && t.type === "link_close");
+          if (close < 0) continue;
+          const { address } = contact;
+          const label = plain(inline.slice(i + 1, close));
+          token.tag = inline[close].tag = address ? "button" : "span";
+          token.attrs = token.attrs?.filter(([key]) => key === "title") ?? [];
+          if (address) {
+            for (const [name, value] of Object.entries(copyAddressAttributes(address, label))) token.attrSet(name, value);
+            inline[close].type = "html_inline";
+            inline[close].content = "</button><noscript>" + markdown.utils.escapeHtml(address) + "</noscript>";
+          }
+          continue;
+        }
         const url = httpUrl(raw);
         if (!wiki && url) {
           if (token.type === "link_open") {

@@ -1,0 +1,184 @@
+/* Registered struts keep the typed baseline on the blue rule during font swap. */
+@font-face {
+  font-family: "Courier Prime";
+  src: url("/rory-letter/type/courier-prime-400-normal.woff2") format("woff2");
+  font-style: normal; font-weight: 400; font-display: swap;
+  ascent-override: 80%; descent-override: 20%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url("/rory-letter/type/courier-prime-700-normal.woff2") format("woff2");
+  font-style: normal; font-weight: 700; font-display: swap;
+  ascent-override: 80%; descent-override: 20%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Pud Letter Fallback";
+  src: local("Courier New"), local("Courier"), local("Liberation Mono");
+  ascent-override: 80%; descent-override: 20%; line-gap-override: 0%;
+}
+
+.chapter {
+  --letter-face: "Courier Prime", "Pud Letter Fallback", "Courier New", monospace;
+  --underlap: 1.25rem;
+  position: relative;
+  z-index: 0;
+  padding-block-start: clamp(.8rem, 2.4vw, 2.2rem);
+  margin-block-end: calc(-1 * var(--underlap));
+  scroll-margin-block-start: .25rem;
+}
+.spread {
+  display: grid; align-items: center; justify-self: center;
+  width: min(100%, 73rem); gap: clamp(1.6rem, 3.5vw, 3.8rem);
+  grid-template-columns: minmax(0, 2.12fr) minmax(15rem, .86fr);
+}
+.sheet {
+  --ruling: 2.375rem;
+  --pin-y: 1.05rem;
+  --pin-scale: 2;
+  --letter-size: 1.40625rem;
+  --title-size: clamp(2.25rem, 3.7vw, 3.28rem);
+  /* The baseline lies half a line + half the ascent/descent difference down
+     the line box. Keep a hair of blue below the feet of the typed letters. */
+  --baseline: calc(.5 * var(--ruling) + .3 * var(--letter-size));
+  --rule: calc(var(--baseline) + 2.4px);
+  --left-margin: clamp(3.15rem, 5.8vw, 5.2rem);
+  --writing-start: calc(var(--left-margin) + clamp(.78rem, 1.85vw, 1.55rem));
+  --cup: clamp(22rem, 30vw, 25rem);
+  --punch-tile: clamp(1.875rem, 2.55vw, 2.14rem);
+  --hole-x: calc(.49 * var(--left-margin));
+  --hole-left: calc(var(--hole-x) - .5 * var(--punch-tile));
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  align-self: stretch;
+  padding: var(--ruling) clamp(1.15rem, 2.8vw, 3rem) calc(var(--ruling) + var(--underlap)) var(--writing-start);
+  box-shadow: 0 .7px .65px -.5px color-mix(in srgb, var(--color-stone-800) 20%, transparent);
+  scroll-margin-block-start: .75rem;
+}
+/* Mask the stationery, keeping type, links and their focus rings intact. */
+.sheet::after {
+  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    url("/rory-letter/paper-fibres.webp") 0 0 / 156px 156px repeat,
+    linear-gradient(90deg, transparent calc(var(--left-margin) - .3px), color-mix(in srgb, var(--color-rose-700) 37%, transparent) var(--left-margin) calc(var(--left-margin) + .75px), transparent calc(var(--left-margin) + 1.15px)),
+    repeating-linear-gradient(180deg, transparent 0 calc(var(--rule) - .45px), color-mix(in srgb, var(--color-sky-700) 34%, transparent) var(--rule), color-mix(in srgb, var(--color-sky-500) 16%, transparent) calc(var(--rule) + .4px), transparent calc(var(--rule) + .85px) var(--ruling)),
+    linear-gradient(117deg, var(--color-stone-50), color-mix(in srgb, var(--color-white) 77%, var(--color-paper)) 45%, color-mix(in srgb, var(--color-paper) 52%, var(--color-white)));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-stone-500) 21%, transparent);
+  /* The first alpha layer is the stock. Cut out the union of three separately
+     impressed dies. Percentages for a CSS mask measure the space left after
+     its tile, so compensate to register each with its printed rim. */
+  mask-image: url("/rory-letter/paper-edge.svg"), url("/rory-letter/punch-1.webp"), url("/rory-letter/punch-2.webp"), url("/rory-letter/punch-3.webp");
+  mask-size: 100% 100%, var(--punch-tile) var(--punch-tile), var(--punch-tile) var(--punch-tile), var(--punch-tile) var(--punch-tile);
+  mask-position: 0 0, var(--hole-left) calc(13% - .37 * var(--punch-tile)), var(--hole-left) 50%, var(--hole-left) calc(87% + .37 * var(--punch-tile));
+  mask-repeat: no-repeat;
+  mask-composite: subtract, add, add, add;
+}
+.sheet::before {
+  content: ""; position: absolute; z-index: 1; pointer-events: none; inset: 0;
+  /* Place the dry rim across the heading's actual line, clipped at the sheet edge. */
+  background: url("/rory-letter/coffee-ring.webp") no-repeat;
+  background-size: var(--cup) var(--cup);
+  background-position: right clamp(.25rem, 1.1vw, .875rem) top .12rem;
+  opacity: .84; mix-blend-mode: multiply;
+}
+.holes { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.holes i {
+  position: absolute; left: var(--hole-x);
+  width: var(--punch-tile); aspect-ratio: 1; translate: -50% -50%;
+  background: url("/rory-letter/punch-lips.webp") 0 0 / 300% 100% no-repeat;
+}
+.holes i:nth-child(1) { top: 13%; }
+.holes i:nth-child(2) { top: 50%; background-position-x: 50%; }
+.holes i:nth-child(3) { top: 87%; background-position-x: 100%; }
+.writing, .margin { position: relative; min-width: 0; }
+.title {
+  /* Two turns of the platen for each heading line. Offset the larger strut
+     until its baseline hits the same blue rule as the body below it. */
+  position: relative;
+  top: calc(.5 * var(--ruling) + .3 * (var(--letter-size) - var(--title-size)));
+  margin: 0;
+  color: var(--color-ink);
+  font: 700 var(--title-size)/calc(2 * var(--ruling)) var(--letter-face);
+  letter-spacing: -.048em; text-wrap: balance; overflow-wrap: anywhere;
+}
+.body {
+  margin-block-start: var(--ruling);
+  color: var(--color-stone-800);
+  font: 700 var(--letter-size)/var(--ruling) var(--letter-face);
+  overflow-wrap: anywhere;
+}
+.body p { margin: 0; text-wrap: pretty; }
+.body p + p { margin-block-start: var(--ruling); }
+/* The ink plate has 41 platen stops across and seven independent passes. One
+   cell is exactly one typed advance, including the heading's tighter tracking. */
+@supports (background-clip: text) {
+  .title [data-home-ink], .body p {
+    --pitch: var(--ruling);
+    --advance: 1ch;
+    background-color: #302b28;
+    background-image: url("/rory-letter/type-ribbon.webp");
+    background-size: calc(41 * var(--advance)) calc(7 * var(--pitch));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .title [data-home-ink] {
+    --pitch: calc(2 * var(--ruling)); --advance: calc(1ch - .048em);
+    background-position: calc(-3 * var(--advance)) 0;
+  }
+  .body p:nth-child(2) { background-position: -11ch calc(-2 * var(--ruling)); }
+  .body p:nth-child(3) { background-position: -21ch calc(-5 * var(--ruling)); }
+  .body :is(a, button), .title [data-home-glaze] { -webkit-text-fill-color: currentColor; }
+  .sheet ::selection { -webkit-text-fill-color: HighlightText; color: HighlightText; background: Highlight; }
+}
+.emphasis {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 71%, transparent);
+  text-decoration-thickness: .055em;
+  text-underline-offset: .09em;
+  text-decoration-skip-ink: auto;
+}
+.body [data-copy-email] {
+  display: inline; appearance: none; margin: 0; border: 0; padding: 0; background: transparent;
+  font: inherit; letter-spacing: inherit; vertical-align: baseline; cursor: pointer;
+}
+.body :is(a, [data-copy-email]) {
+  font-weight: 700; color: var(--color-emerald-900); text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 57%, transparent); text-underline-offset: .16em;
+}
+.body :is(a, [data-copy-email]):hover { text-decoration-color: currentColor; }
+.sheet :is(a,button,summary):focus-visible { outline: 2px solid var(--color-emerald-800); outline-offset: 3px; }
+.signoff {
+  display: block; width: clamp(14rem, 25vw, 19.5rem); max-width: 100%; height: auto;
+  margin: calc(.72 * var(--ruling)) 0 0 -.35rem;
+  mix-blend-mode: multiply;
+}
+.margin { inline-size: 100%; justify-self: end; max-inline-size: 23rem; }
+@media (width < 54rem) {
+  /* Give the separate hatch the last lines on narrow sheets. Its row stays
+     in normal flow, so the ruled stock reaches behind the signup at any zoom. */
+  .spread { max-width: 42rem; grid-template-columns: minmax(0, 1fr); row-gap: 1rem; }
+  .sheet {
+    display: grid; grid-column: 1; grid-row: 1 / 3; grid-template-rows: subgrid;
+    --ruling: 2rem; --letter-size: 1.15625rem; --title-size: clamp(1.68rem, 5.8vw, 2.6rem);
+    --left-margin: min(10.8vw, 4rem); --punch-tile: clamp(1.4rem, 5.85vw, 1.59rem);
+    --writing-start: calc(var(--left-margin) + min(.91rem, 3.4vw));
+    --cup: clamp(15rem, 52vw, 21rem);
+    padding-inline-end: clamp(.67rem, 3.5vw, 1.7rem);
+  }
+  .writing { grid-row: 1; }
+  .margin {
+    grid-column: 1; grid-row: 2; align-self: end;
+    inline-size: min(17rem, calc(100% - 2.5rem));
+    margin: 0 clamp(1rem, 4vw, 2rem) calc(var(--underlap) + 1.25rem) 0;
+  }
+}
+@media (width < 48rem) {
+  .chapter { --underlap: 0px; }
+  .spread { display: block; }
+  .sheet { display: block; }
+}
+@media (forced-colors: active) {
+  .title [data-home-ink], .body p { background: none; -webkit-text-fill-color: currentColor; }
+  .sheet { outline: 1px solid CanvasText; outline-offset: -1px; }
+  .body :is(a, [data-copy-email]) { color: LinkText; }
+}

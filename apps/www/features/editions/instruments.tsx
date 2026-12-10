@@ -1,5 +1,6 @@
 "use client";
 
+import { WebLink } from "@/components/web-link";
 import { useState } from "react";
 import { alphaEntryPath, pudDexUrl } from "@/lib/links";
 
@@ -51,8 +52,8 @@ export function Workbench() {
             <span className="hidden border-l border-stone-400 pl-3 font-mono text-xs sm:inline">Workbench</span>
           </a>
           <div className="flex items-center gap-5 font-mono text-xs sm:gap-8">
-            <a href={pudDexUrl} className={`inline-flex min-h-11 items-center hover:underline ${focus}`}>Docs</a>
-            <a href={repo} className={`inline-flex min-h-11 items-center hover:underline ${focus}`}>GitHub ↗</a>
+            <WebLink href={pudDexUrl} className={`inline-flex min-h-11 items-center hover:underline ${focus}`}>Docs</WebLink>
+            <WebLink href={repo} className={`inline-flex min-h-11 items-center hover:underline ${focus}`}>GitHub ↗</WebLink>
           </div>
         </div>
       </nav>
@@ -105,7 +106,7 @@ export function Workbench() {
             <h2 className="text-2xl font-bold tracking-tight">One rule, two batches.</h2>
             <p className="mt-2 max-w-md text-sm leading-relaxed text-stone-700">The scheduler must count every available participant. Drop the right batch and Pud finds a witness. The left list is empty. The right holds one vote.</p>
           </div>
-          <a href={`${examples}/availability`} className={`w-fit py-3 font-mono text-xs font-bold underline underline-offset-4 md:col-span-3 md:justify-self-end ${focus}`}>Inspect the fixture ↗</a>
+          <WebLink href={`${examples}/availability`} className={`w-fit py-3 font-mono text-xs font-bold underline underline-offset-4 md:col-span-3 md:justify-self-end ${focus}`}>Inspect the fixture ↗</WebLink>
         </section>
       </div>
     </main>
@@ -205,7 +206,7 @@ export function Observatory() {
           <a href="/" className={`inline-flex min-h-11 items-center gap-3 font-serif text-2xl ${focus}`}>
             <span aria-hidden="true" className="text-3xl text-amber-300">✴</span> Pud <span className="hidden text-amber-100/65 sm:inline">Observatory</span>
           </a>
-          <a href={pudDexUrl} className={`inline-flex min-h-11 items-center font-mono text-xs text-amber-100 underline-offset-4 hover:underline ${focus}`}>Handbook ↗</a>
+          <WebLink href={pudDexUrl} className={`inline-flex min-h-11 items-center font-mono text-xs text-amber-100 underline-offset-4 hover:underline ${focus}`}>Handbook ↗</WebLink>
         </nav>
         <div className="grid items-center gap-y-4 pt-8 pb-6 sm:pt-12 sm:pb-10 md:grid-cols-12">
           <header className="min-w-0 md:col-span-6">
@@ -237,7 +238,7 @@ export function Observatory() {
         </section>
         <div className="flex flex-wrap items-center justify-between gap-x-5 py-4 text-xs text-slate-300">
           <span>Checked with the Lean adapter</span>
-          <a href={`${examples}/motion`} className={`inline-flex min-h-11 items-center underline underline-offset-4 ${focus}`}>Inspect Motion’s six laws ↗</a>
+          <WebLink href={`${examples}/motion`} className={`inline-flex min-h-11 items-center underline underline-offset-4 ${focus}`}>Inspect Motion’s six laws ↗</WebLink>
         </div>
       </div>
     </main>
@@ -322,7 +323,7 @@ export function Cartridge() {
           <a href="/" className={`flex min-h-11 items-center gap-2 font-pixel text-3xl leading-none tracking-tight ${focus}`}>
             <img src="/puddex-loader.png" alt="" width="40" height="40" className="pixelated size-8" /> Pud Arcade
           </a>
-          <a href={pudDexUrl} className={`inline-flex min-h-11 items-center font-mono text-xs text-yellow-100 underline underline-offset-4 ${focus}`}>Manual ↗</a>
+          <WebLink href={pudDexUrl} className={`inline-flex min-h-11 items-center font-mono text-xs text-yellow-100 underline underline-offset-4 ${focus}`}>Manual ↗</WebLink>
         </nav>
         <div className="grid items-center gap-8 py-10 sm:py-14 lg:grid-cols-12 lg:gap-10 lg:py-18">
           <header className="min-w-0 lg:col-span-6">
@@ -340,8 +341,8 @@ export function Cartridge() {
         <div className="mx-auto grid max-w-7xl items-center gap-3 px-4 py-7 sm:px-8 md:grid-cols-12 md:gap-8 lg:px-12">
           <h2 className="font-pixel text-4xl font-bold md:col-span-4">The win condition</h2>
           <p className="max-w-md text-sm leading-relaxed md:col-span-5">Return the first matching index, or −1 when the target is absent. Lean checks the property for dense bigint arrays of any finite length.</p>
-          <a href={`${pudDexUrl}/notes/handbook/engineering/verification/lean/checking-typescript-with-lean/#run-the-search-proof`}
-            className={`inline-flex min-h-11 w-fit items-center font-mono text-xs font-bold underline underline-offset-4 md:col-span-3 md:justify-self-end ${focus}`}>Read the proof ↗</a>
+          <WebLink href={`${pudDexUrl}/notes/handbook/engineering/verification/lean/checking-typescript-with-lean/#run-the-search-proof`}
+            className={`inline-flex min-h-11 w-fit items-center font-mono text-xs font-bold underline underline-offset-4 md:col-span-3 md:justify-self-end ${focus}`}>Read the proof ↗</WebLink>
         </div>
       </section>
     </main>

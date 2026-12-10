@@ -5,7 +5,7 @@ import NoteIcon from "./note-icon.astro";
 import { vault } from "../lib/content";
 import { formatNoteDate, noteSortDate } from "../lib/note-date";
 import { teletextNumbers } from "../lib/teletext-pages";
-import { outboundAttributes } from "../lib/web-links";
+import WebLink from "./web-link.astro";
 import { activeBar, contentPanel, favicon, link, linkColor } from "../lib/styles";
 import type { Folder, Note, SavedLink } from "../lib/vault";
 interface Props { title: string; folders?: Folder[]; notes?: Note[]; links?: SavedLink[]; heading?: "h1" | "h2"; folderPath?: string }
@@ -63,8 +63,8 @@ const kind = `mt-0.75 text-right font-mono text-caption/normal wrap-anywhere tex
     </li>)}
     {links ? links.map(saved => <li class:list={[row, "relative"]} data-entry>
       <div class="col-start-2 min-w-0">
-        <a data-teletext-entry class:list={[entryTitle, favicon, "outbound:before:absolute outbound:before:top-3 outbound:before:left-0.5 teletext:before:hidden"]}
-          href={saved.href} {...outboundAttributes(saved.href)}><span>{saved.title}</span> <span aria-hidden="true">↗</span></a>
+        <WebLink withFavicon data-teletext-entry class:list={[entryTitle, favicon, "outbound:before:absolute outbound:before:top-3 outbound:before:left-0.5 teletext:before:hidden"]}
+          href={saved.href}><span>{saved.title}</span> <span aria-hidden="true">↗</span></WebLink>
         <p class={description}>Saved in {saved.sources.map((note, i) => <>{i > 0 && ", "}<a class={link} href={note.href}>{note.title}</a></>)}</p>
       </div>
       <span class:list={[kind, "max-w-link-host"]}>{saved.host}</span>

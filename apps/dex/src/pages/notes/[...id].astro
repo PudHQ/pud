@@ -6,7 +6,7 @@ import CompatibilityTree from "../../components/compatibility-tree.astro";
 import { vault } from "../../lib/content";
 import { authors } from "../../lib/authors";
 import { formatNoteDate } from "../../lib/note-date";
-import { outboundAttributes } from "../../lib/web-links";
+import WebLink from "../../components/web-link.astro";
 import { activeBar, contentPanel, favicon, link, reading, readingTitle } from "../../lib/styles";
 export function getStaticPaths() {
   return vault.notes.map(note => ({ params: { id: note.id }, props: { note } }));
@@ -32,8 +32,8 @@ const author = note.author ? authors.get(note.author) : undefined;
           {note.updatedAt && <span>Updated <time datetime={note.updatedAt}>{formatNoteDate(note.updatedAt)}</time></span>}
         </p>}
       </div>}
-      {note.url && <a class:list={[link, favicon, "inline-flex min-h-7 items-center gap-1.5 bg-slate-100 px-2 py-0.5 font-mono text-small/normal teletext:bg-blue-950"]}
-        href={note.url} {...outboundAttributes(note.url)}>Visit {new URL(note.url).hostname} ↗</a>}
+      {note.url && <WebLink withFavicon class:list={[link, favicon, "inline-flex min-h-7 items-center gap-1.5 bg-slate-100 px-2 py-0.5 font-mono text-small/normal teletext:bg-blue-950"]}
+        href={note.url}>Visit {new URL(note.url).hostname} ↗</WebLink>}
       <div class="prose text-note" set:html={note.html}></div>
       {note.id === "handbook/engineering/verification/typescript-compatibility" && <CompatibilityTree />}
       {note.tags.length > 0 && <p class="my-3 flex flex-wrap gap-2 font-mono text-xs/normal font-label text-slate-600 teletext:text-green-300">{note.tags.map(tag => <span>#{tag}</span>)}</p>}

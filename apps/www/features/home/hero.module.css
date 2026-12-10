@@ -1,0 +1,112 @@
+.hero {
+  --hero-inset: max(calc(var(--spacing-gutter) + var(--home-rail-inset)), calc((100% - var(--container-7xl)) / 2));
+  --hero-art-height: clamp(22rem, 84vw, 32rem);
+  /* The sticky chassis stays in normal flow. Run one continuous hero behind
+     that measured space instead of painting an empty strip beside the nav. */
+  margin-block-start: calc(-1 * var(--spacing-nav-height));
+  padding-block-start: var(--spacing-nav-height);
+  min-block-size: 80vh;
+  color: var(--color-paper);
+  --hero-field: linear-gradient(to bottom, transparent 42%, rgb(0 0 0 / .28) 72%, #000 99%),
+    radial-gradient(ellipse 59% 110% at 79% 42%, #2a2933 0%, #202027 41%, transparent 86%), #141619;
+  /* Material seen through the cut in the film and behind its lower rail. */
+  background: #202229;
+}
+@supports (min-block-size: 80svh) {
+  .hero { min-block-size: 80svh; }
+}
+.layout {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  column-gap: clamp(1rem, 3vw, 3rem);
+  padding-block: clamp(2rem, 4.8vw, 4.5rem);
+}
+.copy { position: relative; z-index: 1; padding-block: 1rem; }
+.copy::before { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.hero:has(input[value="proof"]:checked) .copy::before { opacity: 0; }
+.hero:has(input[value="proof"]:checked) :is(.title, .intro, .source) {
+  text-shadow: 0 1px 2px var(--color-black), 0 0 .11em var(--color-black), 0 .025em .21em #08090bdf;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .copy::before { transition: opacity .38s ease-out; }
+}
+@media (min-width: 48rem) {
+  .copy::before {
+    inset-block: -3.75rem;
+    inset-inline: calc(-1 * var(--hero-inset)) calc(-1 * clamp(2.25rem, 4.4vw, 4.5rem));
+    background: linear-gradient(90deg, transparent, #141619d6 11%, #141619d6 74%, #141619a6 83%, transparent);
+    mask-image: linear-gradient(180deg, transparent, black 18%, black 83%, transparent);
+  }
+}
+.title {
+  font-size: clamp(3rem, 17.9cqw, 7.65rem);
+  letter-spacing: -.041em;
+  word-spacing: .045em;
+  line-height: .96;
+  font-weight: 865;
+}
+.line {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: clip;
+  /* Keep the TypeScript descenders and the optical overhang inside the mask. */
+  padding: .09em .1em .17em .025em;
+  margin: -.09em -.1em -.17em -.025em;
+}
+.line > span { display: inline-block; transform-origin: 12% 82%; }
+.prove { margin-inline-end: .035em; }
+.language { color: var(--color-paper); position: relative; }
+.stop { color: var(--color-wordmark-dot); }
+.intro {
+  margin-top: clamp(1.3rem, 3.7cqw, 1.9rem);
+  max-width: 34ch;
+  color: #dddcd3;
+  font-size: clamp(1.02rem, 3.65cqw, 1.3rem);
+  line-height: 1.46;
+}
+.actions { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1.35rem; margin-top:clamp(1.25rem,4.4cqw,2.05rem); }
+.source {
+  display:inline-flex; align-items:center; gap:.35rem; min-height:2.75rem;
+  font-size:.89rem; font-weight:650; text-decoration:underline;
+  text-underline-offset:.25em; text-decoration-color:#85857e;
+}
+.source:hover { text-decoration-color: currentColor; }
+.source:focus-visible { outline:2px solid var(--color-cyan-200); outline-offset:4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .prove, .your, .type, .script {
+    animation: register-type 650ms cubic-bezier(.16,1,.3,1) backwards;
+  }
+  .your { animation-delay: 48ms; }
+  .type { animation-delay: 95ms; }
+  .script { animation-name: register-script; animation-delay: 135ms; }
+  .stop { animation: settle-dot 610ms 180ms both; }
+}
+@keyframes register-type {
+  from { transform: translateY(116%) rotate(4deg) skewX(-7deg); }
+  to { transform: none; }
+}
+@keyframes register-script {
+  from { transform: translateY(-120%) rotate(-3deg) skewX(4deg); }
+  to { transform: none; }
+}
+@keyframes settle-dot {
+  0% { transform: translateY(-1.25em); animation-timing-function: cubic-bezier(.55,.04,.8,.55); }
+  50% { transform: scale(1.12,.82); animation-timing-function: cubic-bezier(.18,.75,.3,1); }
+  68% { transform: translateY(-.15em); animation-timing-function: ease-in; }
+  85% { transform: scale(1.035,.95); }
+  100% { transform: none; }
+}
+@media (width < 48rem) {
+  .hero {
+    margin: 0; padding: 0; min-block-size: 0;
+    background: radial-gradient(ellipse 95% 160% at 95% 0, #272630, transparent 80%), linear-gradient(170deg, #17171c, #070709);
+  }
+  .layout { display: block; padding-block: clamp(2.35rem, 9vw, 4.5rem); }
+  .copy { padding: 0; }
+  .copy::before { content: none; }
+  .title { font-size: clamp(2.8rem, 16.9cqw, 6rem); }
+}
